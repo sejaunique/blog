@@ -38,9 +38,12 @@
 .hero .preco-mini{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:20px}
 .hero .preco-mini b{white-space:nowrap;font-size:2.4rem;font-weight:900;letter-spacing:-.04em;color:#00e676}
 .hero .preco-mini span{opacity:.7}
-.hero figure{margin:0;position:relative}
-.hero figure img{width:100%;display:block;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:rotate(1.5deg)}
-.hero figure .selo{position:absolute;left:-14px;top:-14px;background:#e0055e;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:999px;transform:rotate(-6deg)}
+.hero figure{margin:0;position:relative;justify-self:center}
+.fone{position:relative;width:min(340px,78vw);aspect-ratio:400/830;border:11px solid #0b0b0c;border-radius:46px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #3a3f6b,0 40px 90px rgba(0,0,0,.5)}
+.fone::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:22px;margin-left:-17%;border-radius:20px;background:#0b0b0c;z-index:2}
+.fone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border:0!important;border-radius:0!important;box-shadow:none!important}
+.hero .fone{transform:rotate(3deg)}
+.hero figure .selo{position:absolute;left:-18px;bottom:70px;z-index:3;background:#e0055e;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:999px;transform:rotate(-6deg)}
 .sec{margin-top:clamp(64px,9vw,110px)}
 .sec>h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.04;letter-spacing:-.035em;margin:10px 0 14px;text-wrap:balance}
 .sec>p.lead{font-size:1.1rem;line-height:1.65;color:var(--muted);max-width:66ch;margin:0 0 26px}
@@ -54,13 +57,14 @@
 .elos b{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
 .elos span{font-size:1.2rem;font-weight:800;line-height:1.15}
 .ferr{display:flex;flex-direction:column;gap:clamp(36px,5vw,56px)}
-.ferr .f{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:center}
-.ferr .f:nth-child(even){grid-template-columns:1.1fr .9fr}
+.ferr .f{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,48px);align-items:center}
+.ferr .f:nth-child(even){grid-template-columns:.8fr 1.2fr}
+.ferr .fone{width:min(300px,72vw);justify-self:center}
 .ferr .f:nth-child(even) .tx{order:2}
 .ferr .n{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--verde-txt)}
 .ferr h3{font-size:clamp(1.4rem,2.8vw,1.9rem);letter-spacing:-.03em;line-height:1.1;margin:8px 0 10px}
 .ferr p{margin:0;line-height:1.6;color:var(--muted)}
-.ferr img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.12)}
+
 .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0;padding:0;list-style:none}
 .lista li{display:flex;gap:12px;line-height:1.5;padding:12px 0;border-bottom:1px solid var(--line)}
 .lista li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#00e676;color:#0b0b0c;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
@@ -114,7 +118,7 @@
     <a class="comprar" href="#oferta">Quero o Kit de Conexão →</a>
     <p class="seguro">Pagamento seguro pela Hotmart · Pix, cartão ou boleto · 7 dias de garantia</p>
   </div>
-  <figure><img src="img/termometro.jpg" alt="Termômetro de conexão do kit, com as perguntas respondidas e a nota" width="1400" height="1100"><span class="selo">7 ferramentas</span></figure>
+  <figure><div class="fone"><img src="img/termometro.jpg" alt="Termômetro de conexão do kit aberto no celular" width="1000" height="2075"></div><span class="selo">7 ferramentas</span></figure>
 </div></section>
 
 <div class="w">
@@ -147,12 +151,12 @@
     <h2>Ferramentas, <span class="leve">não teoria.</span></h2>
     <p class="lead">Tudo funciona no navegador do celular ou do computador. O que você preenche fica salvo no seu aparelho.</p>
     <div class="ferr">
-      <div class="f"><div class="tx"><span class="n">Ferramenta 1</span><h3>Termômetro de conexão</h3><p>Dez perguntas sobre como você ou o seu time atende hoje. Sai com uma nota de 0 a 100 e os três pontos pra corrigir primeiro.</p></div><img src="img/termometro.jpg" alt="Termômetro de conexão com nota" loading="lazy"></div>
-      <div class="f"><div class="tx"><span class="n">Ferramenta 2</span><h3>Os primeiros 30 segundos</h3><p>Roteiro de abertura para presencial, WhatsApp e ligação. Coloca o seu nome e o da empresa e está pronto pra usar.</p></div><img src="img/trinta.jpg" alt="Roteiro dos primeiros 30 segundos" loading="lazy"></div>
-      <div class="f"><div class="tx"><span class="n">Ferramenta 3</span><h3>Gerador de elogio específico</h3><p>Escolha o que elogiar (a escolha, a decisão, a empresa ou o momento), preencha dois campos e copie a frase.</p></div><img src="img/elogio.jpg" alt="Gerador de elogio específico" loading="lazy"></div>
-      <div class="f"><div class="tx"><span class="n">Ferramenta 4</span><h3>Espelho da escuta</h3><p>Cole o que o cliente disse e como ele está se sentindo. A ferramenta monta o "deixa eu ver se entendi", com perguntas pra ir mais fundo.</p></div><img src="img/escuta.jpg" alt="Espelho da escuta" loading="lazy"></div>
-      <div class="f"><div class="tx"><span class="n">Ferramenta 5</span><h3>Obrigado em cada momento</h3><p>Mensagens de agradecimento para seis momentos da venda, do primeiro contato até depois de uma reclamação. Copia ou abre direto no WhatsApp.</p></div><img src="img/gratidao.jpg" alt="Gerador de mensagens de agradecimento" loading="lazy"></div>
-      <div class="f"><div class="tx"><span class="n">Ferramenta 6</span><h3>Antecipador por segmento</h3><p>O que o cliente pediu e o que você antecipa, com exemplos para uniformes e personalizados, atacado, varejo e serviços. E um espaço pra montar a lista do seu negócio.</p></div><img src="img/antecipar.jpg" alt="Antecipador por segmento" loading="lazy"></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 1</span><h3>Termômetro de conexão</h3><p>Dez perguntas sobre como você ou o seu time atende hoje. Sai com uma nota de 0 a 100 e os três pontos pra corrigir primeiro.</p></div><div class="fone"><img src="img/termometro.jpg" alt="Termômetro de conexão com nota" width="1000" height="2075" loading="lazy"></div></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 2</span><h3>Os primeiros 30 segundos</h3><p>Roteiro de abertura para presencial, WhatsApp e ligação. Coloca o seu nome e o da empresa e está pronto pra usar.</p></div><div class="fone"><img src="img/trinta.jpg" alt="Roteiro dos primeiros 30 segundos" width="1000" height="2075" loading="lazy"></div></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 3</span><h3>Gerador de elogio específico</h3><p>Escolha o que elogiar (a escolha, a decisão, a empresa ou o momento), preencha dois campos e copie a frase.</p></div><div class="fone"><img src="img/elogio.jpg" alt="Gerador de elogio específico" width="1000" height="2075" loading="lazy"></div></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 4</span><h3>Espelho da escuta</h3><p>Cole o que o cliente disse e como ele está se sentindo. A ferramenta monta o "deixa eu ver se entendi", com perguntas pra ir mais fundo.</p></div><div class="fone"><img src="img/escuta.jpg" alt="Espelho da escuta" width="1000" height="2075" loading="lazy"></div></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 5</span><h3>Obrigado em cada momento</h3><p>Mensagens de agradecimento para seis momentos da venda, do primeiro contato até depois de uma reclamação. Copia ou abre direto no WhatsApp.</p></div><div class="fone"><img src="img/gratidao.jpg" alt="Gerador de mensagens de agradecimento" width="1000" height="2075" loading="lazy"></div></div>
+      <div class="f"><div class="tx"><span class="n">Ferramenta 6</span><h3>Antecipador por segmento</h3><p>O que o cliente pediu e o que você antecipa, com exemplos para uniformes e personalizados, atacado, varejo e serviços. E um espaço pra montar a lista do seu negócio.</p></div><div class="fone"><img src="img/antecipar.jpg" alt="Antecipador por segmento" width="1000" height="2075" loading="lazy"></div></div>
     </div>
     <ul class="lista" style="margin-top:40px">
       <li>Ficha de conexão do cliente, que copia direto para o CRM</li>

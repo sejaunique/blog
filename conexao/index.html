@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/tema.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Conexão · Os 5 elos do atendimento · Unique</title>
+<meta name="description" content="Conexão não é carisma, é método. Termômetro de conexão, roteiro dos primeiros 30 segundos, gerador de elogio específico, espelho da escuta, mensagens de agradecimento, antecipador e ficha de conexão do cliente. Gratuito para cadastrados.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Unique Consultoria">
+<meta property="og:title" content="Kit de Conexão · Os 5 elos do atendimento">
+<meta property="og:description" content="Nome, elogio, escuta, gratidão e antecipação: as ferramentas para se conectar com o seu lead e o seu cliente. Gratuito para cadastrados.">
+<meta property="og:url" content="https://sejaunique.com/conexao/">
+<meta property="og:image" content="https://sejaunique.com/assets/og/conexao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/casco.css">
+<style>
+.w{max-width:1080px;margin-inline:auto;padding-inline:clamp(20px,4vw,36px)}
+.leve{font-weight:200;font-style:italic}
+.spaced{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--verde-txt)}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin:clamp(32px,5vw,56px) auto;padding:clamp(24px,4vw,40px);border:2px solid var(--fg,#0b0b0c);border-radius:28px}
+.gate h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px}
+.gate ul{margin:16px 0 0;padding-left:20px;line-height:1.8}
+form{display:flex;flex-direction:column;gap:10px}
+input,textarea,select{font:inherit;font-size:1rem;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line,#ddd);background:var(--bg,#fff);color:inherit;width:100%}
+textarea{min-height:230px;line-height:1.55;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.isca{position:absolute;left:-9999px}
+.aceite{display:flex;gap:10px;font-size:.78rem;line-height:1.5;opacity:.85}.aceite input{width:auto;margin-top:3px}
+button{font:inherit;font-weight:800;font-size:1rem;padding:15px 22px;border-radius:999px;border:0;background:#00e676;color:#0b0b0c;cursor:pointer}
+.msg{font-size:.85rem;min-height:1.2em;margin:0}
+#conteudo,.ok{display:none}
+body.liberado .gate{display:none}body.liberado #conteudo{display:block}body.liberado .ok{display:block}
+.ok{margin:32px auto 0;padding:22px 26px;border-radius:20px;background:#00e676;color:#0b0b0c}
+.ok b{font-size:1.15rem}
+.sec{margin-top:clamp(48px,7vw,80px)}
+.sec>h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.03em;margin:8px 0 10px}
+.sec>p.lead{font-size:1.05rem;line-height:1.6;color:var(--muted);max-width:68ch;margin:0 0 22px}
+.sec>h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.03em;margin:8px 0 10px}
+.sec>p.lead{font-size:1.05rem;line-height:1.6;color:var(--muted);max-width:68ch;margin:0 0 22px}
+.ex{margin-top:12px;padding:18px 22px;border-radius:18px;background:var(--soft);font-size:1.05rem;line-height:1.55}
+.checks{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:22px;padding:14px 18px;background:var(--card)}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-radius:8px;cursor:pointer;font-size:1rem;line-height:1.45}
+.checks input{width:22px;height:22px;margin-top:1px;accent-color:#00c864;flex:none;padding:0}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+.nunca{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nunca div{border-radius:20px;padding:20px 22px;border:2px solid var(--magenta-txt)}
+.nunca b{display:block;color:var(--magenta-txt);font-size:1.05rem;margin-bottom:6px}
+.nunca p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.hero{background:#0b0b0c;color:#fff;padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,80px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero .k{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#00e676}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:.98;letter-spacing:-.04em;margin:18px 0 20px;font-weight:900;text-wrap:balance}
+.hero h1 .x{color:#ff3d8b;text-decoration:line-through;text-decoration-thickness:6px}
+.hero p{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6;max-width:600px;opacity:.85;margin:0}
+.passos3{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.passos3 span{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:10px 15px;border-radius:999px;background:var(--c);color:#fff}
+.passos3 span.e{color:#0b0b0c}
+.foto{position:relative;justify-self:center;width:100%;max-width:380px;margin:0}
+.foto .ph{position:relative}.foto img{width:100%;height:auto;display:block;border-radius:28px;aspect-ratio:3/4;object-fit:cover}
+.foto .tag{position:absolute;bottom:18px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:#fff;color:#0b0b0c;transform:translateX(-50%);white-space:nowrap}
+.foto .tag.eu{background:#00e676}
+.foto figcaption{font-size:.8rem;opacity:.6;margin-top:10px;text-align:center}
+.mesa3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mesa3 div{border-radius:22px;padding:24px;background:var(--c);color:#fff}
+.mesa3 div.e{color:#0b0b0c}
+.mesa3 b{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.mesa3 span{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.mesa3 small{display:block;margin-top:12px;font-size:.92rem;line-height:1.45;opacity:.92}
+.box{border:2px solid var(--fg);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.perg{display:flex;flex-direction:column}
+.perg .q{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.perg .q:last-child{border-bottom:0}
+.perg .q p{margin:0;font-size:1rem;line-height:1.45}
+.seg{display:flex;gap:6px}
+.seg button{font-size:.78rem;padding:9px 13px;background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.seg button[aria-pressed=true][data-v="2"]{background:#00c864;border-color:#00c864;color:#0b0b0c}
+.seg button[aria-pressed=true][data-v="1"]{background:#2b3384;border-color:#2b3384;color:#fff}
+.seg button[aria-pressed=true][data-v="0"]{background:#e0055e;border-color:#e0055e;color:#fff}
+.placar{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:22px;padding:22px;border-radius:22px;background:var(--soft)}
+.placar .nota{font-size:clamp(3rem,8vw,4.6rem);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--c,var(--fg))}
+.placar .nota small{font-size:1.1rem;font-weight:600;opacity:.6}
+.placar h3{margin:0 0 6px;font-size:1.3rem;color:var(--c,var(--fg))}
+.placar p{margin:0;line-height:1.5}
+.placar ul{margin:10px 0 0;padding-left:18px;line-height:1.6}
+.barra{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}
+.barra i{display:block;height:100%;width:0;background:var(--c,#00c864);transition:width .6s}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label,.ger label{display:flex;flex-direction:column;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.res{display:flex;flex-direction:column;gap:10px}
+.res div{border-radius:20px;padding:18px 20px;background:var(--soft)}
+.res div.forte{background:#00e676;color:#0b0b0c}
+.res b{display:block;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.05}
+.res span{font-size:.85rem;line-height:1.45;opacity:.85}
+.obs{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+.mapa-topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mapa-topo .cont{font-weight:800}
+.linhas{display:flex;flex-direction:column;gap:8px}
+.linha{display:grid;grid-template-columns:28px 1.3fr 1fr 1fr 36px;gap:8px;align-items:center}
+.linha .n{font-size:.8rem;font-weight:800;color:var(--muted);text-align:right}
+.linha input,.linha select{padding:10px 12px;font-size:.92rem;border-radius:12px}
+.linha .x{padding:0;width:36px;height:36px;background:transparent;border:1.5px solid var(--line);color:var(--muted);font-size:1rem}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:18px}
+.cats div{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px}
+.cats b{display:block;margin-bottom:4px}
+.cats p{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.bt2{background:transparent;border:1.5px solid var(--fg);color:var(--fg);font-size:.85rem;padding:11px 16px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.abas button{font-size:.8rem;padding:9px 14px;background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.abas button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ger{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+.ger .saida{display:flex;flex-direction:column;gap:10px}
+.ger .alerta{font-size:.85rem;color:var(--magenta-txt);min-height:1.2em;margin:0}
+.ger .bts{display:flex;flex-wrap:wrap;gap:8px}
+.ger .campo[hidden]{display:none}
+.ruim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ruim div{border-radius:18px;padding:16px 18px}
+.ruim .no{border:2px solid var(--magenta-txt)}.ruim .no b{color:var(--magenta-txt)}
+.ruim .si{border:2px solid var(--verde-txt)}.ruim .si b{color:var(--verde-txt)}
+.ruim b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.ruim p{margin:0;line-height:1.5}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tres>div{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:22px}
+.tres h3{margin:0 0 4px;font-size:1.25rem}
+.tres .q2{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-txt)}
+.tres ol,.tres ul{margin:10px 0 0;padding-left:20px;line-height:1.55;font-size:.95rem}
+.tres li{margin-bottom:6px}
+.nunca p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.diag{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--ink-fg);overflow:hidden;border-radius:28px}
+.diag .txt{padding:clamp(32px,5vw,64px);display:grid;gap:18px;align-content:center}
+.diag .spaced{color:var(--ink-muted)}
+.diag h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.diag p{color:var(--ink-muted);margin:0;max-width:46ch}
+.diag .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.diag .ctas .btn:not(.verde){color:var(--ink-fg)}
+.diag figure{margin:0;position:relative;min-height:360px}
+.diag figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.alda{margin-top:72px;background:#fff;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;color:#2e2e2e;overflow:hidden}
+.alda-in{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;padding-block:44px}
+.alda-pato{width:110px;height:auto;align-self:end;margin-bottom:-44px}
+.alda h2{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;letter-spacing:-.035em;line-height:1.05;color:#2e2e2e}
+.alda h2 span{font-weight:300;font-style:italic}
+.alda p{margin:0;max-width:60ch;color:#4a4a4a}
+.alda-bts{display:grid;gap:10px}
+.alda-bt{background:#2e2e2e;color:#fff;border-color:#2e2e2e}
+.alda-bt2{color:#2e2e2e;border-color:#2e2e2e}
+@media (max-width:860px){.hero .in,.gate,.diag,.alda-in,.ger,.calc{grid-template-columns:1fr}.alda-pato{display:none}.diag figure{min-height:240px}.mesa3,.nunca,.tres,.ruim{grid-template-columns:1fr}.foto{max-width:300px}}
+@media (max-width:640px){.duas{grid-template-columns:1fr}.perg .q{grid-template-columns:1fr}.linha{grid-template-columns:22px 1fr 36px}.linha select{grid-column:2/3}.linha .x{grid-row:1}.linha .x{grid-column:3}}
+.elos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.elos div{border-radius:22px;padding:20px;background:var(--c);color:#fff}
+.elos div.e{color:#0b0b0c}
+.elos b{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.elos span{font-size:1.25rem;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.elos small{display:block;margin-top:10px;font-size:.88rem;line-height:1.45;opacity:.92}
+.roteiro{display:flex;flex-direction:column;gap:10px}
+.roteiro .p{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.roteiro .p i{font-style:normal;font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-txt);padding-top:3px;min-width:86px}
+.roteiro .p span{line-height:1.5}
+.ante{display:flex;flex-direction:column;gap:8px}
+.ante .r{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.ante .r div{border-radius:16px;padding:14px 16px;line-height:1.45}
+.ante .r .pe{background:var(--soft)}.ante .r .an{border:2px solid var(--verde-txt)}
+.ante .r b{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--muted)}
+.ante .r .an b{color:var(--verde-txt)}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ficha label{display:flex;flex-direction:column;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ficha textarea{min-height:90px}
+@media (max-width:860px){.elos{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr}.ante .r{grid-template-columns:1fr}}
+@media (max-width:520px){.elos{grid-template-columns:1fr}}
+</style>
+<body>
+<script src="/assets/casco.js"></script>
+<main>
+<section class="hero" id="hero"><div class="w in">
+  <div>
+    <span class="k">Kit de Conexão · Ferramenta da Unique</span>
+    <h1>Conexão não é <span class="x">carisma</span>. <span class="leve" style="color:#00e676">É método.</span></h1>
+    <p>As ferramentas para você se conectar com o seu lead e o seu cliente: do nome no primeiro "prazer" até a precaução que ele nem pediu. Cinco elos, repetidos em todo atendimento.</p>
+    <div class="passos3"><span class="e" style="--c:#00e676">1 · Nome</span><span style="--c:#2b3384">2 · Elogio</span><span style="--c:#e0055e">3 · Escuta</span><span class="e" style="--c:#00e676">4 · Gratidão</span><span style="--c:#2b3384">5 · Antecipar</span></div>
+  </div>
+  <figure class="foto">
+    <div class="ph"><img src="/blog/assets/carlos-explicando.jpg" alt="Carlos Ribeiro conversando numa mesa de reunião, gesticulando com a caneta na mão" width="960" height="1280"></div>
+    <figcaption>Quem escuta de verdade, vende de verdade.</figcaption>
+  </figure>
+</div></section>
+
+<div class="w">
+  <div class="gate" id="liberar">
+    <div>
+      <span class="spaced">Gratuito para cadastrados</span>
+      <h2>Libere o kit <span class="leve">e use no próximo atendimento.</span></h2>
+      <p>Preencha e o kit abre aqui mesmo. O que você preencher fica salvo neste aparelho.</p>
+      <ul>
+        <li>Termômetro de conexão do seu atendimento, com nota</li>
+        <li>Roteiro dos primeiros 30 segundos (presencial, WhatsApp e ligação)</li>
+        <li>Gerador de elogio específico e espelho da escuta</li>
+        <li>Mensagens de agradecimento para cada momento da venda</li>
+        <li>Antecipador por segmento e ficha de conexão do cliente</li>
+      </ul>
+    </div>
+    <form id="f-lib" novalidate>
+      <div class="duas">
+        <input name="nome" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80" required>
+        <input name="empresa" autocomplete="organization" placeholder="Empresa" aria-label="Empresa" maxlength="80" required>
+      </div>
+      <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp com DDD" maxlength="30" required>
+      <input name="email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" maxlength="120" required>
+      <input class="isca" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="aceite"><input type="checkbox" name="aceite" required><span>Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Posso cancelar quando quiser.</span></label>
+      <button type="submit">Liberar o kit de conexão →</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="ok"><b id="ok-t">Kit liberado!</b><p id="ok-p" style="margin:6px 0 0"></p></div>
+
+  <div id="conteudo">
+    <section class="sec">
+      <span class="spaced">Os 5 elos</span>
+      <h2>Conexão tem ordem. <span class="leve">E tem repetição.</span></h2>
+      <p class="lead">Nenhum elo sozinho segura a corrente. É a soma dos cinco, em todo atendimento, que faz o cliente pedir pelo seu nome.</p>
+      <div class="elos">
+        <div class="e" style="--c:#00e676"><b>1 · Nome</b><span>Pergunte, fale o seu, guarde.</span><small>Olho no olho, aperto de mão firme, "muito prazer, seja bem-vindo". Salve o contato com nome e foto.</small></div>
+        <div style="--c:#2b3384"><b>2 · Elogio</b><span>Específico, nunca genérico.</span><small>Elogie a escolha, a decisão, a empresa e o momento em que ele está.</small></div>
+        <div style="--c:#e0055e"><b>3 · Escuta</b><span>Ouvido atento e empatia.</span><small>Repita o que ele disse com as suas palavras. É a prova de que você entendeu.</small></div>
+        <div class="e" style="--c:#00e676"><b>4 · Gratidão</b><span>Agradeça cada passo.</span><small>O tempo, a confiança, a compra, a indicação. E de novo depois da entrega.</small></div>
+        <div style="--c:#2b3384"><b>5 · Antecipar</b><span>Oferte além, por precaução.</span><small>Entenda a necessidade e resolva o problema que ele ainda não viu.</small></div>
+      </div>
+    </section>
+
+    <section class="sec" id="termometro">
+      <span class="spaced">Ferramenta 1</span>
+      <h2>Termômetro <span class="leve">de conexão.</span></h2>
+      <p class="lead">Dez perguntas sobre como você (ou o seu time) atende hoje. Responda pensando no último atendimento, não no melhor.</p>
+      <div class="box">
+        <div class="perg" id="perg"></div>
+        <div class="placar" id="placar"><div class="nota" id="nota">0<small>/100</small></div><div><h3 id="nivel">Responda as perguntas</h3><p id="nivel-p">A nota aparece conforme você responde.</p><div class="barra"><i id="barra"></i></div><ul id="focos"></ul></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="trinta">
+      <span class="spaced">Ferramenta 2 · Elo do nome</span>
+      <h2>Os primeiros <span class="leve">30 segundos.</span></h2>
+      <p class="lead">A conexão começa antes do produto. Escolha o canal, coloque o seu nome e a sua empresa e use o roteiro.</p>
+      <div class="box">
+        <div class="abas" id="tAbas"></div>
+        <div class="duas" style="margin-bottom:16px"><input id="tEu" placeholder="Seu nome" aria-label="Seu nome"><input id="tEmp" placeholder="Sua empresa" aria-label="Sua empresa"></div>
+        <div class="roteiro" id="tRot"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="elogio">
+      <span class="spaced">Ferramenta 3 · Elo do elogio</span>
+      <h2>Elogio específico <span class="leve">é atenção.</span></h2>
+      <p class="lead">Elogio genérico soa como bajulação. Elogio específico mostra que você prestou atenção. Escolha o que elogiar e preencha.</p>
+      <div class="ruim">
+        <div class="no"><b>Elogio genérico</b><p>"Que empresa bacana a sua!"</p></div>
+        <div class="si"><b>Elogio específico</b><p>"Você separar o atacado do varejo no ano passado foi corajoso. Pouca confecção do seu tamanho faz isso."</p></div>
+      </div>
+      <div class="box ger" style="margin-top:16px">
+        <div>
+          <div class="abas" id="eAbas"></div>
+          <label>Nome do cliente<input id="eNome" placeholder="Ex.: Marcos"></label>
+          <label>O que exatamente<input id="eQue" placeholder="Ex.: separar o atacado do varejo"></label>
+          <label>Por que isso é bom<input id="ePq" placeholder="Ex.: pouca empresa do seu tamanho tem coragem de fazer"></label>
+        </div>
+        <div class="saida">
+          <textarea id="eTxt" aria-label="Elogio gerado" style="min-height:160px"></textarea>
+          <p class="alerta" id="eAlerta"></p>
+          <div class="bts"><button type="button" id="eCopiar">Copiar elogio</button></div>
+          <p class="obs" id="eDica" style="margin:0"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="escuta">
+      <span class="spaced">Ferramenta 4 · Elo da escuta</span>
+      <h2>O espelho <span class="leve">da escuta.</span></h2>
+      <p class="lead">Escute até o fim. Depois devolva o que ouviu com as suas palavras e o que ele sentiu. O cliente que se sente entendido baixa a guarda.</p>
+      <div class="box ger">
+        <div>
+          <label>Nome do cliente<input id="sNome" placeholder="Ex.: Ana"></label>
+          <label>O que ele disse (com as palavras dele)<textarea id="sDisse" style="min-height:110px" placeholder="Ex.: o fornecedor atual atrasou a entrega de novo e eu tenho evento dia 20"></textarea></label>
+          <label>O que ele está sentindo<select id="sSente"><option value="preocupado">Preocupado</option><option value="pressa">Com pressa</option><option value="inseguro">Inseguro</option><option value="frustrado">Frustrado ou irritado</option><option value="animado">Animado</option></select></label>
+        </div>
+        <div class="saida">
+          <textarea id="sTxt" aria-label="Resposta gerada" style="min-height:200px"></textarea>
+          <div class="bts"><button type="button" id="sCopiar">Copiar resposta</button></div>
+          <div class="ex" style="margin-top:4px"><b>Perguntas para ir mais fundo</b><ul style="margin:8px 0 0;padding-left:20px;line-height:1.6"><li>"Me conta mais sobre isso."</li><li>"O que acontece se isso não for resolvido?"</li><li>"Como seria o cenário ideal pra você?"</li><li>"Além disso, tem mais alguma coisa que te preocupa?"</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="gratidao">
+      <span class="spaced">Ferramenta 5 · Elo da gratidão</span>
+      <h2>Obrigado <span class="leve">em cada momento.</span></h2>
+      <p class="lead">Agradecer não é educação de fim de conversa. É um ponto de contato. Escolha o momento e mande.</p>
+      <div class="box ger">
+        <div>
+          <div class="abas" id="gAbas"></div>
+          <label>Nome do cliente<input id="gNome" placeholder="Ex.: Ana"></label>
+          <label>Um detalhe da conversa ou do pedido<input id="gDet" placeholder="Ex.: o evento do dia 20"></label>
+        </div>
+        <div class="saida">
+          <textarea id="gTxt" aria-label="Mensagem gerada" style="min-height:180px"></textarea>
+          <p class="alerta" id="gAlerta"></p>
+          <input id="gZap" type="tel" inputmode="tel" placeholder="WhatsApp do cliente (opcional)" aria-label="WhatsApp do cliente">
+          <div class="bts"><button type="button" id="gCopiar">Copiar mensagem</button><button type="button" class="bt2" id="gZapBt">Abrir no WhatsApp</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="antecipar">
+      <span class="spaced">Ferramenta 6 · Elo da antecipação</span>
+      <h2>O que ele pediu <span class="leve">e o que você antecipa.</span></h2>
+      <p class="lead">Antecipar é ofertar além da necessidade, como precaução. Não é empurrar produto: é proteger o cliente do problema que ele ainda não enxergou.</p>
+      <div class="box">
+        <div class="abas" id="aAbas"></div>
+        <div class="ante" id="aLista"></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:18px">As antecipações do seu negócio (uma por linha: pediu → antecipo)<textarea id="aMeu" style="min-height:120px" placeholder="Ex.: pediu orçamento de 100 peças → aviso do prazo de produção antes de ele perguntar"></textarea></label>
+      </div>
+    </section>
+
+    <section class="sec" id="ficha">
+      <span class="spaced">Ferramenta 7</span>
+      <h2>Ficha de conexão <span class="leve">do cliente.</span></h2>
+      <p class="lead">O que você descobre na conversa e ninguém anota, se perde. Preencha depois de cada atendimento e cole no CRM.</p>
+      <div class="box">
+        <div class="ficha" id="fCampos"></div>
+        <div class="bts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button type="button" id="fCopiar">Copiar ficha para o CRM</button><button type="button" class="bt2" id="fLimpa">Nova ficha</button></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="spaced">Checklist de cada atendimento</span>
+      <h2>Os 5 elos <span class="leve">no dia a dia.</span></h2>
+      <div class="checks" id="checks">
+        <label><input type="checkbox" id="ck-0"><span>Perguntei o nome e me apresentei com o meu</span></label>
+        <label><input type="checkbox" id="ck-1"><span>Salvei o contato com nome, empresa e foto</span></label>
+        <label><input type="checkbox" id="ck-2"><span>Fiz um elogio específico (escolha, decisão, empresa ou momento)</span></label>
+        <label><input type="checkbox" id="ck-3"><span>Escutei até o fim, sem interromper</span></label>
+        <label><input type="checkbox" id="ck-4"><span>Repeti o que ele disse para confirmar que entendi</span></label>
+        <label><input type="checkbox" id="ck-5"><span>Agradeci o tempo e a confiança</span></label>
+        <label><input type="checkbox" id="ck-6"><span>Antecipei um problema que ele ainda não tinha visto</span></label>
+        <label><input type="checkbox" id="ck-7"><span>Registrei a ficha de conexão no CRM</span></label>
+      </div>
+      <p class="obs"><button type="button" class="bt2" id="ckZera" style="font-size:.78rem;padding:8px 12px">Novo atendimento</button></p>
+    </section>
+
+    <section class="sec">
+      <span class="spaced">O que quebra a corrente</span>
+      <h2>Cinco erros <span class="leve">que desconectam.</span></h2>
+      <div class="nunca">
+        <div><b>"Amigo", "querido", "chefe"</b><p>Apelido no lugar do nome mostra que você não perguntou. O nome da pessoa é a palavra que ela mais gosta de ouvir.</p></div>
+        <div><b>Elogio de vitrine</b><p>"Que empresa linda!" serve para qualquer um. Se serve para qualquer um, não conecta ninguém.</p></div>
+        <div><b>Escutar esperando a vez de falar</b><p>Quem já está montando a resposta não está escutando. Ouça até o fim e repita.</p></div>
+        <div><b>Sumir depois do pagamento</b><p>O obrigado depois da entrega vale mais que o de antes da venda. É ali que nasce a recompra e a indicação.</p></div>
+        <div><b>Antecipar para empurrar</b><p>Oferta além da necessidade é precaução para o cliente, não meta para você. Se ele não precisa, não oferte.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="w" aria-label="Diagnóstico comercial">
+  <div class="diag">
+    <div class="txt">
+      <span class="spaced">Próximo passo</span>
+      <h2>O seu time se conecta <span class="leve">ou só responde?</span></h2>
+      <p>Faça o diagnóstico. Em 10 a 15 minutos você responde sobre os 4 pilares do seu comercial e recebe um relatório com o score, os gargalos e um plano de ação.</p>
+      <div class="ctas"><a class="btn verde" href="/diagnostico/">Faça seu diagnóstico comercial <i class="ic" style="--i:var(--ic-seta)"></i></a>
+      <a class="btn" href="https://wa.me/5562996007574?text=Ol%C3%A1%2C%20Carlos%21%20Vi%20o%20Kit%20de%20Conex%C3%A3o%20e%20quero%20conversar%20sobre%20o%20comercial%20da%20minha%20empresa." target="_blank" rel="noopener"><i class="ic" style="--i:var(--ic-whatsapp)"></i>Falar com o Carlos</a></div>
+    </div>
+    <figure><img src="/assets/fotos/palco.jpg" alt="Carlos Ribeiro em palestra, com microfone" width="1280" height="853" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="alda" aria-labelledby="h-alda">
+  <div class="w alda-in">
+    <img class="alda-pato" src="/diagnostico/relatorio/alda-pato.png" alt="" width="134" height="238" loading="lazy">
+    <div class="alda-tx">
+      <span class="spaced" style="display:block;margin-bottom:10px;color:#5e5e66">Alda.CRM</span>
+      <h2 id="h-alda">A ficha de conexão <span>de cada cliente, num lugar só.</span></h2>
+      <p>Nome, foto, histórico da conversa, o que ele precisa e a próxima tarefa, tudo no funil de uma plataforma feita para quem vende pelo WhatsApp. A ferramenta que a Unique usa para o time não esquecer ninguém.</p>
+    </div>
+    <div class="alda-bts">
+      <a class="btn alda-bt" href="https://aldacrm.com" target="_blank" rel="noopener">Conhecer o Alda.CRM <i class="ic" style="--i:var(--ic-seta-up)"></i></a>
+      <a class="btn alda-bt2" href="https://wa.me/5511920781458?text=Ol%C3%A1%21%20Vim%20pelo%20Kit%20de%20Conex%C3%A3o%20da%20Unique%20e%20quero%20conhecer%20o%20Alda.CRM." target="_blank" rel="noopener"><i class="ic" style="--i:var(--ic-whatsapp)"></i>Falar com o Alda</a>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+var $=function(s,c){return (c||document).querySelector(s);};
+function copiar(txt,b,lab){var done=function(t){b.textContent=t;setTimeout(function(){b.textContent=lab;},1500);};try{navigator.clipboard.writeText(txt).then(function(){done('Copiado');},function(){done('Copie à mão');});}catch(err){done('Copie à mão');}}
+function abas(el,obj,atual,cb){el.innerHTML=Object.keys(obj).map(function(k){return '<button type="button" data-a="'+k+'" aria-pressed="'+(k===atual)+'">'+obj[k].n+'</button>';}).join('');el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});cb(b.dataset.a);});}
+function falta(t,el){var f=(t.match(/\[[^\]]+\]/g)||[]);el.textContent=f.length?'Falta trocar: '+f.join(', '):'Pronta para enviar.';el.style.color=f.length?'':'var(--verde-txt)';}
+function v(id,ph){var x=$('#'+id).value.trim();return x||ph;}
+
+/* 1. termômetro */
+var P=[
+ ['Pergunto o nome do cliente logo no começo e uso o nome dele na conversa.','Pergunte o nome nos primeiros 30 segundos e use pelo menos duas vezes.'],
+ ['Me apresento com o meu nome (não só com o nome da empresa).','Use o roteiro dos primeiros 30 segundos.'],
+ ['Salvo o contato com nome, empresa e foto.','Salve todo contato novo com nome, empresa e foto no mesmo dia.'],
+ ['Faço pelo menos um elogio específico em cada atendimento.','Use o gerador de elogio antes da próxima reunião.'],
+ ['Sei elogiar a decisão ou o momento do cliente, não só o produto que ele escolheu.','Treine os quatro tipos de elogio: escolha, decisão, empresa e momento.'],
+ ['Escuto até o fim sem interromper.','Conte até dois antes de responder. Quem interrompe perde a informação mais importante.'],
+ ['Repito o que o cliente disse para confirmar que entendi.','Use o espelho da escuta: "deixa eu ver se entendi".'],
+ ['Agradeço depois da venda e depois da entrega, não só no começo.','Crie a regra: toda entrega tem uma mensagem de obrigado no dia seguinte.'],
+ ['Ofereço algo além do que o cliente pediu, como precaução, quando faz sentido.','Monte a sua lista no antecipador e use em todo orçamento.'],
+ ['Registro no CRM o que descubro sobre o cliente (hobby, jeito de ser atendido, necessidades).','Preencha a ficha de conexão depois de cada atendimento.']
+];
+var R=store.get('ua_con_termo')||{};
+var perg=$('#perg');
+perg.innerHTML=P.map(function(p,i){return '<div class="q"><p>'+esc(p[0])+'</p><div class="seg" data-i="'+i+'"><button type="button" data-v="2" aria-pressed="false">Sempre</button><button type="button" data-v="1" aria-pressed="false">Às vezes</button><button type="button" data-v="0" aria-pressed="false">Não</button></div></div>';}).join('');
+function nota(){
+  var n=0,resp=0,f=[];
+  P.forEach(function(p,i){var x=R[i];var seg=perg.querySelector('[data-i="'+i+'"]');seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(x!=null&&+b.dataset.v===x));});if(x!=null){resp++;n+=x*5;if(x<2)f.push([x,p[1]]);}});
+  var pl=$('#placar'),c,t,d;
+  if(!resp){c='';t='Responda as perguntas';d='A nota aparece conforme você responde.';}
+  else if(n<40){c='#e0055e';t='Atendimento desconectado';d='O cliente é atendido, mas não é lembrado. Na hora de comparar, vai pelo preço.';}
+  else if(n<70){c='#2b3384';t='Conexão de vez em quando';d='Os elos aparecem, mas dependem do dia. Falta virar rotina em todo atendimento.';}
+  else{c='#00a956';t='Cliente conectado';d='Você é lembrado pelo nome. Agora é ensinar o time a repetir.';}
+  pl.style.setProperty('--c',c||'');$('#nota').innerHTML=n+'<small>/100</small>';$('#nivel').textContent=t;$('#nivel-p').textContent=d+(resp<P.length&&resp?' ('+resp+' de '+P.length+' respondidas)':'');
+  $('#barra').style.width=n+'%';
+  f.sort(function(a,b){return a[0]-b[0];});
+  $('#focos').innerHTML=f.slice(0,3).map(function(x){return '<li>'+esc(x[1])+'</li>';}).join('');
+}
+perg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;R[b.parentNode.dataset.i]=+b.dataset.v;store.set('ua_con_termo',R);nota();});
+nota();
+
+/* 2. primeiros 30 segundos */
+var T={
+ presencial:{n:'Presencial',p:function(eu,emp){return [['Olhar','Levante, olhe no olho e sorria antes de falar qualquer coisa.'],['Mão','Estenda a mão e aperte firme: "Muito prazer, seja muito bem-vindo!"'],['Nome','"Eu sou o '+eu+', da '+emp+'. E você, como se chama?"'],['Guardar','Repita o nome na hora: "Prazer, [nome]." Use de novo na conversa.'],['Abrir','"[Nome], antes de eu te mostrar qualquer coisa, me conta: o que te trouxe aqui hoje?"']];}},
+ whatsapp:{n:'WhatsApp',p:function(eu,emp){return [['Saudar','"Oi, tudo bem? Seja muito bem-vindo à '+emp+'!"'],['Nome','"Aqui é o '+eu+'. Com quem eu falo?"'],['Salvar','Salve o contato na hora com nome, empresa e a foto do perfil.'],['Abrir','"Prazer, [nome]! Me conta: pra que você está procurando?"'],['Áudio?','Pergunte: "Você prefere que eu te mande áudio ou texto?" e respeite.']];}},
+ ligacao:{n:'Ligação',p:function(eu,emp){return [['Nome','"[Nome]? Aqui é o '+eu+', da '+emp+'. Tudo bem com você?"'],['Tempo','"Você tem dois minutinhos agora ou prefere que eu te ligue em outro horário?"'],['Motivo','Diga em uma frase por que está ligando, ligado a algo que ele fez ou pediu.'],['Escutar','Faça uma pergunta aberta e deixe ele falar.'],['Fechar','"Obrigado pelo tempo, [nome]. Combinado: eu te mando isso até [dia]."']];}}
+};
+var tA='presencial', TS=store.get('ua_con_trinta')||{};
+if(TS.eu)$('#tEu').value=TS.eu; if(TS.emp)$('#tEmp').value=TS.emp;
+function tMonta(){var eu=esc(v('tEu','[seu nome]')),emp=esc(v('tEmp','[sua empresa]'));$('#tRot').innerHTML=T[tA].p(eu,emp).map(function(x){return '<div class="p"><i>'+x[0]+'</i><span>'+x[1]+'</span></div>';}).join('');store.set('ua_con_trinta',{eu:$('#tEu').value,emp:$('#tEmp').value});}
+abas($('#tAbas'),T,tA,function(k){tA=k;tMonta();});
+['tEu','tEmp'].forEach(function(k){$('#'+k).addEventListener('input',tMonta);});tMonta();
+
+/* 3. elogio */
+var E={
+ escolha:{n:'A escolha',d:'Elogie o critério, não o produto: mostra que ele escolheu bem.',t:function(o){return o.nome+', gostei muito da sua escolha de '+o.que+'. '+cap(o.pq)+'. Dá pra ver que você pensou nisso.';}},
+ decisao:{n:'A decisão',d:'Decisão difícil merece reconhecimento: ninguém elogia quem arrisca.',t:function(o){return o.nome+', '+o.que+' foi uma decisão corajosa. '+cap(o.pq)+'. Parabéns por não ter ficado parado.';}},
+ empresa:{n:'A empresa',d:'Elogie algo que você viu de verdade: a loja, o site, o time, a história.',t:function(o){return o.nome+', uma coisa que me chamou atenção na sua empresa: '+o.que+'. '+cap(o.pq)+'. Isso não é comum.';}},
+ momento:{n:'O momento',d:'Elogie onde ele está no processo: quem chegou até aqui já fez muita coisa certa.',t:function(o){return o.nome+', o fato de você já estar '+o.que+' mostra que você está no caminho certo. '+cap(o.pq)+'.';}}
+};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+var eA='escolha',ES=store.get('ua_con_elogio')||{};['eNome','eQue','ePq'].forEach(function(k){if(ES[k])$('#'+k).value=ES[k];});
+function eMonta(){var o={nome:v('eNome','[Nome]'),que:v('eQue','[o que exatamente]'),pq:v('ePq','[por que isso é bom]')};$('#eTxt').value=E[eA].t(o);$('#eDica').textContent=E[eA].d;falta($('#eTxt').value,$('#eAlerta'));var s={};['eNome','eQue','ePq'].forEach(function(k){s[k]=$('#'+k).value;});store.set('ua_con_elogio',s);}
+abas($('#eAbas'),E,eA,function(k){eA=k;eMonta();});
+['eNome','eQue','ePq'].forEach(function(k){$('#'+k).addEventListener('input',eMonta);});
+$('#eTxt').addEventListener('input',function(){falta(this.value,$('#eAlerta'));});
+$('#eCopiar').addEventListener('click',function(){copiar($('#eTxt').value,this,'Copiar elogio');});eMonta();
+
+/* 4. espelho da escuta */
+var SENT={preocupado:['Imagino a preocupação.','Vou te ajudar a tirar esse peso.'],pressa:['Entendi que o tempo está curto.','Vou ser objetivo pra gente resolver rápido.'],inseguro:['Faz todo sentido querer ter certeza antes de decidir.','Vou te mostrar tudo com calma, sem pressa nenhuma.'],frustrado:['Eu entendo a sua frustração, e você tem razão de estar assim.','Vou fazer diferente pra você não passar por isso de novo.'],animado:['Dá pra sentir a sua empolgação, e com razão.','Vou fazer de tudo pra isso sair do jeito que você imaginou.']};
+function sMonta(){var nome=v('sNome','[Nome]'),disse=v('sDisse','[o que ele disse, com as suas palavras]'),s=SENT[$('#sSente').value];$('#sTxt').value='Deixa eu ver se entendi, '+nome+': '+disse.replace(/\.$/,'')+'. É isso?\n\n'+s[0]+' '+s[1]+'\n\nAntes de eu te propor qualquer coisa: tem mais alguma coisa que eu preciso saber?';}
+['sNome','sDisse','sSente'].forEach(function(k){$('#'+k).addEventListener('input',sMonta);$('#'+k).addEventListener('change',sMonta);});
+$('#sCopiar').addEventListener('click',function(){copiar($('#sTxt').value,this,'Copiar resposta');});sMonta();
+
+/* 5. gratidão */
+var G={
+ contato:{n:'Primeiro contato',t:function(o){return o.nome+', obrigado por chamar a gente! Foi muito bom te conhecer e entender '+o.det+'. Já estou cuidando de tudo e te retorno ainda hoje.';}},
+ orcamento:{n:'Orçamento enviado',t:function(o){return o.nome+', obrigado pela confiança em pedir esse orçamento. Montei pensando em '+o.det+'. Qualquer dúvida, me chama que eu explico item por item.';}},
+ compra:{n:'Compra fechada',t:function(o){return o.nome+', muito obrigado por fechar com a gente! Pode ficar tranquilo com '+o.det+': eu vou acompanhar de perto e te aviso de cada etapa.';}},
+ entrega:{n:'Depois da entrega',t:function(o){return o.nome+', passando pra agradecer de novo e saber: deu tudo certo com '+o.det+'? Quero ter certeza de que ficou do jeito que você queria.';}},
+ indicacao:{n:'Indicação recebida',t:function(o){return o.nome+', obrigado de verdade pela indicação de '+o.det+'. Você emprestou a sua confiança e eu vou cuidar dela. Te conto como foi.';}},
+ reclamacao:{n:'Depois de uma reclamação',t:function(o){return o.nome+', obrigado por me contar sobre '+o.det+'. Prefiro mil vezes saber do que você ir embora sem falar. Já estou resolvendo e te dou retorno até [dia].';}}
+};
+var gA='contato',GS=store.get('ua_con_grat')||{};['gNome','gDet'].forEach(function(k){if(GS[k])$('#'+k).value=GS[k];});
+function gMonta(){$('#gTxt').value=G[gA].t({nome:v('gNome','[Nome]'),det:v('gDet','[detalhe da conversa]')});falta($('#gTxt').value,$('#gAlerta'));store.set('ua_con_grat',{gNome:$('#gNome').value,gDet:$('#gDet').value});}
+abas($('#gAbas'),G,gA,function(k){gA=k;gMonta();});
+['gNome','gDet'].forEach(function(k){$('#'+k).addEventListener('input',gMonta);});
+$('#gTxt').addEventListener('input',function(){falta(this.value,$('#gAlerta'));});
+$('#gCopiar').addEventListener('click',function(){copiar($('#gTxt').value,this,'Copiar mensagem');});
+$('#gZapBt').addEventListener('click',function(){var n=$('#gZap').value.replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;window.open('https://wa.me/'+(n||'')+'?text='+encodeURIComponent($('#gTxt').value),'_blank','noopener');});
+gMonta();
+
+/* 6. antecipador */
+var A={
+ pers:{n:'Uniformes e personalizados',l:[['50 camisetas para um evento','Sugerir 5 peças de reserva nos tamanhos que mais faltam, para ninguém ficar sem.'],['Uniforme para a equipe','Mandar a tabela de medidas antes do pedido, para evitar troca depois.'],['Pedido com data apertada','Avisar o prazo de aprovação da arte junto com o orçamento, não depois.'],['Logo bordado','Propor a prova física antes da produção inteira.']]},
+ atacado:{n:'Atacado e confecção',l:[['Reposição de um modelo que vende bem','Avisar que a grade está acabando antes de ele perceber.'],['Primeira compra de um lojista','Mandar o material de apoio (fotos, vídeos, tabela) para ele vender mais rápido.'],['Coleção nova','Separar as peças campeãs da coleção anterior para ele não perder venda.'],['Pedido grande','Sugerir dividir a entrega em duas etapas para não travar o caixa dele.']]},
+ varejo:{n:'Varejo e loja',l:[['Um vestido para um casamento','Oferecer o ajuste da barra e lembrar do acessório que combina.'],['Presente','Perguntar se quer embalagem e nota de troca antes de ele pedir.'],['Produto que precisa de cuidado','Explicar a lavagem e mandar o cuidado por escrito.'],['Compra para uma data','Anotar a data e mandar mensagem no ano seguinte.']]},
+ servico:{n:'Serviços e B2B',l:[['Proposta de um serviço','Listar o que pode dar errado e como você já se previne.'],['Contrato fechado','Mandar o cronograma com as datas das entregas antes da primeira reunião.'],['Implantação','Treinar quem vai usar, não só quem comprou.'],['Renovação chegando','Mostrar os resultados do período um mês antes de vencer.']]}
+};
+var aA='pers';
+function aMonta(){$('#aLista').innerHTML=A[aA].l.map(function(x){return '<div class="r"><div class="pe"><b>Ele pediu</b>'+esc(x[0])+'</div><div class="an"><b>Você antecipa</b>'+esc(x[1])+'</div></div>';}).join('');}
+abas($('#aAbas'),A,aA,function(k){aA=k;aMonta();});aMonta();
+var am=$('#aMeu');am.value=store.get('ua_con_ante')||'';am.addEventListener('input',function(){store.set('ua_con_ante',am.value);});
+
+/* 7. ficha */
+var F=[['nome','Nome (como gosta de ser chamado)'],['empresa','Empresa e cargo'],['foto','Foto e contato salvos?'],['canal','Como gosta de ser atendido (texto, áudio, ligação, horário)'],['pessoal','Hobby, time, família (o que ele contou)'],['elogio','Elogio que eu fiz'],['disse','O que ele disse que precisa (com as palavras dele)'],['agradeci','Como e quando agradeci'],['antecipo','O que vou antecipar'],['proximo','Próximo contato (data e motivo)']];
+var FS=store.get('ua_con_ficha')||{};
+$('#fCampos').innerHTML=F.map(function(x){var ta=['pessoal','disse','antecipo'].indexOf(x[0])>=0;return '<label>'+x[1]+(ta?'<textarea data-k="'+x[0]+'">'+esc(FS[x[0]]||'')+'</textarea>':'<input data-k="'+x[0]+'" value="'+esc(FS[x[0]]||'')+'">')+'</label>';}).join('');
+$('#fCampos').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;FS[k]=e.target.value;store.set('ua_con_ficha',FS);});
+$('#fCopiar').addEventListener('click',function(){var t='FICHA DE CONEXÃO\n'+F.map(function(x){return x[1]+': '+((FS[x[0]]||'').trim()||'-');}).join('\n');copiar(t,this,'Copiar ficha para o CRM');});
+$('#fLimpa').addEventListener('click',function(){FS={};store.set('ua_con_ficha',FS);$('#fCampos').querySelectorAll('input,textarea').forEach(function(el){el.value='';});});
+
+/* checklist */
+var saved=store.get('ua_con_checks')||{};
+var cks=document.querySelectorAll('#checks input');
+cks.forEach(function(cb){cb.checked=!!saved[cb.id];cb.addEventListener('change',function(){saved[cb.id]=cb.checked;store.set('ua_con_checks',saved);});});
+$('#ckZera').addEventListener('click',function(){saved={};store.set('ua_con_checks',saved);cks.forEach(function(cb){cb.checked=false;});});
+
+/* cadastro: mesmo fluxo das outras iscas (api/material.js) */
+var MAT='conexao', K='ua_mat_'+MAT;
+function libera(d,novo){
+  document.body.classList.add('liberado');
+  var pn=(d&&d.nome||'').split(' ')[0];
+  $('#ok-t').textContent=novo?(pn?pn+', o':'O')+' kit de conexão está liberado!':'Bem-vindo de volta'+(pn?', '+pn:'')+'!';
+  $('#ok-p').textContent=novo?'Comece pelo termômetro e depois monte o seu roteiro dos primeiros 30 segundos. Você também recebe cada post novo do blog no seu e-mail.':'O seu kit continua aqui, do jeito que você deixou.';
+}
+var salvo=store.get(K); if(salvo) libera(salvo,false);
+fetch('/api/material?a=adm&material='+MAT,{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(r){ if(r&&r.admin) libera({nome:'Carlos'},false); else if(r&&r.cliente) libera({nome:r.nome||''},false); }).catch(function(){});
+var f=$('#f-lib'), msg=$('.msg',f), bt=$('button',f);
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),whatsapp:f.whatsapp.value.trim(),email:f.email.value.trim()};
+  if(d.nome.length<2){msg.textContent='Informe o seu nome.';return;}
+  if(d.empresa.length<2){msg.textContent='Informe o nome da empresa.';return;}
+  if(d.whatsapp.replace(/\D/g,'').length<10){msg.textContent='Confira o seu WhatsApp com DDD.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){msg.textContent='Confira o seu e-mail.';return;}
+  if(!f.aceite.checked){msg.textContent='Para liberar, marque que concorda com os termos.';return;}
+  bt.disabled=true; msg.textContent='';
+  fetch('/api/material',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'liberar',material:MAT,nome:d.nome,empresa:d.empresa,whatsapp:d.whatsapp,email:d.email,aceite:true,site:f.site.value})})
+    .then(function(r){return r.json().catch(function(){return {};});})
+    .then(function(r){
+      if(!r||!r.ok){bt.disabled=false;msg.textContent=(r&&r.erro)||'Não deu certo agora. Tente de novo.';return;}
+      var vv={nome:d.nome,empresa:d.empresa,data:new Date().toISOString()}; store.set(K,vv); libera(vv,true);
+      window.scrollTo({top:$('.ok').offsetTop-90,behavior:'smooth'});
+    })
+    .catch(function(){bt.disabled=false;msg.textContent='Sem conexão. Tente de novo.';});
+});
+})();
+</script>
+</body>
+</html>

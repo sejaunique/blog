@@ -97,6 +97,13 @@ const MATERIAIS = {
     tag: '4 Rodas do Comercial',
     aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'
   },
+  'conexao': {
+    titulo: 'Kit de Conexão · Os 5 elos do atendimento',
+    descricao: 'Termômetro de conexão, roteiro dos primeiros 30 segundos, gerador de elogio específico, espelho da escuta, mensagens de agradecimento, antecipador por segmento e ficha de conexão do cliente.',
+    url: '/conexao/',
+    tag: 'Kit de Conexão',
+    aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'
+  },
   'mesa-aberta': {
     titulo: 'Mesa Aberta · Kit de Network',
     descricao: 'Raio-x da sua rede, calculadora de quanto vale uma indicação, mapa das 30 pessoas-chave, gerador de pedido de indicação e roteiro do 1 a 1.',

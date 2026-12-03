@@ -1768,6 +1768,96 @@ Fonte da notícia: [Meio & Mensagem](https://www.meioemensagem.com.br/midia/como
    --------------------------------------------------------- */
 window.POSTS_ARQUIVADOS = [
   {
+    slug: "conexao-nao-e-carisma",
+    capa: "assets/capa-conexao-nao-e-carisma.jpg",
+    titulo: "Conexão não é carisma. ==É método.==",
+    data: "2026-12-03",
+    categoria: "Vendas",
+    resumo: "Conexão com o cliente não depende de dom. Começa pelo nome, passa pelo elogio específico, pela escuta que repete, pela gratidão e termina na antecipação. Cinco elos, repetidos em todo atendimento.",
+    texto: `
+Conexão com o cliente não é dom de quem nasceu simpático. É um comportamento que se aprende e se repete: saber o nome, fazer um elogio específico, escutar e repetir o que ouviu, agradecer em cada etapa e antecipar o problema que o cliente ainda não viu. Cinco elos. Quem faz os cinco em todo atendimento deixa de ser comparado pelo preço.
+
+Eu vejo isso toda semana nos times comerciais que acompanho. O vendedor sabe o preço de tudo, sabe o prazo, sabe a tabela de cor. Pergunta pra ele o nome do cliente que ele atendeu ontem.
+
+Silêncio.
+
+Aí o atendimento vira isso: "segue o catálogo", "qualquer dúvida estou à disposição". O cliente recebe, compara com outros três fornecedores e escolhe o mais barato. Não porque ele só liga pra preço. Porque ninguém deu outro motivo pra ele escolher.
+
+> Quando não existe conexão, só sobra o preço pra comparar.
+
+## Elo 1: o nome
+
+Conexão começa no nome. Perguntar o nome, falar o seu, guardar o dele.
+
+No presencial é olho no olho, aperto de mão firme e um "muito prazer, seja muito bem-vindo". Parece básico. Conta quantos vendedores do seu time levantam da cadeira quando o cliente chega.
+
+No WhatsApp é a mesma coisa: "aqui é o Carlos, com quem eu falo?". E salva o contato na hora, com nome, empresa e a foto de quem você está atendendo. Na próxima conversa você sabe com quem está falando, sem precisar rolar o histórico.
+
+E para de chamar cliente de "amigo", "querido", "chefe". Apelido no lugar do nome mostra que você não perguntou.
+
+## Elo 2: o elogio que mostra atenção
+
+Elogio genérico é bajulação. "Que empresa bacana a sua" serve pra qualquer um. E o que serve pra qualquer um não conecta ninguém.
+
+Elogio que conecta é específico. E existem quatro coisas que valem elogio:
+
+- **A escolha.** "Você escolheu o algodão mais pesado. Quem entende de uniforme faz isso."
+- **A decisão.** "Separar o atacado do varejo foi corajoso. Pouca empresa do seu tamanho faz isso."
+- **A empresa.** Algo que você viu de verdade: a loja organizada, o time uniformizado, a história do fundador.
+- **O momento.** Onde ele está no processo. Quem já chegou até o orçamento fez muita coisa certa antes.
+
+==Elogio específico não é simpatia. É prova de que você prestou atenção.==
+
+## Elo 3: escuta que repete
+
+O vendedor ansioso escuta esperando a vez de falar. Já está montando a resposta enquanto o cliente ainda está explicando. E perde justamente a informação mais importante.
+
+Escuta de verdade tem três partes: ouvido atento até o fim, empatia com o que a pessoa disse e, principalmente, repetir.
+
+"Deixa eu ver se entendi: o seu fornecedor atrasou de novo e você tem um evento dia 20. É isso?"
+
+Quando você repete, duas coisas acontecem. Você confirma que entendeu certo. E o cliente sente que foi ouvido, coisa rara hoje em dia. É nesse momento que ele baixa a guarda.
+
+## Elo 4: obrigado em cada etapa
+
+Agradecer não é educação de fim de conversa. É um ponto de contato.
+
+Agradece o tempo da reunião. Agradece a confiança de pedir o orçamento. Agradece a compra. Agradece a indicação. E, o mais esquecido de todos, agradece depois da entrega: "passando pra saber se deu tudo certo e agradecer de novo".
+
+==O obrigado depois da entrega vale mais que o obrigado antes da venda.== É ali que nasce a recompra e a indicação. E é justamente onde quase todo vendedor some.
+
+## Elo 5: antecipar
+
+O último elo é o que separa o vendedor bom do vendedor que o cliente pede pelo nome: entender a necessidade e ofertar além dela, como precaução.
+
+O cliente pediu 50 camisetas pra um evento? Você sugere 5 de reserva nos tamanhos que mais faltam, porque sempre aparece alguém sem camiseta no dia. Pediu um pedido com data apertada? Você avisa do prazo de aprovação da arte junto com o orçamento, não depois.
+
+Antecipar não é empurrar produto. É proteger o cliente de um problema que ele ainda não enxergou. Se ele não precisa, não oferta.
+
+## Como transformar conexão em rotina?
+
+Aqui está o ponto. Todo vendedor faz um ou outro elo num dia bom. O problema é o dia ruim, o cliente chato, a semana de meta apertada.
+
+Conexão não é dom. ==É comportamento repetido.== Por isso eu transformo os cinco elos em checklist de atendimento:
+
+- Perguntei o nome e me apresentei com o meu.
+- Salvei o contato com nome, empresa e foto.
+- Fiz um elogio específico.
+- Repeti o que o cliente disse antes de falar do produto.
+- Agradeci, e agradeci de novo depois da entrega.
+- Antecipei um problema que ele ainda não tinha visto.
+- Registrei tudo no CRM.
+
+O último item é o que segura os outros. O que você descobre na conversa e não anota, se perde. O hobby, o jeito que ele gosta de ser atendido, a decisão que você elogiou. Isso é ouro na próxima conversa.
+
+**Tarefa da semana:** no próximo atendimento, faz um elogio específico e repete o que o cliente disse antes de falar do produto. Depois observa o que muda na conversa.
+
+Montei um kit com as ferramentas que eu uso com os times: o termômetro de conexão do seu atendimento, o roteiro dos primeiros 30 segundos, o gerador de elogio específico, o espelho da escuta, as mensagens de agradecimento pra cada momento da venda e o antecipador por segmento.
+
+[material: Kit de Conexão · Os 5 elos do atendimento | As ferramentas pra você se conectar com o seu lead e o seu cliente. | assets/carlos-explicando.jpg | Termômetro de conexão, com nota; Roteiro dos primeiros 30 segundos; Gerador de elogio específico; Espelho da escuta e mensagens de agradecimento; Antecipador por segmento e ficha de conexão do cliente | Quero o kit de conexão](/conexao/)
+`
+  },
+  {
     slug: "quanto-custa-cada-venda",
     capa: "assets/capa-quanto-custa-cada-venda.jpg",
     titulo: "Seu vendedor é sócio do lucro. ==E do custo?==",

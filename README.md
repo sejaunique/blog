@@ -74,6 +74,7 @@ Gerador atual: `tools/carrossel.py`, na pegada do bloco do Alda.CRM no relatóri
 - `tools/carrossel_cracha.py`: fundo marinho pontilhado, cada slide é um crachá de evento pendurado num cordão verde; capa com foto e etiquetas de nome; tipos capa, frase, versus, passos, chat, lista, cta. Gera a capa do blog 16:9 (`capa_blog`). Usado em `mesas-que-se-abrem` (network, isca `/mesa-aberta/`, palavra MESA).
 
 - `tools/carrossel_planilha.py`: cada slide é uma aba de planilha (.xlsx): barra de fórmula, grade com letras e números, célula selecionada com alça, gráfico inserido, comentário de célula amarelo e as abas embaixo marcando a parte do carrossel; tipos capa, tabela, grafico, versus, formula, checklist, cta. Usado em `quanto-custa-cada-venda` (palavra CONTA).
+- `tools/carrossel_caderneta.py`: cada slide é uma página da caderneta do vendedor (espiral, papel pautado, margem magenta), título em Montserrat e anotações à mão em Caveat, marca-texto verde, riscado magenta, post-it verde, ficha de cliente e print colado com fita; tipos capa, lista, versus, postit, ficha, frase, metodo, print, cta. Usado em `venda-e-relacao` (palavra RELAÇÃO).
 
 **Regra do Carlos (19/11): nenhum carrossel repete o estilo de outro.** Cada carrossel novo ganha um gerador novo, com conceito ligado ao tema; só as cores e a tipografia da Unique se mantêm.
 

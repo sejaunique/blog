@@ -30,6 +30,16 @@
       "permanent": false
     },
     {
+      "source": "/doaquemdoer",
+      "destination": "/doa-a-quem-doer/",
+      "permanent": false
+    },
+    {
+      "source": "/doaquemdoer/",
+      "destination": "/doa-a-quem-doer/",
+      "permanent": false
+    },
+    {
       "source": "/pages/laura",
       "destination": "/pages/laura/",
       "permanent": false

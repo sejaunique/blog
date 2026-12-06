@@ -8,7 +8,9 @@
 //        3. publica o material como entrega da empresa
 //        4. inscreve o e-mail na newsletter do blog (news:assinantes)
 //        5. avisa o Carlos no app (push)
-// Dados (Redis): mat:leads, rl:mat:<ip>, e as chaves area:* e news:* já usadas pelo site.
+//   POST {a:'nota', material, email, empresa, nota, partes, respostas}
+//     -> materiais com autodiagnóstico (nota: true): guarda a nota em mat:nota:<material>:<email> e mat:notas e avisa o Carlos
+// Dados (Redis): mat:leads, mat:notas, mat:nota:*, rl:mat:<ip>, rl:matnota:<ip>, e as chaves area:* e news:* já usadas pelo site.
 
 const crypto = require('crypto');
 const { slugify } = require('./_area/lead.js');
@@ -159,6 +161,14 @@ const MATERIAIS = {
     url: '/black-zona/uniforme/',
     tag: 'Black Zona',
     aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'
+  },
+  'doa-a-quem-doer': {
+    titulo: 'Doa a Quem Doer · A verdade sobre suas vendas',
+    descricao: 'E-book em quadrinhos do Método C.R.M.: o que o vendedor faz, o que o gestor ignora e o que o dono finge não ver, com autodiagnóstico de 15 perguntas e nota de 0 a 15.',
+    url: '/doa-a-quem-doer/',
+    tag: 'Doa a Quem Doer',
+    nota: true,
+    aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'
   }
 };
 
@@ -201,11 +211,18 @@ module.exports = async (req, res) => {
       if (!(v && v.admin)) return res.json({ ok: true, admin: false });
       const [lst] = await redis([['LRANGE', 'mat:leads', 0, 1999]]);
       const leads = (lst || []).map(json).filter(x => x && x.material === mt);
+      // materiais com autodiagnóstico: a última nota de cada pessoa
+      const notas = {};
+      if (MATERIAIS[mt].nota && leads.length) {
+        const emails = [...new Set(leads.slice(0, 30).map(x => x.email))];
+        const vals = await redis([['MGET', ...emails.map(e => 'mat:nota:' + mt + ':' + e)]]);
+        (vals[0] || []).forEach((v, i) => { const o = json(v); if (o) notas[emails[i]] = o.nota; });
+      }
       const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
       return res.json({
         ok: true, admin: true, total: leads.length,
         hoje: leads.filter(x => new Date(x.data).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) === hoje).length,
-        ultimos: leads.slice(0, 30).map(x => ({ nome: x.nome, empresa: x.empresa, slug: x.slug, whatsapp: x.whatsapp, email: x.email, data: x.data, segmento: x.segmento || '' }))
+        ultimos: leads.slice(0, 30).map(x => ({ nome: x.nome, empresa: x.empresa, slug: x.slug, whatsapp: x.whatsapp, email: x.email, data: x.data, segmento: x.segmento || '', nota: notas[x.email] }))
       });
     } catch (e) { return res.json({ ok: true, admin: false }); }
   }
@@ -217,6 +234,28 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   try {
     const b = corpo(req);
+    // POST {a:'nota', material, email, empresa, nota, partes, respostas}
+    // -> guarda a nota do autodiagnóstico de quem já se cadastrou (materiais com nota: true) e avisa o Carlos no app
+    if (b.a === 'nota') {
+      const m = MATERIAIS[b.material];
+      if (!m || !m.nota) return res.status(404).json({ ok: false });
+      const email = String(b.email || '').toLowerCase().trim().slice(0, 120);
+      const slug = slugify(limpa(b.empresa, 80));
+      if (!EMAIL.test(email) || slug.length < 2) return res.status(400).json({ ok: false });
+      const nota = Math.max(0, Math.min(15, parseInt(b.nota, 10) || 0));
+      const partes = (Array.isArray(b.partes) ? b.partes : []).slice(0, 3).map(x => Math.max(0, Math.min(5, parseInt(x, 10) || 0)));
+      const respostas = (Array.isArray(b.respostas) ? b.respostas : []).slice(0, 15).map(x => x === true);
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+      const [n, , existe, user] = await redis([['INCR', 'rl:matnota:' + ip], ['EXPIRE', 'rl:matnota:' + ip, 3600], ['EXISTS', 'area:user:' + slug + ':' + email], ['GET', 'area:user:' + slug + ':' + email]]);
+      if (n > 20) return res.status(429).json({ ok: false });
+      if (!existe) return res.status(404).json({ ok: false }); // só quem se cadastrou
+      const u = json(user) || {};
+      const faixa = nota <= 5 ? 'crítico' : nota <= 10 ? 'solto' : 'na frente';
+      const reg = { material: b.material, email, slug, nome: u.nome || '', empresa: u.empresaNome || '', whatsapp: u.whatsapp || '', nota, faixa, partes, respostas, data: new Date().toISOString() };
+      await redis([['SET', 'mat:nota:' + b.material + ':' + email, JSON.stringify(reg)], ['LPUSH', 'mat:notas', JSON.stringify(reg)], ['LTRIM', 'mat:notas', 0, 1999]]);
+      try { await notifica(redis, { titulo: 'Nota ' + nota + '/15 · ' + m.titulo.split(' · ')[0], texto: (reg.empresa || slug) + ' · ' + (reg.nome || email) + ' · ' + faixa + ' (vendedor ' + (partes[0] || 0) + ', gestor ' + (partes[1] || 0) + ', dono ' + (partes[2] || 0) + ')', url: '/area/admin/#empresas/' + slug }); } catch (e) { /* aviso é opcional */ }
+      return res.json({ ok: true });
+    }
     if (b.a !== 'liberar') return res.status(400).json({ ok: false });
     if (b.site) return res.json({ ok: true }); // campo isca: robô
     const m = MATERIAIS[b.material];

@@ -45,6 +45,12 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Raio-x do kit no topo (salvo no aparelho), sincronizado com o "Já temos" de cada cartão.
 - Fotos de exemplo em `assets/catalogo/` (lookbook, conceito, referencia, kit, tecido). O Catálogo que vende aponta para esta página.
 
+## E-book "Doa a Quem Doer" (`/doa-a-quem-doer/`)
+
+- E-book em quadrinhos do Método C.R.M. (vendedor, gestor, dono), com cadastro (material `doa-a-quem-doer` em `api/material.js`) e autodiagnóstico de 15 perguntas (nota de 0 a 15, salva no aparelho).
+- O botão "Ver meu resultado e agendar o diagnóstico" manda a nota para `POST /api/material {a:'nota'}` (só de quem já se cadastrou), grava em `mat:nota:doa-a-quem-doer:<email>` e `mat:notas`, avisa o Carlos no app e abre a agenda do Google.
+- Páginas de HQ em `doa-a-quem-doer/img/` (capa, p1a…p3b). Capa de compartilhamento: `assets/og/doa-a-quem-doer.jpg`.
+
 ## Prévia dos links (WhatsApp, Instagram, LinkedIn)
 
 Depois de publicar ou editar um post, rode `python3 tools/gerar_paginas.py`.

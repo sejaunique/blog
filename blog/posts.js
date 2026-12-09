@@ -61,6 +61,78 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 
 window.POSTS = [
   {
+    slug: "o-pao-e-o-mesmo",
+    capa: "assets/capa-ponto-de-referencia.jpg",
+    titulo: "O pão é o mesmo. ==O que mudou foi o que ele esperava.==",
+    data: "2026-12-09",
+    categoria: "Gestão",
+    resumo: "Dê pão todo dia e, no dia em que faltar, ele te odeia. Na psicologia isso se chama ponto de referência. No comercial, explica o vendedor acomodado no salário, na comissão de sempre e na venda que cai no colo.",
+    texto: `
+Dê pão a um homem todo dia, e no dia em que faltar, ele te odeia.
+
+Deixe um homem com fome um mês, e no dia em que você der pão, ele te ama.
+
+O pão é o mesmo. ==O que mudou foi o que ele esperava.==
+
+## Ponto de referência
+
+Na psicologia, isso se chama **ponto de referência**.
+
+A gente não sente o que recebe. Sente a ==distância entre o que recebe e o que esperava==.
+
+Em 1995, pesquisadores analisaram o rosto dos medalhistas da Olimpíada de Barcelona. Quem ganhou bronze parecia mais feliz do que quem ganhou prata.
+
+A prata se comparava com o ouro que escapou. O bronze se comparava com ficar sem medalha.
+
+> Quem entrega o extra todo dia ensina os outros a chamar o extra de obrigação.
+
+A maioria das pessoas passa a vida inteira sem saber disso. Não por falta de inteligência. É que ninguém nunca entregou essa ideia para elas.
+
+## Agora leva isso para o seu comercial
+
+Olha para o seu time de vendas com essa lente.
+
+O vendedor que recebe o mesmo salário todo mês, a mesma comissão de sempre e os mesmos leads chegando pelo tráfego já ajustou o ponto de referência dele. Aquilo virou o normal. Virou ==obrigação da empresa==, não conquista dele.
+
+E aí começa o comportamento que todo dono conhece:
+
+- Fica esperando a venda cair no colo
+- Fica esperando o tráfego mandar lead
+- Fica esperando o cliente voltar sozinho
+
+Ele não está com fome. Está acostumado com o pão.
+
+## Bonificação: o pão que não é todo dia
+
+É aqui que entra a **bonificação**.
+
+A bonificação não pode ser mais um pão diário. Se ela vira fixa, vira salário, e o vendedor para de sentir. Ela precisa ser ==conquistada==: ligada a meta batida e a comportamento executado. Abordagem feita, follow-up em dia, cliente da base reativado.
+
+Bônus que chega sempre, independente do que foi feito, só sobe o ponto de referência. E aí, no mês em que não vier, você vira o vilão.
+
+## Responsabilidade: o outro lado da balança
+
+E tem o outro lado, que pouca empresa tem coragem de aplicar: a **responsabilidade**.
+
+Não bateu a meta? Não executou o comportamento combinado? Tem consequência. Não é castigo, é ==regra clara combinada antes==: o bônus não vem, a carteira é redistribuída, o vendedor entra num plano de recuperação com prazo.
+
+Sem consequência, a meta vira sugestão. E sugestão ninguém persegue.
+
+## O que muda o jogo
+
+O dinheiro pode ser o mesmo. O que muda o comportamento do time é ==o que ele espera==.
+
+- Salário fixo é o pão de todo dia: necessário, mas não move ninguém
+- Comissão é o que todo mundo já espera receber
+- Bônus por meta e por comportamento é o extra que precisa ser conquistado
+- Responsabilidade é a regra que dá peso a tudo isso
+
+Comportamento Repetido Muda. Mas só repete quem tem um motivo para repetir.
+
+[material: Comissão OTE + Bônus de comportamento | Monte a remuneração do seu time com fixo, comissão e bônus ligado a meta e comportamento. | assets/capa-ponto-de-referencia.jpg | Calculadora de OTE do vendedor; Bônus por comportamento, não só por resultado; Exemplos de regra clara de meta; Como evitar que o bônus vire salário | Quero a calculadora](/comissao-ote/)
+`
+  },
+  {
     slug: "piloto-automatico-de-merda",
     capa: "assets/capa-inercia-comercial.jpg",
     titulo: "Tira esse ==piloto automático== da cabeça do seu comercial",

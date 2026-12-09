@@ -691,13 +691,15 @@ try{ setTimeout(function(){ fetch("/api/newsletter?a=verificar",{keepalive:true}
     var h=location.hash.replace('#','');
     var p=POSTS.filter(function(x){return x.slug===h;})[0];
     document.querySelectorAll('[data-nav]').forEach(function(a){a.removeAttribute('aria-current');});
-    if(p){ post(p); window.scrollTo(0,0); return; }
+    if(p){ post(p); window.scrollTo(0,0); try{ if(location.pathname!=='/blog/'+p.slug+'/') history.replaceState(null,'','/blog/'+p.slug+'/'); }catch(e){} return; }
+    try{ if(location.pathname!=='/blog/') history.replaceState(null,'','/blog/'+location.hash); }catch(e){}
     document.title=C.nome||'Blog';
     lista();
     var n=document.querySelector('[data-nav="'+(h==='sobre'?'sobre':'inicio')+'"]'); if(n) n.setAttribute('aria-current','page');
     if(h==='sobre'){ var s=document.getElementById('sobre'); if(s) s.scrollIntoView(); } else window.scrollTo(0,0);
   }
   window.addEventListener('hashchange', rota);
+  window.addEventListener('popstate', function(){ if(!location.hash && /^\/blog\/[a-z0-9-]+\/$/.test(location.pathname)){ location.hash=location.pathname.split('/')[2]; } });
   rota();
 })();
 </script>

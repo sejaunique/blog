@@ -61,6 +61,74 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 
 window.POSTS = [
   {
+    slug: "piloto-automatico-de-merda",
+    capa: "assets/capa-inercia-comercial.jpg",
+    titulo: "Tira esse ==piloto automático== da cabeça do seu comercial",
+    data: "2026-12-08",
+    categoria: "Gestão",
+    resumo: "Uma venda dá errado e o comercial trava como se não existisse mais saída. O problema quase nunca é o cliente. É a qualificação. E a solução é uma só: sentar com o time e montar o plano de saída.",
+    texto: `
+Que teimosia existe num departamento comercial.
+
+Uma venda dá problema e, de repente, ela vira a verdade absoluta do time. A situação toma conta. Parece que não existe mais solução, não existe mais saída, não existe mais como mudar.
+
+E o pior nem é o problema. É ==não reconhecer o erro==.
+
+Em vez de olhar para o que deu errado, o comercial justifica. Transforma aquilo num impasse sagrado, quase uma lei de família: "é assim que é", "esse cliente é assim", "o mercado está assim". Pronto. Assunto encerrado, venda enterrada.
+
+## Todo mundo esperando o sim
+
+A grande questão é que todo mundo está esperando alguma coisa. Uma resposta. Um avanço. Um sim.
+
+Mas quase ninguém para e se liga que o que está errado de verdade aconteceu lá atrás: ==na qualificação==.
+
+> A venda não morre na objeção. Ela morre na qualificação mal feita.
+
+## Qualificar é comunicar
+
+Qualificação não é formulário. É ==comunicação assertiva==.
+
+É você saber, com clareza, o que consegue resolver para aquele cliente e o que não consegue. É entender o que cabe dentro do seu pincel.
+
+Então a pergunta que o vendedor precisa se fazer é simples:
+
+- O que eu consigo resolver para esse cliente?
+- O que eu preciso perguntar para entender isso direito?
+- Em que ordem eu preciso conduzir essa conversa?
+
+Quando a comunicação está certa, o script entra na ordem certa. E quando o script está na ordem certa, a venda para de depender de sorte.
+
+A comunicação é vital. E o script na ordem certa é o que transforma uma conversa qualquer numa ==venda qualificada==.
+
+## Tira esse piloto automático de merda da cabeça
+
+O maior inimigo do comercial não é o concorrente. É o **piloto automático**.
+
+É o vendedor que manda o mesmo orçamento do mesmo jeito, faz o mesmo follow-up do mesmo jeito, ouve a mesma objeção do mesmo jeito e espera um resultado diferente.
+
+Se tem alguma coisa travando a venda, a única saída é uma só:
+
+> Sentar a porra da bunda na cadeira junto com o time comercial e montar um plano de saída.
+
+Não é reclamar no grupo. Não é culpar o cliente. Não é esperar o mês virar. É sentar, olhar o que aconteceu e decidir o que vai mudar.
+
+## O time evolui pela estatística
+
+É assim que um time comercial evolui de verdade: ==pela estatística==, não pelo achismo.
+
+- A ação deu certo? **Repete.**
+- Deu certo de novo? **Repete.**
+- Deu errado? Anota.
+- Deu errado de novo? Quando o número fica significativo, **muda.**
+
+Sem drama, sem teimosia, sem venda virando verdade absoluta. Só comportamento, medição e ajuste.
+
+É isso que a gente chama de **Comportamento Repetido Muda**. O que funciona, vira rotina. O que não funciona, sai da rotina. E o comercial sai da inércia.
+
+Esse é o meu desabafo. Desse jeito mesmo.
+`
+  },
+  {
     slug: "quatro-perguntas",
     capa: "assets/capa-quatro-perguntas.jpg",
     titulo: "Responda 4 perguntas. ==O que isso tem a ver com vendas?==",

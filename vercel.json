@@ -51,7 +51,17 @@
     },
     {
       "source": "/remuneracao-lideranca",
-      "destination": "/remuneracao-lideranca/",
+      "destination": "/cargos-comerciais/",
+      "permanent": false
+    },
+    {
+      "source": "/remuneracao-lideranca/",
+      "destination": "/cargos-comerciais/",
+      "permanent": false
+    },
+    {
+      "source": "/cargos-comerciais",
+      "destination": "/cargos-comerciais/",
       "permanent": false
     },
     {

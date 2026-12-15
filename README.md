@@ -24,11 +24,14 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Seções com link direto: `app/#cac`, `#comissao`, `#final`, `#ote`, `#bonificacao`, `#trabalhista`.
 - Post arquivado: `quanto-custa-cada-venda`. Carrossel: `instagram/quanto-custa-cada-venda/`, estilo planilha (`tools/carrossel_planilha.py`), palavra CONTA.
 
-## Calculadora "Remuneração da liderança" (`/remuneracao-lideranca/`)
+## Ferramenta "Cargos do time comercial" (`/cargos-comerciais/`)
 
-- Salário, comissão e bônus de supervisor e gerente: convencional, OTE e comparação com teste de transição nos últimos 6 meses.
-- Aberta, sem cadastro e com `noindex` (só quem tem o link chega). Casos salvos no aparelho (`remun-v1`, `remun-v1-casos`).
-- Capa: `assets/og/remuneracao-lideranca.jpg`.
+- 7 cargos no cenário de atacado: `sdr`, `social`, `jr`, `pl`, `sr`, `sup`, `ger`. Para cada um: quanto pagar (convencional, OTE ou comparação), como contratar, o que faz, rotina e maiores erros.
+- Link direto: `/cargos-comerciais/#sup` ou `#sup/erros` (abas: `contratar`, `fazer`, `rotina`, `erros`).
+- Todo o conteúdo e os valores iniciais ficam em `cargos-comerciais/cargos.js`. As contas e a tela ficam no `index.html`.
+- Aberta, sem cadastro e com `noindex`. Dados salvos no aparelho (`cargos-v1`, `cargos-v1-casos`).
+- `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
+- Capa: `assets/og/cargos-comerciais.jpg`.
 
 ## Ferramenta "Catálogo que vende" (`/catalogo-que-vende/`)
 

@@ -24,6 +24,12 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Seções com link direto: `app/#cac`, `#comissao`, `#final`, `#ote`, `#bonificacao`, `#trabalhista`.
 - Post arquivado: `quanto-custa-cada-venda`. Carrossel: `instagram/quanto-custa-cada-venda/`, estilo planilha (`tools/carrossel_planilha.py`), palavra CONTA.
 
+## Calculadora "Remuneração da liderança" (`/remuneracao-lideranca/`)
+
+- Salário, comissão e bônus de supervisor e gerente: convencional, OTE e comparação com teste de transição nos últimos 6 meses.
+- Aberta, sem cadastro e com `noindex` (só quem tem o link chega). Casos salvos no aparelho (`remun-v1`, `remun-v1-casos`).
+- Capa: `assets/og/remuneracao-lideranca.jpg`.
+
 ## Ferramenta "Catálogo que vende" (`/catalogo-que-vende/`)
 
 - Isca com cadastro (material `catalogo-que-vende` em `api/material.js`), com duas trilhas: `varejo` (varejo e e-commerce) e `personalizado` (personalizado e uniformes). Link direto da trilha: `/catalogo-que-vende/?s=varejo` ou `?s=personalizado`.

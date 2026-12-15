@@ -50,6 +50,11 @@
       "permanent": false
     },
     {
+      "source": "/remuneracao-lideranca",
+      "destination": "/remuneracao-lideranca/",
+      "permanent": false
+    },
+    {
       "source": "/relatorios/coloratto-festas",
       "destination": "/relatorios/coloratto-festas/",
       "permanent": false

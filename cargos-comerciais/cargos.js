@@ -24,8 +24,8 @@ window.CARGOS = [
   ['Tratar como cargo de estagiário','É a primeira voz da sua empresa no ouvido do lojista. Se ela é fraca, o resto nem começa.','Treine produto e mercado como você treina vendedor.'],
   ['Cobrar venda de quem não fecha','Se o vendedor não converte, o SDR perde a comissão por culpa dos outros e vai embora.','Cobre dele volume e qualidade. A conversão é do vendedor.']],
  teste:['O perfil do lojista ideal está escrito','Existe critério claro do que é oportunidade boa','O CRM registra todos os contatos','Tem vendedor com agenda para atender o que ele gerar','Existe roteiro de abordagem e de objeções','Alguém vai ouvir as ligações dele toda semana'],
- calc:{meta:40,ind:75,indmin:70,fixo:2100,pct:15,bonus:300,r1:12,r2:15,r3:20,ote:3000,mix:70,peso:67},
- mkt:'Início de carreira: R$ 2.000 a R$ 3.500',indL:'Oportunidades aceitas pelo vendedor',indR:'dos contatos entregues forem aceitos pelo vendedor'},
+ calc:{meta:40,ind:75,indmin:70,fixo:2500,pct:15,bonus:300,r1:12,r2:15,r3:20,ote:3400,mix:74,peso:67},
+ mkt:'Mercado: média de R$ 2.474',indL:'Oportunidades aceitas pelo vendedor',indR:'dos contatos entregues forem aceitos pelo vendedor'},
 
 {id:'social',g:'Abre a porta',n:'Social selling',sub:'Vendas pelas redes',q:true,
  missao:'Transformar seguidor, curtida e comentário em conversa com lojista, e conversa em oportunidade para o vendedor.',
@@ -50,7 +50,7 @@ window.CARGOS = [
   ['Não apresentar o vendedor','O lojista cria relação com um e, do nada, outro manda tabela de preço. Ele some.','Passagem com nome, contexto e motivo, na mesma conversa.']],
  teste:['O perfil mostra claramente que vocês vendem no atacado','Pedido mínimo e regiões atendidas são fáceis de achar','Já existe alguém cuidando do conteúdo','O CRM ou as etiquetas estão prontos para receber as conversas','O vendedor sabe que vai receber oportunidade das redes','O tom de voz da marca está combinado'],
  calc:{meta:30,ind:75,indmin:70,fixo:2100,pct:20,bonus:300,r1:16,r2:20,r3:26,ote:3000,mix:70,peso:67},
- mkt:'Há pouco dado. Vagas vistas: perto de R$ 2.500',indL:'Oportunidades aceitas pelo vendedor',indR:'das oportunidades entregues forem aceitas pelo vendedor'},
+ mkt:'Há pouco dado: perto de R$ 2.300',indL:'Oportunidades aceitas pelo vendedor',indR:'das oportunidades entregues forem aceitas pelo vendedor'},
 
 {id:'jr',g:'Vende',n:'Vendedor júnior',sub:'Em formação',
  missao:'Aprender o processo, atender lojista pequeno e criar o hábito comercial certo antes de criar vício.',
@@ -75,7 +75,7 @@ window.CARGOS = [
   ['Cobrar só o resultado','Sem olhar a rotina, você descobre no fim do mês o que dava para corrigir no dia 5.','Cobre comportamento toda semana. Comportamento repetido muda.']],
  teste:['O processo de venda está escrito','Tem alguém com tempo para treinar toda semana','Existe meta de entrada, menor que a do time','Produto, tabela e prazos estão em um material simples','Tem lista mista de clientes para ele começar','O salário cobre o piso da categoria na sua cidade'],
  calc:{meta:30000,ind:92,indmin:90,fixo:2000,pct:2,bonus:200,r1:1.5,r2:2,r3:2.5,ote:2800,mix:71,peso:75},
- mkt:'Vendedor do atacado: R$ 1.931 a R$ 2.420',indL:'Rotina cumprida no CRM',indR:'da rotina combinada estiver registrada no CRM'},
+ mkt:'Média no atacado: R$ 2.304',indL:'Rotina cumprida no CRM',indR:'da rotina combinada estiver registrada no CRM'},
 
 {id:'pl',g:'Vende',n:'Vendedor pleno',sub:'O motor da meta',
  missao:'Fazer a carteira comprar todo mês, recuperar quem parou e trazer loja nova sem precisar ser empurrado.',
@@ -100,7 +100,7 @@ window.CARGOS = [
   ['Deixar o cliente no WhatsApp pessoal','Quando ele sai, leva a carteira no bolso.','Número da empresa e histórico no CRM desde o primeiro dia.']],
  teste:['A carteira dele está definida e tem tamanho que cabe no mês','A política de desconto está escrita','O número de WhatsApp é da empresa','A regra de comissão está por escrito','O estoque e o prazo são fáceis de consultar','Existe reunião semanal de funil'],
  calc:{meta:60000,ind:75,indmin:70,fixo:2200,pct:2,bonus:400,r1:1.5,r2:2,r3:2.5,ote:3800,mix:58,peso:75},
- mkt:'Vendedor do atacado: R$ 1.931 a R$ 2.420',indL:'Clientes ativos que recompraram',indR:'dos clientes ativos da carteira recomprarem'},
+ mkt:'Média no atacado: R$ 2.304',indL:'Clientes ativos que recompraram',indR:'dos clientes ativos da carteira recomprarem'},
 
 {id:'sr',g:'Vende',n:'Vendedor sênior',sub:'Contas grandes',
  missao:'Conquistar e expandir as contas que mudam o mês da empresa, protegendo margem e relação.',
@@ -125,7 +125,7 @@ window.CARGOS = [
   ['Registrar como PJ e cobrar como CLT','Horário, chefe e exclusividade com nota fiscal podem virar processo trabalhista.','Defina o vínculo com o contador ou advogado antes de contratar.']],
  teste:['As contas-chave estão listadas, com volume e margem','Existe limite de desconto e contrapartida','Cada conta grande tem um segundo contato na empresa','Há carreira de especialista, sem obrigar a liderar','Estoque e produção conseguem atender volume','O histórico das contas está no CRM'],
  calc:{meta:120000,ind:32,indmin:30,fixo:2500,pct:2,bonus:800,r1:1.5,r2:2,r3:2.5,ote:5700,mix:44,peso:75},
- mkt:'Vendedor do atacado: R$ 1.931 a R$ 2.420',indL:'Margem média realizada',indR:'de margem média for mantida'},
+ mkt:'Média no atacado: R$ 2.304',indL:'Margem média realizada',indR:'de margem média for mantida'},
 
 {id:'sup',g:'Lidera',n:'Supervisor',sub:'Líder do dia a dia',lead:true,
  missao:'Fazer o time repetir o comportamento certo todos os dias. O resultado dele é o resultado dos outros.',
@@ -152,7 +152,7 @@ window.CARGOS = [
  testeT:'Esse vendedor está pronto para ser supervisor?',testeP:'Marque só o que você já viu acontecer, não o que você espera.',
  teste:['Ajuda colega a vender sem ganhar nada com isso','Cumpre a rotina e o CRM mesmo quando ninguém olha','Ouve crítica e muda o comportamento','Já teve conversa difícil com alguém, com respeito','Fala “nós” quando bate a meta e “eu” quando erra','Ensina e repete sem perder a paciência','Olha o número antes de dar opinião','Quer o cargo sabendo que vai vender menos'],
  calc:{meta:300000,ind:75,indmin:70,fixo:4000,pct:.4,bonus:500,r1:.3,r2:.4,r3:.5,ote:5700,mix:70,peso:70},
- mkt:'Média de mercado: R$ 3.912',indL:'Vendedores que bateram a meta',indR:'dos vendedores baterem a meta'},
+ mkt:'Média de mercado: R$ 4.011',indL:'Vendedores que bateram a meta',indR:'dos vendedores baterem a meta'},
 
 {id:'ger',g:'Lidera',n:'Gerente',sub:'Dono do número',lead:true,
  missao:'Construir a máquina: estratégia, processo, pessoas e margem, para a venda acontecer sem depender do dono.',
@@ -177,5 +177,21 @@ window.CARGOS = [
   ['Colocar gerente onde faltava supervisor','Com 4 vendedores e um gerente estratégico, ninguém acompanha o dia a dia.','Time pequeno precisa de supervisor. Gerente vem quando há times ou complexidade.']],
  teste:['A meta da empresa tem número e prazo','A alçada dele está escrita','Margem e custo comercial são medidos','Existe pelo menos um supervisor ou plano para ter','A reunião semanal com a direção está marcada','O dono aceita deixar de aprovar tudo'],
  calc:{meta:600000,ind:32,indmin:30,fixo:7000,pct:.35,bonus:900,r1:.25,r2:.35,r3:.45,ote:10000,mix:70,peso:70},
- mkt:'Média de mercado: R$ 6.905',indL:'Margem média realizada',indR:'de margem média for mantida'}
+ mkt:'Média de mercado: R$ 7.183',indL:'Margem média realizada',indR:'de margem média for mantida'}
+];
+
+/* Tabela "Quanto o mercado paga". Conferida em 15/12/2026. cargo, título, fixo, com variável, observação, fonte, link */
+window.MERCADO = [
+['sdr','SDR júnior','R$ 2.800 a 3.500','R$ 3.600 a 4.700','Puxa para empresa de tecnologia','Contact SDR','https://contactsdr.com.br/salarios-sdr-bdr-ldr-2025/'],
+['sdr','SDR pleno','R$ 3.800 a 5.000','R$ 5.300 a 7.000','Puxa para empresa de tecnologia','Contact SDR','https://contactsdr.com.br/salarios-sdr-bdr-ldr-2025/'],
+['sdr','SDR sênior','R$ 5.500 a 7.000','R$ 7.500 a 10.500','Puxa para empresa de tecnologia','Contact SDR','https://contactsdr.com.br/salarios-sdr-bdr-ldr-2025/'],
+['sdr','SDR, média geral','R$ 2.474','','Pesquisa de inside sales, mais perto do atacado','Meetime, citada por SDR Max','https://sdrmax.com.br/blog/quanto-ganha-um-sdr'],
+['social','Social selling','Cerca de R$ 2.300','','Só 3 salários informados, em São Paulo. É pista','Glassdoor','https://www.glassdoor.com.br/Sal%C3%A1rios/s%C3%A3o-paulo-social-seller-sal%C3%A1rio-SRCH_IL.0,9_IS3937_KO10,23.htm'],
+['jr','Vendedor júnior','R$ 1.518 a 1.665','','Vendedor em geral, até 2 anos, dados de 2025','Empregos.com.br, com a RAIS','https://www.empregos.com.br/salario/vendedor'],
+['pl','Vendedor pleno','R$ 1.665 a 2.908','','Vendedor em geral, de 2 a 5 anos, dados de 2025','Empregos.com.br, com a RAIS','https://www.empregos.com.br/salario/vendedor'],
+['sr','Vendedor sênior','R$ 2.908 a 4.684','','Vendedor em geral, mais de 5 anos, dados de 2025','Empregos.com.br, com a RAIS','https://www.empregos.com.br/salario/vendedor'],
+['jr pl sr','Vendedor do atacado','Média de R$ 2.304','','Metade ganha até R$ 2.032. Todos os níveis juntos','Portal Salário, com o CAGED','https://www.salario.com.br/profissao/vendedor-em-comercio-atacadista-cbo-521105'],
+['sup','Supervisor','Média de R$ 4.011','Cerca de R$ 6.500','Metade ganha até R$ 3.000 de fixo. Variável: Glassdoor','Portal Salário, com o CAGED','https://www.salario.com.br/profissao/supervisor-de-vendas-comercial-cbo-520110/'],
+['ger','Gerente de vendas','Média de R$ 7.183','','Metade ganha até R$ 3.388. Inclui gerente de loja','Portal Salário, com o CAGED','https://www.salario.com.br/profissao/gerente-de-vendas-cbo-142320'],
+['ger','Gerente regional','R$ 11.750 a 21.100','','Pequena e média empresa','Robert Half 2026, citado por Foursales','https://blog.foursales.com.br/salario-gerente-de-vendas/']
 ];

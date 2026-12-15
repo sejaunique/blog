@@ -1051,6 +1051,13 @@
   }
 }
 
+.cx .mk td,.cx .mk th{white-space:normal;vertical-align:top;padding:12px 10px;text-align:left}
+.cx .mk td:not(:first-child){font-weight:700;width:25%}
+.cx .mk small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.cx .mk small a{color:inherit;text-decoration:underline}
+.cx .mk tr.on td{background:var(--soft)}
+.cx .mk tr.on td:first-child{box-shadow:inset 5px 0 var(--ote);padding-left:16px}
+@media(max-width:600px){.cx .mk td,.cx .mk th{padding:10px 6px;font-size:14px}.cx .mk td:not(:first-child){width:29%}}
 @media print {
   .top, .foot, [data-newsletter], .cx .hero, .cx .esc, .cx .tabs, .cx .estr, .cx .cta, .cx .nota, .cx #dock, .cx #save, .cx .forms, .cx .tp > .pan, .cx button, .cx #trans {
     display: none !important;
@@ -1117,13 +1124,18 @@
 <div class="pn" id="p-erros" role="tabpanel" aria-labelledby="tb-erros"></div>
 </section>
 
+<section class="estr" id="mercado" aria-labelledby="t4"><h2 id="t4">Quanto o mercado paga?</h2>
+<p class="mut">Valores por mês no Brasil, consultados em dezembro de 2026. O cargo que você escolheu fica em destaque.</p>
+<div class="pan"><table class="mk"><thead><tr><th>Cargo</th><th>Salário fixo</th><th>Com variável</th></tr></thead><tbody id="mk"></tbody></table>
+<p class="mut" style="margin-top:14px">Traço quer dizer que não achamos dado confiável. Média sobe com poucos salários altos, por isso vale olhar também quanto ganha a metade de baixo.</p></div></section>
+
 <section class="estr" aria-labelledby="t3"><h2 id="t3">Quanto custa a estrutura inteira?</h2>
 <p class="mut">Coloque quantas pessoas você quer em cada cargo. Os valores vêm do que você montou acima, com 100% da meta batida e encargos estimados.</p>
 <div class="pan"><div id="est"></div><div class="tot" id="esttot"></div><p class="mut" id="estmsg" role="status"></p></div></section>
 
 <section class="cta"><div><h2>Quer montar isso dentro da sua empresa?</h2><p>A Unique desenha o cargo, o pagamento e a rotina com você e com o seu time.</p></div><a class="btn verde" href="/diagnostico/">Faça seu diagnóstico</a></section>
 
-<div class="nota mut"><p><b>De onde vêm os números.</b> Salários de vendedor do atacado, supervisor e gerente: Portal Salário, com dados do CAGED de 2026. SDR: FM2S, 2026. Social selling: poucos anúncios de vaga, use só como pista. Pesquisa sobre promoção de vendedores: <a href="https://www.nber.org/papers/w24343" target="_blank" rel="noopener">Benson, Li e Shue, 2018</a>.</p>
+<div class="nota mut"><p><b>De onde vêm os números.</b> A fonte de cada salário está na tabela “Quanto o mercado paga”. Variável do supervisor: <a href="https://www.glassdoor.com.br/Sal%C3%A1rios/supervisor-comercial-de-vendas-sal%C3%A1rio-SRCH_KO0,30.htm" target="_blank" rel="noopener">Glassdoor</a>. Pesquisa sobre promoção de vendedores: <a href="https://www.nber.org/papers/w24343" target="_blank" rel="noopener">Benson, Li e Shue, 2018</a>.</p>
 <p>Metas, percentuais, bônus, indicadores e encargos que abrem na tela são pontos de partida da ferramenta, não regra de mercado. Confira o piso da categoria na sua cidade.</p>
 <p>Encargos variam com o regime tributário, e o tratamento de comissão e bônus na folha depende de como foram contratados. Confirme com o contador antes de fechar.</p>
 <p>Quer o regulamento completo do plano do vendedor? Use a <a href="/comissao-ote/">calculadora de comissão OTE</a>.</p></div>
@@ -1148,6 +1160,7 @@ let S={cargo:'sdr',view:'conv',tab:'pagar',nome:'',ck:{},...base()};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 function merge(o){const b=base(),d=b.d;if(o.d)for(const k in d)Object.assign(d[k],o.d[k]);
  else{Object.assign(d.sup,o.s);Object.assign(d.ger,o.g)} /* casos da versão antiga, só supervisor e gerente */
+ if(d.sdr.fixo===2100&&d.sdr.ote===3000&&d.sdr.mix===70)Object.assign(d.sdr,{fixo:2500,ote:3400,mix:74}); /* exemplo antigo do SDR, sem alteração da pessoa */
  const ant={s:'sup',g:'ger'};return{cargo:by[o.cargo]?o.cargo:ant[o.cargo]||'sdr',view:['conv','ote','comp'].includes(o.view)?o.view:'conv',tab:TABS.some(t=>t[0]===o.tab)?o.tab:'pagar',nome:String(o.nome||''),ck:o.ck||{},d,qt:{...b.qt,...o.qt}}}
 const ant=read(KEY)||read('remun-v1');if(ant)S=merge(ant);
 if(!read(KEY+'-casos')&&read('remun-v1-casos'))write(KEY+'-casos',read('remun-v1-casos'));
@@ -1272,7 +1285,9 @@ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="tb-${t[0]}" data-t="${t[
 function aba(){for(const b of $('tabs').children){const on=b.dataset.t===S.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+b.dataset.t).hidden=!on}
  const t=$('tb-'+S.tab);$('tabs').scrollTo({left:t.offsetLeft-$('tabs').clientWidth/2+t.offsetWidth/2});
  const h='#'+S.cargo+(S.tab==='pagar'?'':'/'+S.tab);if(location.hash!==h)history.replaceState(null,'',h);write(KEY,S);draw()}
-function tudo(){for(const b of $('menu').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===S.cargo);for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===S.view);
+const nb=s=>esc(s).replace(/R\$ /g,'R$\u00a0').replace(/ a (\d)/g,' a\u00a0$1');
+$('mk').innerHTML=window.MERCADO.map(m=>`<tr data-m="${m[0]}"><td><b>${esc(m[1])}</b><small>${esc(m[4])}. <a href="${esc(m[6])}" target="_blank" rel="noopener">${esc(m[5])}</a></small></td><td>${nb(m[2])}</td><td>${nb(m[3]||'–')}</td></tr>`).join('');
+function tudo(){for(const r of $('mk').rows)r.className=r.dataset.m.split(' ').includes(S.cargo)?'on':'';for(const b of $('menu').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===S.cargo);for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===S.view);
  conteudo();forms();$('nome').value=S.nome;out();aba()}
 function doHash(){const[c,t]=location.hash.slice(1).split('/');if(!by[c])return false;S.cargo=c;S.tab=TABS.some(x=>x[0]===t)?t:'pagar';return true}
 const list=()=>{const c=read(KEY+'-casos')||{};$('cases').replaceChildren(...(Object.keys(c).length?Object.keys(c).sort():['']).map(n=>{const o=document.createElement('option');o.value=n;o.textContent=n||'Nenhum caso salvo';return o}))},say=t=>$('msg').textContent=t;

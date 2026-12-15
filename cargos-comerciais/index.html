@@ -1073,6 +1073,17 @@
 .cx #tip span{display:block;font-size:13px;font-weight:700;color:#00e676}
 .cx #tip .ex{background:#232327;border-radius:10px;padding:10px 12px}
 @media print{.cx .q,.cx .aj,.cx #tip{display:none!important}}
+.cx .br{margin:-6px 0 12px;font-size:13px}
+.cx .cab.lei{margin-bottom:14px;align-items:start}.cx .cab.lei h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.cx .nc{border-top:1px solid #3a3a40;padding-top:14px}.cx .nc p+p{margin-top:8px;line-height:1.55}
+.cx .rx{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.cx #rx{margin-top:12px}.cx .rx span{font-size:13px;font-weight:700;text-align:center;border-radius:999px;padding:5px 8px;background:var(--soft)}
+.cx .rx.n2 span{background:#c8044f;color:#fff}.cx .rx.n1 span{background:#ffd43b;color:#0b0b0c}.cx .rx.n0 span{background:var(--verde);color:#0b0b0c}
+.cx .rx p{color:var(--mut);margin-top:2px}
+.cx .gl{margin:30px 0 12px;font-size:1.5rem}.cx .leis{margin-bottom:14px}.cx .leis .pan:last-child:nth-child(odd){grid-column:1/-1}.cx .leis h4{margin:0;font-size:1.15rem;font-weight:800;line-height:1.25}
+.cx .leis .rs{font-weight:700;color:var(--magenta-txt);margin:2px 0 8px}.cx .bs{margin-top:10px}.cx .bs a{color:inherit;text-decoration:underline}
+.cx ol.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px;padding-left:20px;margin-top:14px}.cx ol.ps li{margin:0;padding-left:4px}.cx ol.ps li::marker{font-weight:800;color:var(--verde-txt)}.cx ol.ps p{color:var(--mut);margin-top:3px}
+@media(max-width:760px){.cx ol.ps{grid-template-columns:minmax(0,1fr)}.cx .rx{grid-template-columns:minmax(0,1fr);gap:6px}.cx .rx span{justify-self:start;padding:4px 12px}}
 @media print {
   .top, .foot, [data-newsletter], .cx .hero, .cx .esc, .cx .tabs, .cx .estr, .cx .cta, .cx .nota, .cx #dock, .cx #save, .cx .forms, .cx .tp > .pan, .cx button, .cx #trans {
     display: none !important;
@@ -1122,7 +1133,7 @@
 <input type="range" id="att" min="0" max="200" step="1" aria-label="Atingimento da meta em %">
 <h3 id="chtitle" style="margin-top:8px"></h3><svg id="ch" role="img" aria-labelledby="chtitle"></svg></div></div>
 <div class="alert" id="alert" role="status" hidden></div>
-<p class="mut aj">Ficou na dúvida? Passe o mouse no nome do campo ou toque no <b>?</b> para ver o que é, com exemplo.</p>
+<p class="mut aj">Ficou na dúvida? Passe o mouse no nome do campo ou toque no <b>?</b> para ver o que é, com exemplo. Todos os valores são brutos.</p>
 <div class="forms" id="forms" aria-label="Dados do plano"></div>
 <div class="pan" id="trans"><div class="lb"><h3 class="h2">Teste da transição com os últimos meses</h3><button type="button" class="q" data-tip="hist" aria-label="Explicar este item" aria-expanded="false">?</button></div><p class="mut">Troque pelos números reais. Os valores que abrem aqui são exemplo.</p>
 <div class="g"><div class="scroll"><table><thead><tr><th>Mês</th><th id="hcol">Venda</th><th>Indicador batido</th><th>Convencional</th><th>OTE</th><th>Diferença</th></tr></thead><tbody id="hist"></tbody><tfoot id="hfoot"></tfoot></table></div>
@@ -1138,6 +1149,7 @@
 <div class="pn" id="p-fazer" role="tabpanel" aria-labelledby="tb-fazer"></div>
 <div class="pn" id="p-rotina" role="tabpanel" aria-labelledby="tb-rotina"></div>
 <div class="pn" id="p-erros" role="tabpanel" aria-labelledby="tb-erros"></div>
+<div class="pn" id="p-lei" role="tabpanel" aria-labelledby="tb-lei"></div>
 </section>
 
 <section class="estr" id="mercado" aria-labelledby="t4"><h2 id="t4">Quanto o mercado paga?</h2>
@@ -1161,25 +1173,26 @@
 </div></main>
 <script src="cargos.js"></script>
 <script src="dicas.js"></script>
+<script src="lei.js"></script>
 <script>
 (function(){
 'use strict';
 const $=i=>document.getElementById(i),KEY='cargos-v1',C=window.CARGOS,by=Object.fromEntries(C.map(c=>[c.id,c]));
-const TABS=[['pagar','Quanto pagar'],['contratar','Como contratar'],['fazer','O que faz'],['rotina','Rotina'],['erros','Maiores erros']];
+const TABS=[['pagar','Quanto pagar'],['contratar','Como contratar'],['fazer','O que faz'],['rotina','Rotina'],['erros','Maiores erros'],['lei','OTE e a lei']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const R=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),P=(v,d=1)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d})+'%',nf=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:3});
 const R2=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const num=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return Math.max(0,parseFloat(t)||0)};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-const ini=c=>({att:100,dsr:20,enc:40,modo:'u',fmin:80,fsup:120,gate:80,acel:1.5,teto:200,gar:3,hist:[.88,.95,1.02,1.1,.78,1.21].map((x,i)=>[Math.round(c.calc.meta*x),i===4?0:1]),...c.calc});
+const ini=c=>({att:100,dsr:20,enc:40,modo:'u',fmin:80,fsup:120,gate:80,acel:1.5,teto:0,gar:3,hist:[.88,.95,1.02,1.1,.78,1.21].map((x,i)=>[Math.round(c.calc.meta*x),i===4?0:1]),...c.calc});
 const QT={sdr:1,social:1,jr:2,pl:2,sr:1,sup:1,ger:0};
 const base=()=>({d:Object.fromEntries(C.map(c=>[c.id,ini(c)])),qt:{...QT}});
-let S={cargo:'sdr',view:'conv',tab:'pagar',nome:'',ck:{},...base()};
+let S={cargo:'sdr',view:'conv',tab:'pagar',nome:'',ck:{},lk:[],...base()};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 function merge(o){const b=base(),d=b.d;if(o.d)for(const k in d)Object.assign(d[k],o.d[k]);
  else{Object.assign(d.sup,o.s);Object.assign(d.ger,o.g)} /* casos da versão antiga, só supervisor e gerente */
  if(d.sdr.fixo===2100&&d.sdr.ote===3000&&d.sdr.mix===70)Object.assign(d.sdr,{fixo:2500,ote:3400,mix:74}); /* exemplo antigo do SDR, sem alteração da pessoa */
- const ant={s:'sup',g:'ger'};return{cargo:by[o.cargo]?o.cargo:ant[o.cargo]||'sdr',view:['conv','ote','comp'].includes(o.view)?o.view:'conv',tab:TABS.some(t=>t[0]===o.tab)?o.tab:'pagar',nome:String(o.nome||''),ck:o.ck||{},d,qt:{...b.qt,...o.qt}}}
+ const ant={s:'sup',g:'ger'};return{cargo:by[o.cargo]?o.cargo:ant[o.cargo]||'sdr',view:['conv','ote','comp'].includes(o.view)?o.view:'conv',tab:TABS.some(t=>t[0]===o.tab)?o.tab:'pagar',nome:String(o.nome||''),ck:o.ck||{},lk:o.lk||[],d,qt:{...b.qt,...o.qt}}}
 const ant=read(KEY)||read('remun-v1');if(ant)S=merge(ant);
 if(!read(KEY+'-casos')&&read('remun-v1-casos'))write(KEY+'-casos',read('remun-v1-casos'));
 const D=()=>S.d[S.cargo],K=()=>by[S.cargo];
@@ -1204,13 +1217,13 @@ const F={
   ['ind',()=>K().indL,'Indicador que libera o bônus','%'],['indmin','Mínimo do indicador','Abaixo disso, o bônus é zero','%'],
   ['dsr','Descanso remunerado','Sobre comissão e bônus. Ex.: 5 descansos ÷ 25 dias úteis = 20%','%'],['enc','Encargos e provisões','Estimativa. Varia com o regime da empresa','%']]],
  conv:['Convencional',()=>'Fixo + comissão sobre '+base1(K())+' + bônus.',[
-  ['fixo','Salário fixo',()=>K().mkt,'R$'],['modo','Tipo de comissão','Única ou crescente conforme a meta'],
+  ['fixo','Salário fixo (bruto)',()=>K().mkt,'R$'],['modo','Tipo de comissão','Única ou crescente conforme a meta'],
   ['pct',()=>K().q?'Valor por oportunidade':'Comissão',()=>'Na meta: '+R(conv({...D(),modo:'u'},100,0,K().q).c),'T','u'],
   ['fmin','Paga a partir de','Abaixo disso, comissão zero','%','f'],['r1','Antes dos 100%','Do mínimo até bater a meta','T','f'],
   ['r2','Na meta',()=>'Na meta: '+R(conv({...D(),modo:'u',pct:D().r2},100,0,K().q).c),'T','f'],['fsup','Supermeta a partir de','','%','f'],['r3','Na supermeta','','T','f'],
   ['bonus','Bônus do indicador','Valor cheio ou nada','R$']]],
  ote:['OTE','Ganho total com 100% da meta, dividido em fixo e variável.',[
-  ['ote','Ganho total na meta (OTE)','Fixo + variável com 100% batido','R$'],
+  ['ote','Ganho total na meta (OTE)','Valor bruto: fixo + variável com 100% batido','R$'],
   ['mix','Parte fixa',()=>{const A=alvo(D());return'Fixo '+R(A.fixo)+' e variável '+R(A.vr)+'. O fixo arredonda de 50 em 50'},'%'],
   ['peso','Peso da meta na variável',()=>{const A=alvo(D());return'Meta '+R(A.pv)+', indicador '+R(A.pi)},'%'],
   ['gate','Gatilho mínimo','Abaixo disso, variável zero','%'],['acel','Acelerador acima da meta','1,5 = cada 1% a mais paga 1,5%','x'],
@@ -1237,13 +1250,13 @@ function draw(){const s=$('ch'),d=D(),q=K().q,W=s.clientWidth,H=s.clientHeight;i
 
 /* ---------- textos para copiar ---------- */
 function resumo(){const d=D(),c=K(),ok=indOk(d),x=conv(d,d.att,ok,c.q),o=ote(d,d.att,ok),A=alvo(d),I=`pelo menos ${P(d.indmin)} ${c.indR}`;
- const l=[(S.nome?S.nome+' | ':'')+'Remuneração: '+c.n,`Meta do mês: ${V(d.meta)}. Cenário: ${P(d.att)} da meta (${V(d.meta*d.att/100)}).`];
+ const l=[(S.nome?S.nome+' | ':'')+'Remuneração: '+c.n,`Meta do mês: ${V(d.meta)}. Cenário: ${P(d.att)} da meta (${V(d.meta*d.att/100)}). Valores brutos.`];
  if(S.view!=='ote')l.push('','CONVENCIONAL',`Fixo de ${R(d.fixo)} + `+(d.modo==='u'?(c.q?`${R2(d.pct)} por oportunidade aceita.`:`${P(d.pct,3)} sobre ${base1(c)}.`):`comissão sobre ${base1(c)}: zero abaixo de ${P(d.fmin)} da meta, ${T(d.r1)} até bater a meta, ${T(d.r2)} a partir de 100% e ${T(d.r3)} a partir de ${P(d.fsup)}.`),`Bônus de ${R(d.bonus)} se ${I}.`,`Ganho neste cenário: ${R(x.tot)}. Custo estimado para a empresa: ${R(custo(d,x).tot)}.`);
  if(S.view!=='conv')l.push('','OTE',`Ganho de ${R(d.ote)} com 100% da meta: fixo de ${R(A.fixo)} + variável de ${R(A.vr)}.`,`Da variável, ${R(A.pv)} vêm da meta e ${R(A.pi)} do bônus, pago se ${I}.`,`Abaixo de ${P(d.gate)} da meta não há variável. Até 100%, a parte da meta é proporcional. Acima, cada 1% a mais paga ${nf(d.acel)}%${d.teto>0?`, com teto de ${P(d.teto)} do alvo`:''}.`,`Ganho neste cenário: ${R(o.tot)}. Custo estimado para a empresa: ${R(custo(d,o).tot)}.`);
  if(S.view==='comp')l.push('',`TRANSIÇÃO: ${nf(d.gar)} ${d.gar===1?'mês':'meses'} pagando o maior valor entre os dois sistemas.`);return l.join('\n')}
 const li=a=>a.map(x=>'• '+x).join('\n');
 function vaga(){const c=K(),d=D(),f=S.view==='ote'?alvo(d).fixo:d.fixo,t=S.view==='ote'?ote(d,100,1).tot:conv(d,100,1,c.q).tot;
- return`VAGA: ${c.n.toUpperCase()}${S.nome?'\n'+S.nome:''}\n\nSua missão\n${c.missao}\n\nO que você vai fazer\n${li(c.faz)}\n\nQuem combina com a vaga\n${li(c.perfil)}\n\nO que pedimos\n${li(c.exige)}\n\nRemuneração\nFixo de ${R(f)} + variável. Batendo 100% da meta e do indicador: ${R(t)} por mês.\n\nVocê responde para: ${c.responde}`}
+ return`VAGA: ${c.n.toUpperCase()}${S.nome?'\n'+S.nome:''}\n\nSua missão\n${c.missao}\n\nO que você vai fazer\n${li(c.faz)}\n\nQuem combina com a vaga\n${li(c.perfil)}\n\nO que pedimos\n${li(c.exige)}\n\nRemuneração\nFixo de ${R(f)} + variável. Batendo 100% da meta e do indicador: ${R(t)} brutos por mês.\n\nVocê responde para: ${c.responde}`}
 function rotina(){const c=K();return`ROTINA: ${c.n.toUpperCase()}\n\nTodo dia\n${c.dia.map(x=>x[0]+' - '+x[1]+': '+x[2]).join('\n')}\n\nToda semana\n${li(c.semana)}\n\nTodo mês\n${li(c.mes)}`}
 
 /* ---------- conteúdo do cargo ---------- */
@@ -1264,9 +1277,51 @@ function conteudo(){const c=K();
  $('p-erros').innerHTML=`<div class="maior"><p class="gr">O maior erro</p><h3>${esc(e0[0])}</h3><p>${esc(e0[1])}</p><p class="faca"><b>Faça assim:</b> ${esc(e0[2])}</p>${c.estudo?`<p class="est">${esc(c.estudo)} <a href="https://www.nber.org/papers/w24343" target="_blank" rel="noopener">Ver a pesquisa</a></p>`:''}</div>
  <div class="err">${er.map(x=>`<div class="pan"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><p class="faca"><b>Faça assim:</b> ${esc(x[2])}</p></div>`).join('')}</div>
  <div class="pan tst"><h3 class="h2">${esc(c.testeT||'Sua empresa está pronta para este cargo?')}</h3><p class="mut">${esc(c.testeP||'Marque o que já existe hoje.')}</p><div class="chk">${c.teste.map((x,i)=>`<label><input type="checkbox" data-t="${i}" ${ck.includes(i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div><div class="brr"><i id="brr"></i></div><p id="tres" role="status"></p></div>`;
- teste()}
+ teste();lei()}
 function teste(){const c=K(),n=(S.ck[c.id]||[]).length,t=c.teste.length,p=n/t;$('brr').style.width=p*100+'%';
  const lid=c.id==='sup';$('tres').textContent=`${n} de ${t}. `+(n===0?'Comece marcando os itens acima.':p<.5?(lid?'Ainda não. Se promover agora, você perde um vendedor e não ganha um líder.':'Ainda não contrate. Arrume a casa primeiro, senão a culpa vai cair na pessoa.'):p<1?(lid?'Tem potencial. Dê uma missão de 60 dias, como treinar um júnior, antes de dar o cargo.':'Falta pouco. Resolva o que ficou sem marcar antes do primeiro dia da pessoa.'):(lid?'Bom sinal. Combine o plano de 90 dias e a nova remuneração antes de anunciar.':'Pode contratar. A pessoa vai chegar em uma estrutura que funciona.'))}
+
+/* ---------- OTE e a lei ---------- */
+function raiox(){const c=K(),d=D(),A=alvo(d),x=conv(d,100,1,c.q).tot,r=[],p=(n,t,e)=>r.push([n,t,e]);
+ if(A.fixo<d.fixo)p(2,'Fixo menor que o atual',`O OTE tem fixo de ${R(A.fixo)} e o convencional, ${R(d.fixo)}. Para quem já está contratado, isso é redução de salário.`);else p(0,'Fixo mantido',`O fixo do OTE é ${R(A.fixo)}, igual ou maior que o atual de ${R(d.fixo)}.`);
+ if(d.ote<x-1)p(2,'Ganha menos batendo a mesma meta',`Na meta, o OTE paga ${R(d.ote)} e o convencional paga ${R(x)}. Para quem já está contratado, a mudança pode ser anulada, mesmo assinada.`);else p(0,'Ganho na meta preservado',`Na meta, o OTE paga ${R(d.ote)} e o convencional paga ${R(x)}.`);
+ const g=ote(d,Math.max(0,d.gate-1),1).tot,gc=conv(d,Math.max(0,d.gate-1),1,c.q).tot;
+ if(d.gate>0&&g<gc-1)p(1,'Mês fraco paga menos que hoje',`Logo abaixo do gatilho de ${P(d.gate)}, o OTE paga ${R(g)} e o convencional paga ${R(gc)}. Use a garantia na transição ou deixe o gatilho só para quem entrar depois.`);else if(d.gate>0)p(1,'Tem gatilho mínimo',`Abaixo de ${P(d.gate)} da meta não há variável. Costuma ser aceito quando é combinado antes e a meta é possível.`);
+ if(d.teto>0)p(2,'Tem teto de comissão',`O limite está em ${P(d.teto)}. O TST já anulou um teto assim. Coloque 0 para tirar.`);else p(0,'Sem teto','Quem vende mais recebe mais, sem limite.');
+ if(!d.dsr)p(2,'Falta o descanso remunerado','O campo está em 0%. Quem ganha comissão tem direito a ele.');else p(0,'Descanso remunerado na conta',`Está em ${P(d.dsr)} sobre a variável.`);
+ if(A.pi>0)p(1,'Bônus do indicador',`São ${R(A.pi)} por cumprir o indicador. Trate como salário, porque é pago pelo trabalho normal.`);
+ r.sort((a,b)=>b[0]-a[0]);const N=['Certo','Atenção','Risco alto'];
+ if($('rx'))$('rx').innerHTML=r.map(i=>`<div class="rx n${i[0]}"><span>${N[i[0]]}</span><div><b>${i[1]}</b><p>${i[2]}</p></div></div>`).join('')}
+function lei(){const c=K(),L=window.LEI;
+ $('p-lei').innerHTML=`<div class="cab lei"><div><p class="gr">Lei brasileira</p><h2>O OTE pode. Copiar o de fora, não.</h2><p class="mi">A nossa lei não fala em OTE. Ela conhece salário, comissão e prêmio, e cada parte do seu plano cai em uma dessas caixas. É aí que a empresa erra.</p></div><div class="nc"><p class="gr">No cargo de ${esc(c.id==='sdr'?'SDR':c.n.toLowerCase())}</p><p>${esc(L.cargo[c.id])}</p></div></div>
+ <div class="pan"><h3 class="h2">Raio-x do plano que está na tela</h3><p class="mut">Compara o OTE com o convencional que você preencheu em “Quanto pagar”. Muda quando você muda os números.</p><div id="rx"></div></div>
+ ${L.grupos.map(g=>`<h3 class="h2 gl">${esc(g[0])}</h3><div class="err leis">${g[1].map(r=>`<div class="pan"><h4>${esc(r[0])}</h4><p class="rs">${esc(r[1])}</p><p>${esc(r[2])}</p><p class="faca"><b>Faça assim:</b> ${esc(r[3])}</p><p class="mut bs">${esc(r[4])}. <a href="${esc(r[5])}" target="_blank" rel="noopener">Ver a fonte</a></p></div>`).join('')}</div>`).join('')}
+ <div class="pan"><h3 class="h2">Como passar do convencional para o OTE sem criar processo</h3><ol class="ps">${L.passos.map(p=>`<li><b>${esc(p[0])}</b><p>${esc(p[1])}</p></li>`).join('')}</ol></div>
+ <div class="pan tst"><h3 class="h2">Antes de assinar</h3><p class="mut">Marque o que já está resolvido.</p><div class="chk">${L.check.map((x,i)=>`<label><input type="checkbox" data-l="${i}" ${S.lk.includes(i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div><div class="brr"><i id="lbr"></i></div><p id="lres" role="status"></p></div>
+ <div class="pan dest"><h3 class="h2">Minuta do aditivo, com os números da tela</h3><p>Serve de ponto de partida para o advogado. Complete os espaços e não assine sem revisão.</p><div class="row"><button class="p" data-copia="aditivo">Copiar minuta</button><span class="mut cp" role="status"></span></div></div>
+ <p class="mut">Conteúdo informativo, conferido em dezembro de 2026. Decisão de turma do TST vale como sinal, não como regra para todos os casos. Convenção coletiva e tribunal da sua região podem mudar a resposta. Não substitui advogado trabalhista.</p>`;lchk()}
+function lchk(){const n=S.lk.length,t=window.LEI.check.length;$('lbr').style.width=n/t*100+'%';$('lres').textContent=`${n} de ${t}. `+(n===t?'Tudo marcado. Colha a assinatura e guarde as vias.':n?'Não assine ainda. Resolva o que falta.':'Comece pelos itens acima.')}
+function aditivo(){const c=K(),d=D(),A=alvo(d),u=c.q?'oportunidades aceitas':'vendas aceitas pela empresa';
+ return`MINUTA DE ADITIVO AO CONTRATO DE TRABALHO - REMUNERAÇÃO VARIÁVEL
+(ponto de partida, para revisão de advogado trabalhista)
+
+Empresa: ${S.nome||'__________'}   CNPJ: __________
+Empregado(a): __________   Cargo: ${c.n}
+
+1. Salário fixo. R$ ${nf(A.fixo)} brutos por mês, nunca menor que o salário fixo anterior nem que o piso da categoria.
+2. Meta. ${V(d.meta)} por mês, considerando ${u}${c.lead?' do time':''}.
+3. Variável. Com 100% da meta: ${R(A.pv)} pela meta${A.pi?` e ${R(A.pi)} pelo indicador (${P(d.indmin)} ou mais: ${c.indL.toLowerCase()})`:''}. O ganho total bruto na meta é de ${R(d.ote)}.
+4. Cálculo. ${d.gate>0?`A variável é devida a partir de ${P(d.gate)} da meta. `:''}Até 100%, a parte da meta é proporcional ao resultado. Acima de 100%, cada 1% a mais acrescenta ${nf(d.acel)}% da parte da meta${d.teto>0?`. [REVISAR: existe teto de ${P(d.teto)}, com risco de anulação]`:', sem teto'}.
+5. Natureza. A variável integra o salário para os efeitos legais. O descanso semanal remunerado é calculado à parte e pago em linha separada no holerite, além dos valores acima.
+6. Cancelamento e falta de pagamento. O cancelamento da compra ou a falta de pagamento do cliente não geram estorno.
+7. Apuração e pagamento. Período de __/__ a __/__. Relatório entregue até o dia __ e pagamento junto com o salário.
+8. Venda parcelada. Comissão paga (  ) integral no mês da venda (  ) conforme cada parcela recebida. Base de cálculo: (  ) valor à vista (  ) valor com juros.
+9. Vigência e revisão. Válido de __/__/____ a __/__/____. A meta e os percentuais não mudam durante a vigência. Na revisão, nenhuma mudança pode reduzir a remuneração.
+10. Transição. Por ${nf(d.gar)} ${d.gar===1?'mês':'meses'}, a empresa paga o maior valor entre a regra anterior e esta.
+11. Saída. As comissões de vendas já realizadas continuam devidas após o fim do contrato.
+
+Local e data: __________
+Empresa: __________   Empregado(a): __________`}
 
 /* ---------- estrutura ---------- */
 const sis=()=>S.view==='ote'?'ote':'conv';
@@ -1278,7 +1333,7 @@ function estrutura(f){if(f)$('est').innerHTML=C.map(c=>`<div class="el"><b>${esc
  if(sq&&Math.abs(sm-vd)>1)m.push(`Atenção: a meta dos supervisores soma ${R(sm)} e a dos vendedores soma ${R(vd)}. As duas deveriam bater.`);$('estmsg').textContent=m.join(' ')}
 
 /* ---------- tela ---------- */
-const card=(n,k,r,d)=>{const c=K(),q=custo(d,r),v=d.meta*d.att/100;return`<div class="pan res ${k}"><h3><i></i>${n}</h3><div class="big">${R(r.tot)}</div><dl><dt>Fixo</dt><dd>${R(r.fixo)}</dd><dt>${k==='ote'?'Variável da meta':'Comissão ('+T(r.t)+')'}</dt><dd>${R(r.c)}</dd><dt>Bônus do indicador</dt><dd>${R(r.b)}</dd><div class="sep"></div><dt>Descanso remunerado</dt><dd>${R(q.x)}</dd><dt>Encargos e provisões</dt><dd>${R(q.e)}</dd><dt>Custo para a empresa</dt><dd>${R(q.tot)}</dd><dt>${c.q?'Custo por oportunidade':'Custo sobre a venda'}</dt><dd>${v?(c.q?R(q.tot/v):P(q.tot/v*100,2)):'–'}</dd></dl></div>`};
+const card=(n,k,r,d)=>{const c=K(),q=custo(d,r),v=d.meta*d.att/100;return`<div class="pan res ${k}"><h3><i></i>${n}</h3><div class="big">${R(r.tot)}</div><p class="mut br">Bruto por mês, antes de INSS e imposto de renda</p><dl><dt>Fixo</dt><dd>${R(r.fixo)}</dd><dt>${k==='ote'?'Variável da meta':'Comissão ('+T(r.t)+')'}</dt><dd>${R(r.c)}</dd><dt>Bônus do indicador</dt><dd>${R(r.b)}</dd><div class="sep"></div><dt>Descanso remunerado</dt><dd>${R(q.x)}</dd><dt>Encargos e provisões</dt><dd>${R(q.e)}</dd><dt>Custo para a empresa</dt><dd>${R(q.tot)}</dd><dt>${c.q?'Custo por oportunidade':'Custo sobre a venda'}</dt><dd>${v?(c.q?R(q.tot/v):P(q.tot/v*100,2)):'–'}</dd></dl></div>`};
 const sg=v=>Math.round(v)===0?'R$ 0':(v>0?'+ ':'− ')+R(Math.abs(v));
 function out(){const d=D(),k=K(),ok=indOk(d),c=conv(d,d.att,ok,k.q),o=ote(d,d.att,ok),v=S.view,cmp=v==='comp';
  $('main').className=cmp?'comp':'';
@@ -1290,13 +1345,14 @@ function out(){const d=D(),k=K(),ok=indOk(d),c=conv(d,d.att,ok,k.q),o=ote(d,d.at
  const A=alvo(d),w=[];
  if(cmp&&A.fixo<d.fixo)w.push(`O fixo do OTE está ${R(d.fixo-A.fixo)} abaixo do fixo atual. Para quem já está contratado, reduzir salário traz risco trabalhista. Suba a parte fixa ou o ganho total.`);
  if(v!=='conv'&&k.lead&&A.vr>A.fixo)w.push('A variável ficou maior que o fixo. Para quem lidera time, a referência é 70% a 80% de fixo.');
+ if(v!=='conv'&&d.teto>0)w.push('O plano tem teto de comissão. O TST já anulou um limite desse tipo. Para tirar, coloque 0 no campo Teto e veja a aba OTE e a lei.');
  $('alert').hidden=!w.length;$('alert').textContent=w.join(' ');$('trans').hidden=!cmp;
  if(cmp){let a=0,b=0,g=0,n=0;d.hist.forEach((h,i)=>{const has=h[0]>0&&d.meta>0,t=has?h[0]/d.meta*100:0,x=has?conv(d,t,h[1],k.q).tot:0,y=has?ote(d,t,h[1]).tot:0;$('a'+i).textContent=has?R(x):'–';$('b'+i).textContent=has?R(y):'–';$('d'+i).textContent=has?sg(y-x):'–';if(has){a+=x;b+=y;g+=Math.max(0,x-y);n++}});
   $('hfoot').innerHTML=`<tr><td>Total</td><td></td><td></td><td data-l="Convencional">${R(a)}</td><td data-l="OTE">${R(b)}</td><td data-l="Diferença">${sg(b-a)}</td></tr>`;
   const f=n?(b-a)/n:0;$('verd').textContent=!n?'Preencha os meses para comparar.':Math.abs(f)<1?'Os dois sistemas pagam praticamente igual.':`No OTE, a pessoa ganharia em média ${R(Math.abs(f))} a ${f>0?'mais':'menos'} por mês.`;
   $('verd2').textContent=n?`Garantir o maior valor custaria em média ${R(g/n)} por mês além do OTE, ou ${R(g/n*d.gar)} em ${nf(d.gar)} ${d.gar===1?'mês':'meses'}, antes dos encargos.`:''}
  $('dock').innerHTML=(v!=='ote'?`<span>Convencional ${R(c.tot)}</span>`:'')+(v!=='conv'?`<span>OTE ${R(o.tot)}</span>`:'');
- $('sum').textContent=resumo();estrutura();draw();write(KEY,S)}
+ raiox();$('sum').textContent=resumo();estrutura();draw();write(KEY,S)}
 const GS=['Abre a porta','Vende','Lidera'];
 $('menu').innerHTML=GS.map(g=>`<div class="gp"><h3>${g}</h3><div>${C.filter(c=>c.g===g).map(c=>`<button data-c="${c.id}"><b>${esc(c.n)}</b><span>${esc(c.sub)}</span></button>`).join('')}</div></div>`).join('');
 $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="tb-${t[0]}" data-t="${t[0]}" aria-controls="p-${t[0]}">${t[1]}</button>`).join('');
@@ -1322,9 +1378,10 @@ $('forms').onchange=e=>{const k=e.target.dataset.k;if(e.target.id==='f-modo'){D(
 $('hist').oninput=e=>{const t=e.target;if(t.dataset.h)D().hist[t.dataset.h][0]=num(t.value);else if(t.dataset.c)D().hist[t.dataset.c][1]=t.checked?1:0;out()};
 $('hist').onchange=e=>{const t=e.target;if(t.dataset.h){const n=D().hist[t.dataset.h][0];t.value=n?nf(n):''}};
 $('est').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.q;S.qt[k]=cl(S.qt[k]+ +b.dataset.n,0,99);estrutura();write(KEY,S)}};
+$('p-lei').onchange=e=>{if(e.target.dataset.l==null)return;S.lk=[...$('p-lei').querySelectorAll('[data-l]:checked')].map(x=>+x.dataset.l);lchk();write(KEY,S)};
 $('p-erros').onchange=e=>{if(e.target.dataset.t==null)return;S.ck[S.cargo]=[...$('p-erros').querySelectorAll('[data-t]:checked')].map(x=>+x.dataset.t);teste();write(KEY,S)};
 async function copia(t,m,el){try{await navigator.clipboard.writeText(t);m('Copiado.')}catch(e){const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=12;p.className='man';p.setAttribute('aria-label','Texto para copiar');el.after(p);p.select();m('Selecione o texto e copie.')}}
-$('ficha').addEventListener('click',e=>{const b=e.target.closest('[data-copia]');if(b){const pn=b.closest('.pan');pn.querySelector('.man')?.remove();copia(b.dataset.copia==='vaga'?vaga():rotina(),t=>pn.querySelector('.cp').textContent=t,b.closest('.row'))}else if(e.target.closest('[data-print]'))window.print()});
+$('ficha').addEventListener('click',e=>{const b=e.target.closest('[data-copia]');if(b){const pn=b.closest('.pan');pn.querySelector('.man')?.remove();copia({vaga,rotina,aditivo}[b.dataset.copia](),t=>pn.querySelector('.cp').textContent=t,b.closest('.row'))}else if(e.target.closest('[data-print]'))window.print()});
 $('nome').oninput=e=>{S.nome=e.target.value;out()};
 $('bcopy').onclick=()=>{$('save').querySelector('.man')?.remove();copia(resumo(),say,$('msg'))};
 $('bsave').onclick=()=>{const n=S.nome.trim();if(!n){say('Dê um nome ao caso antes de salvar.');$('nome').focus();return}const c=Object.assign(Object.create(null),read(KEY+'-casos'));c[n]=S;if(write(KEY+'-casos',c)){list();$('cases').value=n;say('Caso salvo neste aparelho.')}else say('Este navegador não deixou salvar. Copie o resumo.')};

@@ -30,6 +30,7 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Link direto: `/cargos-comerciais/#sup` ou `#sup/erros` (abas: `contratar`, `fazer`, `rotina`, `erros`).
 - Todo o conteúdo, os valores iniciais e a tabela de mercado (`window.MERCADO`, com fonte e data) ficam em `cargos-comerciais/cargos.js`. As contas e a tela ficam no `index.html`.
 - A explicação de cada campo (o que é, exemplo e dica) fica em `cargos-comerciais/dicas.js`. O exemplo usa os números da tela.
+- Aba "OTE e a lei" (`#sup/lei`): regras, fontes, checklist e data da conferência em `cargos-comerciais/lei.js`. A minuta do aditivo é montada no `index.html`. Revisar quando TST ou STF mudarem (Temas 65, 57, 210 e 289 do TST; 1.389 do STF).
 - Aberta, sem cadastro e com `noindex`. Dados salvos no aparelho (`cargos-v1`, `cargos-v1-casos`).
 - `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
 - Capa: `assets/og/cargos-comerciais.jpg`.

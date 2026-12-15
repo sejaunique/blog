@@ -29,6 +29,7 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - 7 cargos no cenário de atacado: `sdr`, `social`, `jr`, `pl`, `sr`, `sup`, `ger`. Para cada um: quanto pagar (convencional, OTE ou comparação), como contratar, o que faz, rotina e maiores erros.
 - Link direto: `/cargos-comerciais/#sup` ou `#sup/erros` (abas: `contratar`, `fazer`, `rotina`, `erros`).
 - Todo o conteúdo, os valores iniciais e a tabela de mercado (`window.MERCADO`, com fonte e data) ficam em `cargos-comerciais/cargos.js`. As contas e a tela ficam no `index.html`.
+- A explicação de cada campo (o que é, exemplo e dica) fica em `cargos-comerciais/dicas.js`. O exemplo usa os números da tela.
 - Aberta, sem cadastro e com `noindex`. Dados salvos no aparelho (`cargos-v1`, `cargos-v1-casos`).
 - `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
 - Capa: `assets/og/cargos-comerciais.jpg`.

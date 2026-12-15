@@ -1058,6 +1058,21 @@
 .cx .mk tr.on td{background:var(--soft)}
 .cx .mk tr.on td:first-child{box-shadow:inset 5px 0 var(--ote);padding-left:16px}
 @media(max-width:600px){.cx .mk td,.cx .mk th{padding:10px 6px;font-size:14px}.cx .mk td:not(:first-child){width:29%}}
+.cx .lb{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cx .lb label,.cx .f .lb{cursor:help}
+.cx .lb.lt,.cx .sl .lb,.cx #trans .lb{justify-content:flex-start;align-items:center}
+.cx .lb .h2,.cx .lt h2{margin-bottom:0}
+.cx .lt{margin-bottom:14px}.cx .lt h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.cx .q{flex:none;position:relative;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:14px;line-height:1;font-weight:800;border:1.5px solid var(--mut);color:var(--mut);background:none;cursor:help}
+.cx .q::after{content:"";position:absolute;inset:-10px}
+.cx .q:hover,.cx .q[aria-expanded=true]{background:var(--verde);border-color:var(--verde);color:#0b0b0c}
+.cx .aj{margin:4px 0 12px}
+.cx #tip{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;background:#0b0b0c;color:#fff;border:1px solid #4a4a52;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.45;box-shadow:0 14px 40px #0006}
+.cx #tip>b{font-size:1.08rem;font-weight:800}
+.cx #tip p{margin-top:8px;line-height:1.45}
+.cx #tip span{display:block;font-size:13px;font-weight:700;color:#00e676}
+.cx #tip .ex{background:#232327;border-radius:10px;padding:10px 12px}
+@media print{.cx .q,.cx .aj,.cx #tip{display:none!important}}
 @media print {
   .top, .foot, [data-newsletter], .cx .hero, .cx .esc, .cx .tabs, .cx .estr, .cx .cta, .cx .nota, .cx #dock, .cx #save, .cx .forms, .cx .tp > .pan, .cx button, .cx #trans {
     display: none !important;
@@ -1103,12 +1118,13 @@
 
 <div class="pn" id="p-pagar" role="tabpanel" aria-labelledby="tb-pagar"><div id="main">
 <div class="tp"><div class="cards" id="cards" aria-live="polite"></div>
-<div class="pan"><div class="sl"><div><h3 class="h2" id="sltit"></h3><p class="mut" id="soldtxt"></p></div><output id="attout" for="att"></output></div>
+<div class="pan"><div class="sl"><div><div class="lb"><h3 class="h2" id="sltit"></h3><button type="button" class="q" data-tip="att" aria-label="Explicar este item" aria-expanded="false">?</button></div><p class="mut" id="soldtxt"></p></div><output id="attout" for="att"></output></div>
 <input type="range" id="att" min="0" max="200" step="1" aria-label="Atingimento da meta em %">
 <h3 id="chtitle" style="margin-top:8px"></h3><svg id="ch" role="img" aria-labelledby="chtitle"></svg></div></div>
 <div class="alert" id="alert" role="status" hidden></div>
+<p class="mut aj">Ficou na dúvida? Passe o mouse no nome do campo ou toque no <b>?</b> para ver o que é, com exemplo.</p>
 <div class="forms" id="forms" aria-label="Dados do plano"></div>
-<div class="pan" id="trans"><h3 class="h2">Teste da transição com os últimos meses</h3><p class="mut">Troque pelos números reais. Os valores que abrem aqui são exemplo.</p>
+<div class="pan" id="trans"><div class="lb"><h3 class="h2">Teste da transição com os últimos meses</h3><button type="button" class="q" data-tip="hist" aria-label="Explicar este item" aria-expanded="false">?</button></div><p class="mut">Troque pelos números reais. Os valores que abrem aqui são exemplo.</p>
 <div class="g"><div class="scroll"><table><thead><tr><th>Mês</th><th id="hcol">Venda</th><th>Indicador batido</th><th>Convencional</th><th>OTE</th><th>Diferença</th></tr></thead><tbody id="hist"></tbody><tfoot id="hfoot"></tfoot></table></div>
 <div><p id="verd"></p><p id="verd2"></p><h3 style="margin-top:20px">Como fazer a passagem</h3>
 <ol><li>Mantenha o fixo atual de quem já está contratado. Mexa só na variável.</li><li>Rode os dois cálculos em paralelo e mostre o comparativo todo mês.</li><li>Durante a garantia, pague o maior dos dois valores.</li><li>Formalize a regra por escrito, com revisão do contador ou advogado trabalhista.</li></ol></div></div></div>
@@ -1129,7 +1145,7 @@
 <div class="pan"><table class="mk"><thead><tr><th>Cargo</th><th>Salário fixo</th><th>Com variável</th></tr></thead><tbody id="mk"></tbody></table>
 <p class="mut" style="margin-top:14px">Traço quer dizer que não achamos dado confiável. Média sobe com poucos salários altos, por isso vale olhar também quanto ganha a metade de baixo.</p></div></section>
 
-<section class="estr" aria-labelledby="t3"><h2 id="t3">Quanto custa a estrutura inteira?</h2>
+<section class="estr" aria-labelledby="t3"><div class="lb lt"><h2 id="t3">Quanto custa a estrutura inteira?</h2><button type="button" class="q" data-tip="est" aria-label="Explicar este item" aria-expanded="false">?</button></div>
 <p class="mut">Coloque quantas pessoas você quer em cada cargo. Os valores vêm do que você montou acima, com 100% da meta batida e encargos estimados.</p>
 <div class="pan"><div id="est"></div><div class="tot" id="esttot"></div><p class="mut" id="estmsg" role="status"></p></div></section>
 
@@ -1140,9 +1156,11 @@
 <p>Encargos variam com o regime tributário, e o tratamento de comissão e bônus na folha depende de como foram contratados. Confirme com o contador antes de fechar.</p>
 <p>Quer o regulamento completo do plano do vendedor? Use a <a href="/comissao-ote/">calculadora de comissão OTE</a>.</p></div>
 </div>
+<div id="tip" role="tooltip" hidden></div>
 <div id="dock" aria-hidden="true"></div>
 </div></main>
 <script src="cargos.js"></script>
+<script src="dicas.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1201,7 +1219,7 @@ const F={
 const tx=f=>typeof f==='function'?f():f,val=k=>k==='sold'?Math.round(D().meta*D().att/100):D()[k];
 const un=u=>u==='V'?(K().q?'':'R$'):u==='T'?(K().q?'R$':'%'):u;
 function forms(){const v=S.view,ks=['time',...(v!=='ote'?['conv']:[]),...(v!=='conv'?['ote']:[]),...(v==='comp'?['gar']:[])];
- $('forms').innerHTML=ks.map(k=>`<div class="pan p-${k}"><h3 class="h2">${F[k][0]}</h3><p class="mut">${tx(F[k][1])}</p>`+F[k][2].filter(f=>!f[4]||f[4]===D().modo).map(f=>{const u=un(f[3]);return`<div class="f"><label for="f-${f[0]}">${tx(f[1])}<small id="h-${f[0]}"></small></label>`+(f[0]==='modo'?`<select id="f-modo"><option value="u">Única</option><option value="f">Por faixa</option></select>`:`<div class="in">${u==='R$'?'<span>R$</span>':''}<input id="f-${f[0]}" data-k="${f[0]}" inputmode="decimal" autocomplete="off" value="${nf(val(f[0]))}">${u&&u!=='R$'?`<span>${u}</span>`:''}</div>`)+'</div>'}).join('')+'</div>').join('');
+ $('forms').innerHTML=ks.map(k=>`<div class="pan p-${k}"><h3 class="h2">${F[k][0]}</h3><p class="mut">${tx(F[k][1])}</p>`+F[k][2].filter(f=>!f[4]||f[4]===D().modo).map(f=>{const u=un(f[3]);return`<div class="f"><div class="lb" data-tip="${f[0]}"><label for="f-${f[0]}">${tx(f[1])}<small id="h-${f[0]}"></small></label><button type="button" class="q" data-tip="${f[0]}" aria-label="Explicar: ${esc(tx(f[1]))}" aria-expanded="false">?</button></div>`+(f[0]==='modo'?`<select id="f-modo"><option value="u">Única</option><option value="f">Por faixa</option></select>`:`<div class="in">${u==='R$'?'<span>R$</span>':''}<input id="f-${f[0]}" data-k="${f[0]}" inputmode="decimal" autocomplete="off" value="${nf(val(f[0]))}">${u&&u!=='R$'?`<span>${u}</span>`:''}</div>`)+'</div>'}).join('')+'</div>').join('');
  if($('f-modo'))$('f-modo').value=D().modo;$('hcol').textContent=K().q?'Oportunidades':'Venda';
  $('hist').innerHTML=D().hist.map((h,i)=>`<tr><td>${i+1}</td><td data-l="Mês ${i+1}"><div class="in"><input data-h="${i}" inputmode="decimal" aria-label="Realizado no mês ${i+1}" value="${h[0]?nf(h[0]):''}"></div></td><td data-l="Indicador"><input type="checkbox" data-c="${i}" aria-label="Indicador batido no mês ${i+1}" ${h[1]?'checked':''}></td><td data-l="Convencional" id="a${i}"></td><td data-l="OTE" id="b${i}"></td><td data-l="Diferença" id="d${i}"></td></tr>`).join('')}
 
@@ -1299,7 +1317,8 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t
 $('tabs').onkeydown=e=>{const i=TABS.findIndex(t=>t[0]===S.tab),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-9;if(n===-9)return;e.preventDefault();S.tab=TABS[(n+TABS.length)%TABS.length][0];aba();$('tb-'+S.tab).focus()};
 $('att').oninput=e=>{D().att=+e.target.value;if($('f-sold'))$('f-sold').value=nf(val('sold'));out()};
 $('forms').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const n=num(e.target.value);if(k==='sold')D().att=D().meta?n/D().meta*100:0;else D()[k]=['mix','peso','gate'].includes(k)?Math.min(100,n):n;if(k==='meta'&&$('f-sold'))$('f-sold').value=nf(val('sold'));out()};
-$('forms').onchange=e=>{if(e.target.id==='f-modo'){D().modo=e.target.value;forms();out();$('f-modo').focus()}else if(e.target.dataset.k)e.target.value=nf(val(e.target.dataset.k))};
+const MIL=k=>['fixo','ote'].includes(k)||(!K().q&&['meta','sold'].includes(k)); /* quem digita 2,8 ou 60 nesses campos quer dizer 2.800 e 60.000 */
+$('forms').onchange=e=>{const k=e.target.dataset.k;if(e.target.id==='f-modo'){D().modo=e.target.value;forms();out();$('f-modo').focus()}else if(k){const n=num(e.target.value);if(MIL(k)&&n>0&&n<100){if(k==='sold')D().att=D().meta?n*1000/D().meta*100:0;else D()[k]=n*1000;if(k==='meta'&&$('f-sold'))$('f-sold').value=nf(val('sold'));out()}e.target.value=nf(val(k))}};
 $('hist').oninput=e=>{const t=e.target;if(t.dataset.h)D().hist[t.dataset.h][0]=num(t.value);else if(t.dataset.c)D().hist[t.dataset.c][1]=t.checked?1:0;out()};
 $('hist').onchange=e=>{const t=e.target;if(t.dataset.h){const n=D().hist[t.dataset.h][0];t.value=n?nf(n):''}};
 $('est').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.q;S.qt[k]=cl(S.qt[k]+ +b.dataset.n,0,99);estrutura();write(KEY,S)}};
@@ -1313,6 +1332,25 @@ $('bload').onclick=()=>{const c=read(KEY+'-casos')||{},n=$('cases').value;if(n&&
 let last=null;$('bdel').onclick=()=>{const c=read(KEY+'-casos')||{},n=$('cases').value;if(!n)return;if(last!==n){last=n;say(`Toque em Excluir de novo para apagar "${n}".`);return}delete c[n];last=null;write(KEY+'-casos',c);list();say('Caso excluído.')};
 $('cases').onchange=()=>last=null;
 $('breset').onclick=()=>{S={...S,nome:'',...base()};tudo();say('Valores de exemplo de volta em todos os cargos. Os casos salvos continuam na lista.')};
+/* ---------- explicação dos campos ---------- */
+function ctx(){const d=D(),c=K(),ok=indOk(d),r=S.view==='ote'?ote(d,d.att,ok):conv(d,d.att,ok,c.q),vari=r.c+r.b;
+ return{d,c,ok,vari,bruto:r.tot+vari*d.dsr/100,real:d.meta*d.att/100,A:alvo(d),cmeta:conv(d,100,1,c.q).tot,com:(p,t)=>d.meta*p*t/(c.q?1:100),R,R2,P,V,T,n:(v,x=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:x})}}
+const tip=$('tip');let alvoT=null,preso=false,tmr;
+function abre(el,fixa){const k=DICAS[el.dataset.tip];if(!k)return;clearTimeout(tmr);fecha();const x=ctx(),g=f=>esc(typeof f==='function'?f(x):f);
+ tip.innerHTML=`<b>${g(k.t)}</b><p>${g(k.o)}</p><p class="ex"><span>Exemplo</span>${g(k.e)}</p><p><span>Dica</span>${g(k.d)}</p>`;tip.hidden=false;
+ const b=el.matches('.q')?el:el.querySelector('.q');alvoT=b;preso=fixa;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+ const a=(b.closest('.lb')||b).getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight,topo=90;
+ let l=cl(a.left,12,W-w-12),t=a.bottom+8;if(t+h>H-12)t=a.top-h-8>topo?a.top-h-8:Math.max(topo,H-h-12);tip.style.left=l+'px';tip.style.top=t+'px'}
+function fecha(){if(alvoT){alvoT.setAttribute('aria-expanded','false');alvoT.removeAttribute('aria-describedby')}alvoT=null;preso=false;tip.hidden=true}
+const cx=document.querySelector('.cx'),mouse=e=>e.pointerType==='mouse';
+cx.addEventListener('pointerover',e=>{if(!mouse(e))return;if(e.target.closest('#tip')){clearTimeout(tmr);return}const el=e.target.closest('[data-tip]');if(!el||preso)return;clearTimeout(tmr);const b=el.matches('.q')?el:el.querySelector('.q');if(b!==alvoT)tmr=setTimeout(()=>abre(el,false),180)});
+cx.addEventListener('pointerout',e=>{if(!mouse(e)||preso)return;const p=e.relatedTarget;if(p&&p.closest&&p.closest('[data-tip],#tip'))return;clearTimeout(tmr);tmr=setTimeout(fecha,220)});
+document.addEventListener('click',e=>{const b=e.target.closest('.q');if(b){if(alvoT===b&&preso)fecha();else abre(b,true)}else if(!e.target.closest('#tip')){clearTimeout(tmr);fecha()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+$('forms').addEventListener('focusin',e=>{if(e.target.matches('input,select')){clearTimeout(tmr);fecha()}});
+addEventListener('scroll',()=>{if(alvoT){const r=alvoT.getBoundingClientRect();if(!preso||r.bottom<80||r.top>innerHeight)fecha()}},{passive:true});
+addEventListener('resize',fecha);
+
 addEventListener('hashchange',()=>{if(doHash())tudo()});
 doHash();estrutura(true);tudo();list();new ResizeObserver(draw).observe($('ch'));
 $('dock').hidden=true;new IntersectionObserver(e=>{$('dock').hidden=!e[e.length-1].isIntersecting},{rootMargin:'-200px 0px -200px 0px'}).observe($('p-pagar'));

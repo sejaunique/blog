@@ -329,6 +329,16 @@ try{ setTimeout(function(){ fetch("/api/newsletter?a=verificar",{keepalive:true}
 <script>
 (function(){
   var C = window.BLOG || {}, POSTS = (window.POSTS || []).slice(), L = C.links || {};
+  // Caminhos de imagem do posts.js ("assets/x.jpg") viram absolutos ("/blog/assets/x.jpg").
+  // Sem isso, quando a barra mostra /blog/<slug>/, o navegador procura /blog/<slug>/assets/... e as imagens quebram.
+  (function fixa(o, vistos){
+    if(!o || typeof o!=='object' || vistos.indexOf(o)>=0) return; vistos.push(o);
+    Object.keys(o).forEach(function(k){
+      var v=o[k];
+      if(typeof v==='string') o[k]=v.replace(/(^|\]\(|url\(|["'\s])(?:\.\/)?assets\//g, '$1/blog/assets/');
+      else fixa(v, vistos);
+    });
+  })([C, POSTS, window.POSTS_ARQUIVADOS || []], []);
   // Posts arquivados (window.POSTS_ARQUIVADOS): não aparecem no blog, na home, na newsletter nem no Instagram.
   // Prévia só para quem tem o link com ?previa: /blog/?previa#slug
   var PREVIA = /[?&]previa\b/.test(location.search);

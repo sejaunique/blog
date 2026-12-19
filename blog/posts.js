@@ -61,6 +61,84 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 
 window.POSTS = [
   {
+    slug: "vendedor-novo-bate-meta",
+    capa: "assets/capa-novato-bateu-meta.jpg",
+    titulo: "Como fazer um vendedor novo bater meta ==no primeiro mês==",
+    data: "2026-12-19",
+    categoria: "Gestão",
+    resumo: "Um vendedor novo bate meta quando sabe quanto precisa vender, acompanha o placar todo dia, recebe resposta rápida e tem liberdade para trabalhar com processo. Foi assim que o Miclés, recém-chegado na Attitude Uniformes, fechou R$ 25.348,80 contra uma meta de R$ 25 mil.",
+    texto: `
+Você coloca vendedor novo para jogar ==sem placar== e depois reclama que ele não faz gol.
+
+Um vendedor novo bate meta quando sabe exatamente quanto precisa vender, acompanha o placar todo dia, recebe resposta rápida quando entrega e tem liberdade para trabalhar com processo. Foi assim que o Miclés, recém-chegado na Attitude Uniformes, fechou **R$ 25.348,80** contra uma meta de **R$ 25 mil** antes de o mês acabar.
+
+## Por que vendedor novo costuma falhar na meta?
+
+Quase nunca é falta de talento.
+
+O dono contrata, entrega a carteira e espera. Ninguém diz o número, ninguém mostra o placar e ninguém responde quando o vendedor faz algo certo.
+
+É como colocar um jogador em campo sem placar: ele corre o jogo inteiro e não sabe se está ganhando.
+
+> Vendedor sem meta é jogador sem placar.
+
+O problema quase nunca é o vendedor. ==É estrutura.==
+
+## O que aconteceu com o Miclés na Attitude Uniformes?
+
+O Miclés acabou de chegar na empresa. Eu passei uma meta para ele de R$ 25 mil.
+
+Em pouco tempo, ele me mandou um print do CRM, o sistema onde o time registra cada venda. O painel mostrava "Ganhos de dezembro", 17 cards, **R$ 25.348,80**.
+
+Meta batida, e o mês ainda não tinha acabado.
+
+Eu respondi na hora com um parabéns. O supervisor, o Iago, tinha dado carta branca para eu conduzir a ação dentro do comercial, e o processo rodou.
+
+## Como definir meta de vendas sem saber os números?
+
+Comece pelo que você já tem.
+
+Pegue as vendas dos últimos três meses e olhe o melhor vendedor da casa. A meta do novato não precisa ser a do veterano, mas precisa ser um número real, com valor e prazo.
+
+"Vende bastante" não é meta. "R$ 25 mil até o dia 31" é.
+
+## Os 4 passos que fizeram a meta ser batida
+
+- **Meta com número.** Valor em reais e prazo na mesma frase. O vendedor precisa conseguir repetir a meta de cabeça.
+- **Placar à vista, todo dia.** Mostre quanto falta. Pode ser um quadro, uma planilha ou o próprio CRM aberto. O que não aparece não é cobrado nem comemorado.
+- **Resposta na hora.** Quando ele mandou o print, eu mandei parabéns. Reconhecimento rápido faz o vendedor repetir o comportamento. Demora de uma semana ensina o contrário.
+- **Rédea larga com processo.** O supervisor deu carta branca, mas o vendedor tinha um caminho claro de trabalho. Liberdade sem processo vira bagunça. Processo sem liberdade vira burocracia.
+
+## Dica prática: o placar de 5 minutos
+
+Abra uma planilha com três colunas: **meta**, **vendido até hoje** e **quanto falta**.
+
+Atualize todo fim de dia, junto com o vendedor, e mande o print no grupo do time.
+
+Cinco minutos por dia, e a conversa muda de "como foi o dia" para ==falta quanto==.
+
+## Não é talento. É placar.
+
+O Miclés não é um fenômeno. Ele é um vendedor que teve meta com número, placar à vista, resposta na hora e liberdade para trabalhar.
+
+Troque o vendedor novo por qualquer outro e o raciocínio é o mesmo.
+
+Doa a quem doer: se o seu vendedor novo não bate meta, olhe primeiro para o placar que você deu a ele.
+
+## Sua tarefa
+
+Pegue o vendedor mais novo do seu time e passe uma meta com número até amanhã.
+
+## Quer organizar a meta do seu time?
+
+Comente **META** no Instagram @soucarlosribeiro e receba o Kit do Vendedor.
+
+Se quiser entender onde o seu comercial está vazando dinheiro, o próximo passo é o diagnóstico comercial, com reunião agendada direto pelo link.
+
+[Fazer o diagnóstico comercial](/diagnostico/)
+`
+  },
+  {
     slug: "o-pao-e-o-mesmo",
     capa: "assets/capa-ponto-de-referencia.jpg",
     titulo: "O pão é o mesmo. ==O que mudou foi o que ele esperava.==",

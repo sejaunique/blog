@@ -78,6 +78,11 @@
       "source": "/relatorios/gera-pneus",
       "destination": "/relatorios/gera-pneus/",
       "permanent": false
+    },
+    {
+      "source": "/attivar/novo-orcamento",
+      "destination": "/attivar/novo-orcamento/",
+      "permanent": false
     }
   ],
   "rewrites": [

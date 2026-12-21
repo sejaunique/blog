@@ -286,3 +286,7 @@ Plataforma de recrutamento por propósito (substitui a antiga em lobanja.site/va
 - `/vagas/metodo/`: os 3 vídeos e o manual de 6 capítulos.
 - Segurança: RLS em todas as tabelas. A palavra secreta fica em `vg_segredos` (só o dono lê) e o "✓ Atento" é calculado no banco (trigger `vg_candidato_guard`), o candidato não consegue marcar.
 - Arquivos comuns: `vagas/assets/vg.js` (cliente Supabase, textos das 4 analogias) e `vagas/assets/vg.css`.
+
+## Página espelho "Novo orçamento" da Attivar (`/attivar/novo-orcamento/`)
+
+- Proposta de layout da tela de orçamento da Attivar. Aberta, com `noindex` e dados de exemplo (`CLIENTES`, `CAT` e `COND` no fim do `index.html`). Nada é gravado.

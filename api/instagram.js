@@ -216,6 +216,32 @@ async function mensagem(contaId, m) {
   await registra({ tipo: confirma ? 'confirmou' : 'direct', isca: isca.tag, direct: d.ok ? (d.aviso || 'ok') : d.erro });
 }
 
+// ---------- cópia de cada direct para a caixa de mensagens no n8n (Claude lê de lá) ----------
+// N8N_IG_URL no Vercel: endereço do fluxo "Caixa de mensagens do Instagram". Sem ela, nada é repassado.
+async function nomesDe(b) {
+  const ids = new Set();
+  for (const e of b.entry || []) for (const m of e.messaging || []) {
+    const outro = m.message && m.message.is_echo ? m.recipient : m.sender;
+    if (outro && outro.id && String(outro.id) !== String(e.id)) ids.add(String(outro.id));
+  }
+  const nomes = {};
+  await Promise.all([...ids].slice(0, 10).map(async id => {
+    try {
+      const r = await fetch(IG() + '/' + id + '?fields=username,name&access_token=' + encodeURIComponent(TK()), { signal: AbortSignal.timeout(1500) }).then(x => x.json());
+      if (r && (r.username || r.name)) nomes[id] = r.username || r.name;
+    } catch (e) {}
+  }));
+  return nomes;
+}
+async function encaminha(b) {
+  const url = String(process.env.N8N_IG_URL || '').trim();
+  if (!url || !(b.entry || []).some(e => (e.messaging || []).length)) return;
+  try {
+    const nomes = await nomesDe(b);
+    await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, nomes }), signal: AbortSignal.timeout(3000) });
+  } catch (e) { console.log('[ig] n8n', e && e.message); }
+}
+
 function bruto(req) {
   return new Promise(ok => { let s = ''; req.on('data', c => { s += c; }); req.on('end', () => ok(s)); req.on('error', () => ok(s)); });
 }
@@ -260,6 +286,7 @@ module.exports = async (req, res) => {
     if (ass.length !== esp.length || !crypto.timingSafeEqual(Buffer.from(ass), Buffer.from(esp))) { console.log('[ig] assinatura inválida'); return res.status(401).end(); }
   }
   let b = {}; try { b = JSON.parse(raw || '{}'); } catch (e) {}
+  const copia = encaminha(b);
   try { console.log('[ig] aviso', JSON.stringify((b.entry || []).map(e => ({ id: e.id, campos: (e.changes || []).map(c => c.field), msgs: (e.messaging || []).map(m => Object.keys(m).filter(k => k !== 'sender' && k !== 'recipient' && k !== 'timestamp')) })))); } catch (e) {}
   try {
     for (const e of b.entry || []) {
@@ -267,6 +294,7 @@ module.exports = async (req, res) => {
       for (const m of e.messaging || []) await mensagem(e.id, m);
     }
   } catch (err) { console.log('[ig] erro', err && err.message); }
+  await copia;
   return res.status(200).send('EVENT_RECEIVED');
 };
 

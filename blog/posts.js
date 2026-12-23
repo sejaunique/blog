@@ -61,6 +61,87 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 
 window.POSTS = [
   {
+    slug: "amigos-negocios-a-parte",
+    capa: "assets/capa-amigos-negocios-a-parte.jpg",
+    titulo: "Amigos, negócios à parte: quando demitir o vendedor que ==não dá lucro==",
+    data: "2026-12-23",
+    categoria: "Gestão",
+    resumo: "Nem 39 anos de casa seguraram A Praça É Nossa no SBT. Enquanto isso, tem empresa mantendo vendedor que erra pedido, vende errado e não bate meta porque ele é gente boa. Veja como decidir com número, prazo e respeito.",
+    texto: `
+Demita o vendedor quando ele já recebeu processo, treinamento, meta clara e prazo, e mesmo assim ==continua dando prejuízo==. Antes disso, a falha pode ser sua. Depois disso, manter é escolha sua também. E quem paga essa escolha é o lucro da empresa, junto com o vendedor bom que carrega o time.
+
+## O que a saída de A Praça É Nossa tem a ver com a sua empresa?
+
+Em dezembro de 2026, o SBT encerrou os episódios inéditos de A Praça É Nossa, depois de 39 anos. A emissora anunciou a aposentadoria de Carlos Alberto de Nóbrega, de 90 anos. Ele contesta a versão de que saiu por causa da saúde e diz que faltou diálogo.
+
+O que ninguém discute é o tamanho da conta. O SBT quer cortar cerca de **R$ 200 milhões** em custos em 2027. Segundo o jornalista Flávio Ricco, a emissora via o programa como um centro de custo muito alto.
+
+Agora olha a história que existia ali. O Baú da Felicidade era de Manoel de Nóbrega, pai do Carlos Alberto, antes de passar para o Silvio Santos. É amizade de mais de meio século.
+
+![Uma amizade que atravessou décadas de televisão](assets/praca-amizade.jpg)
+
+Daniela Beyruti, filha do Silvio e presidente do SBT, publicou uma carta sobre os cortes com o título "Uma decisão que dói". **Doeu, e ela decidiu.**
+
+> Se nem a Praça escapou do corte, por que o vendedor que não bate meta há meses continua intocável?
+
+## Quanto custa manter um vendedor que não dá resultado?
+
+Aqui cabe um cuidado: Carlos Alberto dizia que a audiência do programa era boa. Ele não é exemplo de quem não entrega. E é isso que deixa a comparação mais incômoda para você, porque aí dentro talvez tenha gente que nem isso entrega.
+
+O salário é só a parte que aparece. O resto escorre em silêncio:
+
+- **Pedido errado:** você paga o frete, a troca e ainda ouve o cliente
+- **Venda errada:** o desconto come a margem e a produção refaz o serviço
+- **Meta que não vem:** o vendedor bom cobre o buraco e uma hora cansa
+- **Cliente mal atendido:** ele não reclama, só compra do concorrente
+
+Faz esta conta com o seu número:
+
+**Margem que o vendedor trouxe no mês, menos salário e encargos, menos erros e trocas.**
+
+Um exemplo inventado, só para mostrar a conta: ele vendeu R$ 40 mil, com 20% de margem. São R$ 8 mil. Se ele custa R$ 5 mil e gerou R$ 4 mil em erro e troca, a empresa ==pagou R$ 1 mil para ele trabalhar==.
+
+## O problema é o vendedor ou é você?
+
+Doa a quem doer: muitas vezes é você. Vendedor sem processo, sem treinamento e sem saber a meta não falhou sozinho. Foi largado.
+
+Responde sem mentir:
+
+- Ele sabe exatamente quanto precisa vender no mês?
+- Ele recebeu treinamento sobre produto, preço e pedido?
+- Existe um processo escrito, ou cada um faz do seu jeito?
+- Você já mostrou o número para ele, numa conversa séria?
+
+Se tem "não" aí, começa por isso. Se é tudo "sim" e nada muda, o problema já não é falta de estrutura.
+
+## Como decidir sem ser injusto?
+
+Coloca cada vendedor em uma destas três situações:
+
+- **Dá lucro:** fica, cresce e ganha mais
+- **Virou despesa:** recebe treino, meta clara e um prazo com data no calendário
+- **Virou risco ou estourou o prazo:** sai
+
+O prazo é a parte que todo dono esquece. Sem data, "vou dar mais uma chance" vira dois anos.
+
+E quando chegar a hora, faz direito: conversa de frente, com respeito, com tudo o que é dele pago certinho. Fala com o seu contador ou advogado antes. **Demitir bem também é gestão.**
+
+## A amizade acaba junto?
+
+Não precisa. Depois do fim do programa, Carlos Alberto saiu em defesa da Daniela e escreveu que a família dela pode contar com ele. A amizade aguentou a decisão.
+
+O que estraga a amizade é o dono engolir prejuízo calado por anos e explodir de uma vez.
+
+**Tarefa desta semana:** faz a conta de margem menos custo de cada vendedor do seu time. Um por um, no papel. Quem ficar no vermelho recebe uma conversa e uma data.
+
+Até quando vai durar esse amor na sua empresa?
+
+Se você não sabe onde o seu comercial está perdendo dinheiro, [faz o diagnóstico comercial](/diagnostico/).
+
+Fontes: O Liberal, Folha de Pernambuco, ND Mais, Mix Vale e UAI.
+`
+  },
+  {
     slug: "vendedor-novo-bate-meta",
     capa: "assets/capa-novato-bateu-meta.jpg",
     titulo: "Como fazer um vendedor novo bater meta ==no primeiro mês==",

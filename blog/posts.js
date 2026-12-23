@@ -61,6 +61,74 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 
 window.POSTS = [
   {
+    slug: "o-que-vende-na-vitrine",
+    capa: "assets/capa-harry-potter-vitrine.jpg",
+    titulo: "O que vende não pode ==sair da vitrine==: a lição de Harry Potter para a sua empresa",
+    data: "2026-12-23",
+    categoria: "Estratégia",
+    resumo: "Harry Potter está voltando porque vende. Muita empresa faz o contrário: acerta um produto ou uma ação, ganha dinheiro com aquilo e depois para. Veja como descobrir o que precisa voltar para a sua vitrine.",
+    texto: `
+Harry Potter está voltando ==porque vende==. A Warner tem uma história que o público compra há mais de 25 anos e decidiu contar de novo. Muita empresa faz o contrário: acerta um produto, uma campanha ou uma ação, ganha dinheiro com aquilo e depois para. **Pura burrice.**
+
+## Por que Harry Potter está voltando?
+
+No dia 25 de dezembro, a HBO estreia a série que reconta o primeiro livro em oito episódios. A primeira temporada custou cerca de **US$ 200 milhões**.
+
+![O livro, o filme e a série: a mesma história, vendida de novo](assets/harry-potter-tres-versoes.jpg)
+
+Ninguém coloca esse dinheiro numa história repetida por saudade. Em 2023, o então chefe da Warner, David Zaslav, disse que Harry Potter estava subutilizado e falou em dez anos seguidos de série.
+
+> Traduzindo: o campeão de vendas estava fora da vitrine.
+
+## Quanto Harry Potter já faturou?
+
+![Pôster da nova série. Divulgação HBO Max](assets/harry-potter-poster-dumbledore.jpg)
+
+- **Livros:** mais de 600 milhões de cópias e mais de US$ 14 bilhões
+- **Oito filmes:** cerca de US$ 7,8 bilhões em bilheteria
+- **Produtos:** cerca de US$ 3 bilhões só em 2026
+
+Isso é faturamento, não lucro. Mesmo assim, dá para entender por que ninguém quer aposentar o bruxo. Se continuar vendendo, eu e você vamos estar velhinhos, gagás, e ainda vai ter remake. Perigoso até lançarem a ==varinha bengala==.
+
+![Eu, velhinho, testando a varinha bengala (imagem criada com IA)](assets/carlos-varinha-bengala.jpg)
+
+## E quando tentaram inventar moda?
+
+Animais Fantásticos usava o mesmo universo, com outra história. O plano era de cinco filmes. Parou no terceiro, que fez US$ 407 milhões. O último Harry Potter tinha passado de US$ 1 bilhão.
+
+Criar coisa nova faz parte do negócio. O erro é ==abandonar o que paga a conta== para correr atrás da novidade.
+
+## Por que o empresário para de fazer o que funciona?
+
+Porque enjoa. O dono vê a mesma oferta todo dia e acha que o cliente também cansou. Só que o cliente viu uma vez, ou nem viu.
+
+Também falta registro. A ação deu certo, ninguém anotou o resultado, a rotina engoliu e ela morreu.
+
+A indicação é o melhor exemplo. O cliente indicado já chega com confiança. O dono sabe disso, o vendedor sabe disso, e ninguém pede indicação toda semana. Funciona, mas depende da sorte.
+
+## Como descobrir o que precisa voltar para a vitrine?
+
+Separa uma hora e responde com número:
+
+- Quais foram os três produtos ou serviços que mais venderam no ano?
+- Qual deles vende mais fácil e deixa boa margem?
+- De onde vieram os dez melhores clientes?
+- Qual ação deu resultado e parou? Quem parou, e por quê?
+
+Depois escolhe **uma** resposta e transforma em rotina, com dono, dia e meta. Exemplo: todo vendedor pede duas indicações por dia, logo depois da entrega, e anota no CRM, o sistema onde ficam os contatos e as vendas.
+
+## Antes de criar, repete
+
+Time que está ganhando não se mexe. Antes de lançar o próximo produto, confere se o que mais vende está na frente do cliente, na boca do vendedor e no seu Instagram.
+
+Se você não sabe qual é o seu Harry Potter, começa por aí. Chama a Unique para um diagnóstico comercial e a gente descobre junto.
+
+[Fazer o diagnóstico comercial](/diagnostico/)
+
+Fontes: [The Hustle](https://thehustle.co/news/the-magical-moneymaking-world-of-harry-potter), [TheWrap](https://www.thewrap.com/warner-bros-discovery-harry-potter-dc-lord-of-the-rings-underused/), [NBC News](https://www.nbcnews.com/id/wbna43853570) e [Sherwood News](https://sherwood.news/culture/hogwarts-legacy-in-2-weeks/). Foto da capa: divulgação HBO. Imagens de Harry Potter: Warner Bros. e HBO; ilustração de autor não identificado.
+`
+  },
+  {
     slug: "amigos-negocios-a-parte",
     capa: "assets/capa-amigos-negocios-a-parte.jpg",
     titulo: "Amigos, negócios à parte: quando demitir o vendedor que ==não dá lucro==",

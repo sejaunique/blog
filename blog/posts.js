@@ -62,7 +62,7 @@ Antes de qualquer profissão, eu me vejo como alguém que está **construindo**.
 window.POSTS = [
   {
     slug: "o-que-vende-na-vitrine",
-    capa: "assets/capa-o-que-vende-na-vitrine.jpg",
+    capa: "assets/capa-harry-potter-vitrine.jpg",
     titulo: "O que vende não pode ==sair da vitrine==: a lição de Harry Potter para a sua empresa",
     data: "2026-12-23",
     categoria: "Estratégia",
@@ -119,7 +119,7 @@ Se você não sabe qual é o seu Harry Potter, começa por aí. Chama a Unique p
 
 [Fazer o diagnóstico comercial](/diagnostico/)
 
-Fontes: [The Hustle](https://thehustle.co/news/the-magical-moneymaking-world-of-harry-potter), [TheWrap](https://www.thewrap.com/warner-bros-discovery-harry-potter-dc-lord-of-the-rings-underused/), [NBC News](https://www.nbcnews.com/id/wbna43853570) e [Sherwood News](https://sherwood.news/culture/hogwarts-legacy-in-2-weeks/). A imagem da capa foi criada com IA.
+Fontes: [The Hustle](https://thehustle.co/news/the-magical-moneymaking-world-of-harry-potter), [TheWrap](https://www.thewrap.com/warner-bros-discovery-harry-potter-dc-lord-of-the-rings-underused/), [NBC News](https://www.nbcnews.com/id/wbna43853570) e [Sherwood News](https://sherwood.news/culture/hogwarts-legacy-in-2-weeks/). Foto da capa: divulgação HBO.
 `
   },
   {

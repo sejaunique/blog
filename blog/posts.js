@@ -74,17 +74,23 @@ Harry Potter está voltando ==porque vende==. A Warner tem uma história que o p
 
 No dia 25 de dezembro, a HBO estreia a série que reconta o primeiro livro em oito episódios. A primeira temporada custou cerca de **US$ 200 milhões**.
 
+![O livro, o filme e a série: a mesma história, vendida de novo](assets/harry-potter-tres-versoes.jpg)
+
 Ninguém coloca esse dinheiro numa história repetida por saudade. Em 2023, o então chefe da Warner, David Zaslav, disse que Harry Potter estava subutilizado e falou em dez anos seguidos de série.
 
 > Traduzindo: o campeão de vendas estava fora da vitrine.
 
 ## Quanto Harry Potter já faturou?
 
+![Pôster da nova série. Divulgação HBO Max](assets/harry-potter-poster-dumbledore.jpg)
+
 - **Livros:** mais de 600 milhões de cópias e mais de US$ 14 bilhões
 - **Oito filmes:** cerca de US$ 7,8 bilhões em bilheteria
 - **Produtos:** cerca de US$ 3 bilhões só em 2026
 
 Isso é faturamento, não lucro. Mesmo assim, dá para entender por que ninguém quer aposentar o bruxo. Se continuar vendendo, eu e você vamos estar velhinhos, gagás, e ainda vai ter remake. Perigoso até lançarem a ==varinha bengala==.
+
+![Eu, velhinho, testando a varinha bengala (imagem criada com IA)](assets/carlos-varinha-bengala.jpg)
 
 ## E quando tentaram inventar moda?
 
@@ -119,7 +125,7 @@ Se você não sabe qual é o seu Harry Potter, começa por aí. Chama a Unique p
 
 [Fazer o diagnóstico comercial](/diagnostico/)
 
-Fontes: [The Hustle](https://thehustle.co/news/the-magical-moneymaking-world-of-harry-potter), [TheWrap](https://www.thewrap.com/warner-bros-discovery-harry-potter-dc-lord-of-the-rings-underused/), [NBC News](https://www.nbcnews.com/id/wbna43853570) e [Sherwood News](https://sherwood.news/culture/hogwarts-legacy-in-2-weeks/). Foto da capa: divulgação HBO.
+Fontes: [The Hustle](https://thehustle.co/news/the-magical-moneymaking-world-of-harry-potter), [TheWrap](https://www.thewrap.com/warner-bros-discovery-harry-potter-dc-lord-of-the-rings-underused/), [NBC News](https://www.nbcnews.com/id/wbna43853570) e [Sherwood News](https://sherwood.news/culture/hogwarts-legacy-in-2-weeks/). Foto da capa: divulgação HBO. Imagens de Harry Potter: Warner Bros. e HBO; ilustração de autor não identificado.
 `
   },
   {

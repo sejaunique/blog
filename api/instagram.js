@@ -41,6 +41,7 @@ const RESERVA = [
 { palavras: ["ia catálogo", "ia catalogo", "catálogo ia", "catalogo ia"], link: "https://sejaunique.com/catalogo-com-ia/", direct: "Aqui está o manual Catálogo com IA 👇 Qual IA usar, a foto base no celular e prompts prontos de foto e vídeo para o Gemini, o ChatGPT e a Meta AI.", botao: "Quero o manual", publica: 'Te mandei no direct! 📩', tag: "Catálogo com IA" },
 { palavras: ["catálogo", "catalogo"], link: "https://sejaunique.com/catalogo-que-vende/", direct: "Aqui está a ferramenta Catálogo que vende 👇 O que fotografar e gravar, a lista de fotos do seu mix, a estrutura página a página, a ficha do produto e o case que fecha venda.", botao: "Quero a ferramenta", publica: 'Te mandei no direct! 📩', tag: "Catálogo" },
 { palavras: ["prospectar", "prospecção", "prospeccao"], link: "https://sejaunique.com/quatro-rodas/", direct: "Aqui está o treinamento As 4 Rodas do Comercial 👇 Prospecção multicanal, carteira G1 a G4, nutrição, recuperação, raio-x das rodas e o plano de 30 dias.", botao: "Quero o treinamento", publica: 'Te mandei no direct! 📩', tag: "4 Rodas do Comercial" },
+{ palavras: ["vitrine"], link: "https://sejaunique.com/diagnostico/", direct: "Aqui está o diagnóstico comercial 👇 Leva de 10 a 15 minutos e no final você recebe um relatório com o score do seu comercial, os gargalos e o plano de ação.", botao: "Fazer o diagnóstico", publica: 'Te mandei no direct! 📩', tag: "Diagnóstico" },
 { palavras: ["claude"], link: "https://sejaunique.com/claude-na-empresa/", direct: "Aqui está o tutorial Claude na Empresa 👇 Criar a conta, instalar no Chrome, ensinar a IA sobre a sua empresa, gerador de proposta e 14 prompts prontos para o comercial.", botao: "Quero o tutorial", publica: 'Te mandei no direct! 📩', tag: "Inteligência Artificial" }
 ];
 
@@ -211,7 +212,7 @@ async function mensagem(contaId, m) {
   if (!(await primeiraVez('m:' + (msg.mid || m.timestamp)))) return;
   const ok = await segue(quem);
   let d;
-  if (ok || (ok === null && confirma)) { d = await manda(conta, { id: quem }, isca); try { await redis([['DEL', 'ig:pend:' + quem]]); } catch (e) {} if (confirma) await boasVindas(conta, quem); }
+  if (ok || (ok === null && confirma)) { d = await manda(conta, { id: quem }, isca); try { await redis([['DEL', 'ig:pend:' + quem]]); } catch (e) {} if (confirma && isca.tag !== DIAG.tag) await boasVindas(conta, quem); }
   else { d = await portao(conta, { id: quem }, isca, confirma); await guardaPendente(quem, isca.tag); d.aviso = 'portão (segue=' + ok + ')'; }
   await registra({ tipo: confirma ? 'confirmou' : 'direct', isca: isca.tag, direct: d.ok ? (d.aviso || 'ok') : d.erro });
 }

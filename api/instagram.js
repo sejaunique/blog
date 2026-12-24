@@ -42,6 +42,7 @@ const RESERVA = [
 { palavras: ["catálogo", "catalogo"], link: "https://sejaunique.com/catalogo-que-vende/", direct: "Aqui está a ferramenta Catálogo que vende 👇 O que fotografar e gravar, a lista de fotos do seu mix, a estrutura página a página, a ficha do produto e o case que fecha venda.", botao: "Quero a ferramenta", publica: 'Te mandei no direct! 📩', tag: "Catálogo" },
 { palavras: ["prospectar", "prospecção", "prospeccao"], link: "https://sejaunique.com/quatro-rodas/", direct: "Aqui está o treinamento As 4 Rodas do Comercial 👇 Prospecção multicanal, carteira G1 a G4, nutrição, recuperação, raio-x das rodas e o plano de 30 dias.", botao: "Quero o treinamento", publica: 'Te mandei no direct! 📩', tag: "4 Rodas do Comercial" },
 { palavras: ["vitrine"], link: "https://sejaunique.com/diagnostico/", direct: "Aqui está o diagnóstico comercial 👇 Leva de 10 a 15 minutos e no final você recebe um relatório com o score do seu comercial, os gargalos e o plano de ação.", botao: "Fazer o diagnóstico", publica: 'Te mandei no direct! 📩', tag: "Diagnóstico" },
+{ palavras: ["feliz natal", "feliznatal"], soComentario: true, link: "https://sejaunique.com/doa-a-quem-doer/", direct: "Feliz Natal! 🎄 Aqui está o e-book Doa a Quem Doer, em quadrinhos, com um autodiagnóstico no final 👇", botao: "Quero o e-book", publica: 'Te mandei no direct! 📩', tag: "Doa a Quem Doer" },
 { palavras: ["claude"], link: "https://sejaunique.com/claude-na-empresa/", direct: "Aqui está o tutorial Claude na Empresa 👇 Criar a conta, instalar no Chrome, ensinar a IA sobre a sua empresa, gerador de proposta e 14 prompts prontos para o comercial.", botao: "Quero o tutorial", publica: 'Te mandei no direct! 📩', tag: "Inteligência Artificial" }
 ];
 
@@ -206,7 +207,8 @@ async function mensagem(contaId, m) {
     isca = lista.find(i => i.tag === tag) || null;
     if (!isca) return;
   } else {
-    isca = acha(lista, msg.text);
+    // saudação não conta no direct: iscas "soComentario" só valem em comentário
+    isca = acha(lista.filter(i => !i.soComentario), msg.text);
     if (!isca) return;
   }
   if (!(await primeiraVez('m:' + (msg.mid || m.timestamp)))) return;

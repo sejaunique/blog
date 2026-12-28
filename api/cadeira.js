@@ -1,8 +1,8 @@
-// Acesso à Calculadora da Cadeira (/calculadora-da-cadeira/), vendida na Kiwify.
+// Acesso a O Preço do Vendedor (/calculadora-da-cadeira/), vendida na Kiwify.
 // POST ?signature=...  -> webhook da Kiwify. HMAC-SHA1 do corpo cru, com KIWIFY_WEBHOOK_TOKEN.
 //        order_approved + paid libera o e-mail do comprador; order_refunded e chargeback retiram.
 // POST ?a=entrar {email} -> se o e-mail comprou, abre a sessão (cookie cad_sess, 1 ano, até 5 aparelhos).
-// Produto: KIWIFY_PRODUTO_CADEIRA (id do produto) ou, sem ela, qualquer produto com "cadeira" no nome.
+// Produto: KIWIFY_PRODUTO_CADEIRA (id do produto) ou, sem ela, qualquer produto com "Preço do Vendedor" ou "cadeira" no nome.
 // Sem KIWIFY_WEBHOOK_TOKEN o middleware deixa a página aberta.
 // Dados (Redis): cad:pedidos:<email> (pedidos pagos), cad:estorno:<pedido>, cad:sess:<token>, cad:aparelhos:<email>, cad:vendas, rl:cad:<ip>
 const crypto = require('crypto');
@@ -32,7 +32,7 @@ async function webhook(req, res, raw) {
   const pr = o.Product || o.product || {}, cl = o.Customer || o.customer || {};
   const pid = String(pr.product_id || pr.id || ''), nome = String(pr.product_name || pr.name || '');
   const fixo = process.env.KIWIFY_PRODUTO_CADEIRA;
-  if (!(fixo ? pid === fixo : /cadeira/i.test(nome))) return res.json({ ok: true, ignorado: 'produto' });
+  if (!(fixo ? pid === fixo : /cadeira|preco do vendedor/i.test(nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) return res.json({ ok: true, ignorado: 'produto' });
   if (!id) return res.status(422).json({ ok: false });
   if (ev === 'order_refunded' || ev === 'chargeback') {
     // o estorno fica marcado para um reenvio atrasado da compra não liberar de novo

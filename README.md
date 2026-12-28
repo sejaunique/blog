@@ -36,9 +36,9 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
 - Capa: `assets/og/cargos-comerciais.jpg`.
 
-## Produto "Calculadora da Cadeira" (`/calculadora-da-cadeira/`)
+## Produto "O Preço do Vendedor", antes "Calculadora da Cadeira" (`/calculadora-da-cadeira/`)
 
-- Página independente, em um arquivo só, para venda como low ticket. Sem cabeçalho, rodapé nem nome da Unique, e com `noindex`. Acesso: `middleware.js` + `api/cadeira.js`. O webhook da Kiwify (`https://sejaunique.com/api/cadeira`) libera o e-mail do comprador, que entra em `/calculadora-da-cadeira/entrar/`; reembolso e chargeback retiram. A trava só liga com a variável `KIWIFY_WEBHOOK_TOKEN` na Vercel (o token do webhook); sem ela, a página fica aberta. O produto é reconhecido por ter "cadeira" no nome ou pelo id em `KIWIFY_PRODUTO_CADEIRA`.
+- Página independente, em um arquivo só, para venda como low ticket. Sem cabeçalho, rodapé nem nome da Unique, e com `noindex`. Acesso: `middleware.js` + `api/cadeira.js`. O webhook da Kiwify (`https://sejaunique.com/api/cadeira`) libera o e-mail do comprador, que entra em `/calculadora-da-cadeira/entrar/`; reembolso e chargeback retiram. A trava só liga com a variável `KIWIFY_WEBHOOK_TOKEN` na Vercel (o token do webhook); sem ela, a página fica aberta. O produto é reconhecido por ter "Preço do Vendedor" ou "cadeira" no nome ou pelo id em `KIWIFY_PRODUTO_CADEIRA`.
 - Conta: (salários + encargos + benefícios + espaço rateado por pessoa + ferramentas) ÷ quem vende. Mesmos valores de exemplo de `/cargos-comerciais/#cadeira`. Dados salvos no aparelho (`cadeira-v1`).
 
 ## Ferramenta "Catálogo que vende" (`/catalogo-que-vende/`)

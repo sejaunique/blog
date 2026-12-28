@@ -1,14 +1,14 @@
 // Acesso a O Preço do Vendedor (/calculadora-da-cadeira/), vendida na Kiwify.
 // POST ?signature=...  -> webhook da Kiwify. HMAC-SHA1 do corpo cru, com KIWIFY_WEBHOOK_TOKEN.
 //        order_approved + paid libera o e-mail do comprador; order_refunded e chargeback retiram.
-// POST ?a=entrar {email} -> se o e-mail comprou, abre a sessão (cookie cad_sess, 1 ano, até 5 aparelhos).
+// POST ?a=entrar {email} -> se o e-mail comprou, abre a sessão (cookie cad_sess, 1 ano, até 2 aparelhos).
 // Produto: KIWIFY_PRODUTO_CADEIRA (id do produto) ou, sem ela, qualquer produto com "Preço do Vendedor" ou "cadeira" no nome.
 // Sem KIWIFY_WEBHOOK_TOKEN o middleware deixa a página aberta.
 // Dados (Redis): cad:pedidos:<email> (pedidos pagos), cad:estorno:<pedido>, cad:sess:<token>, cad:aparelhos:<email>, cad:vendas, rl:cad:<ip>
 const crypto = require('crypto');
 const URL_DB = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const ANO = 31536000, APARELHOS = 5;
+const ANO = 31536000, APARELHOS = 2;
 const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 
 async function redis(cmds) {

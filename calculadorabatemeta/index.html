@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>if(!/[?&]estatico/.test(location.search))document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bate Meta · Calculadora OTE de comissão</title>
+<meta name="description" content="Chega de comissão no achismo. Monte o plano do seu vendedor no modelo OTE, veja o custo real na CLT e saia com o regulamento pronto para assinar.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Bate Meta · Comissão sem achismo">
+<meta property="og:description" content="Calculadora OTE com bônus pelos 4 pilares, custo real na CLT e regulamento pronto para o vendedor assinar.">
+<meta property="og:url" content="https://sejaunique.com/calculadorabatemeta/">
+<meta property="og:image" content="https://sejaunique.com/calculadorabatemeta/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0c0c0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0c0c0f;--card:#17171c;--card2:#1f1f26;--line:#2c2c35;--verde:#06ff7f;--rosa:#dd045d;--rosa2:#ff3d8b;--txt:#f4f4f6;--mut:#a4a4ae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1120px;margin-inline:auto;padding-inline:clamp(18px,4vw,36px)}
+.vd{color:var(--verde)}.rs{color:var(--rosa2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1rem;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;min-height:52px}
+.btn:active{transform:scale(.97)}
+.btn.v{background:var(--verde);color:#0c0c0f;box-shadow:0 10px 30px -10px rgba(6,255,127,.6)}
+.btn.v:hover{box-shadow:0 14px 40px -10px rgba(6,255,127,.8)}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.spark{width:22px;height:22px;flex:none}
+/* topo */
+.topo{background:#fff;color:#0c0c0f;border-radius:0 0 clamp(36px,6vw,72px) clamp(36px,6vw,72px);padding:18px 0 0;overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0c0c0f;color:#fff;border-radius:999px;padding:10px 12px 10px 24px;max-width:900px;margin:0 auto}
+.nav .links{display:flex;gap:26px;font-size:.82rem}
+.nav .links a{text-decoration:none;opacity:.8}.nav .links a:hover{opacity:1}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.nav .btn{padding:10px 18px;min-height:40px;font-size:.85rem}
+.hero{display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;align-items:end;gap:clamp(16px,3vw,36px);padding-top:clamp(28px,5vw,56px)}
+.hero h1{grid-column:1/-1;text-align:center;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin:0;font-weight:800;text-wrap:balance}
+.hero h1 .cx{display:inline-block;background:var(--rosa);color:#fff;padding:.02em .22em .08em;border-radius:6px;transform:rotate(-2deg)}
+.hero .sub{grid-column:1/-1;text-align:center;max-width:620px;margin:16px auto 0;font-size:clamp(1rem,2vw,1.15rem);color:#45454f}
+.hero .esq{padding-bottom:70px;font-size:.92rem;color:#45454f}
+.hero .esq p{margin:0 0 16px;max-width:280px}
+.hero .esq .btn{color:#0c0c0f;font-size:.85rem;padding:10px 18px;min-height:42px}
+.foto{position:relative;align-self:end}
+.foto:before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:112%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f1f1f3,#e2e2e6)}
+.foto img{position:relative;width:100%;height:auto;border-radius:48% 48% 0 0/32% 32% 0 0;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.foto .acoes{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:6px;background:#0c0c0f;padding:6px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.foto .acoes .btn{padding:11px 18px;min-height:44px;font-size:.88rem}
+.foto .acoes .btn.o{color:#fff;border-color:#55555f}
+.dir{padding-bottom:70px;text-align:right}
+.dir .preco{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dir small{display:block;color:#5c5c66;font-size:.8rem;margin-top:6px}
+.estrelas{color:var(--rosa);font-weight:800;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:28px;background:var(--card);margin:clamp(36px,6vw,64px) auto 0;padding:24px 10px}
+.nums div{text-align:center;padding:4px 8px}
+.nums b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.nums b i{font-style:normal;color:var(--verde)}
+.nums span{font-size:.82rem;color:var(--mut)}
+/* seções */
+section{padding:clamp(56px,9vw,104px) 0 0}
+.cab{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(26px,4vw,40px)}
+h2{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.06;letter-spacing:-.035em;margin:0;font-weight:700;text-wrap:balance}
+h2 .tag{display:inline-block;background:var(--verde);color:#0c0c0f;padding:0 .2em .05em;border-radius:6px;transform:rotate(-1.5deg)}
+.cab p{margin:0;color:var(--mut);font-size:.98rem}
+.k{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--verde);display:block;margin-bottom:12px}
+/* dor */
+.dor{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px);position:relative;overflow:hidden}
+.calc .lin{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.calc .lin:last-of-type{border:0}
+.calc .lin b{font-weight:800}
+.calc .tot{margin-top:14px;background:#0c0c0f;border-radius:18px;padding:18px 20px}
+.calc .tot small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.calc .tot strong{display:block;font-size:clamp(2rem,4.5vw,2.8rem);color:var(--verde);letter-spacing:-.03em;line-height:1.1}
+.barra{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:16px 0 4px}
+.barra i{display:block}
+.fita{position:absolute;left:0;bottom:22px;background:var(--verde);color:#0c0c0f;font-weight:800;font-size:.8rem;letter-spacing:.04em;padding:10px 22px 10px 26px;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.calc .esp{height:46px}
+.antes{background:var(--card2);border-radius:26px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.antes h3{margin:0;font-size:1.15rem}
+.item{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:#d8d8de}
+.item .x{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.8rem;background:rgba(221,4,93,.18);color:var(--rosa2)}
+.item .ok{background:rgba(6,255,127,.15);color:var(--verde)}
+/* o que vem */
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:34px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,40px);position:relative}
+.lado{position:absolute;left:-1px;top:40px;background:var(--verde);color:#0c0c0f;font-size:.6rem;font-weight:800;letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 6px;border-radius:0 8px 8px 0}
+.lista{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.lista details{border:1.5px solid #3a3a44;border-radius:22px;padding:0 20px;transition:border-color .2s}
+.lista details[open]{border-color:var(--verde)}
+.lista summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 0;font-weight:700}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary .n{color:var(--verde);font-weight:800;font-size:.85rem}
+.lista summary .seta{margin-left:auto;transition:transform .2s;opacity:.7}
+.lista details[open] .seta{transform:rotate(90deg)}
+.lista details p{margin:0 0 16px;color:var(--mut);font-size:.92rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px;align-self:start}
+.cards .ft{grid-row:1/3;border-radius:24px;overflow:hidden;background:#6b6c70;aspect-ratio:3/4.4}
+.cards .ft img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.mini{border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:170px;text-decoration:none}
+.mini.e{background:var(--card2)}
+.mini.g{background:var(--verde);color:#0c0c0f}
+.mini small{font-size:.78rem;opacity:.8}
+.mini b{font-size:1.05rem;line-height:1.2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mini .c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid currentColor}
+/* faixa */
+.faixa{padding:clamp(56px,8vw,90px) 0 0}
+.faixa .t{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.4vw,26px);font-weight:900;font-size:clamp(1.6rem,5.4vw,3.6rem);letter-spacing:-.02em;flex-wrap:wrap}
+.faixa .t svg{width:.6em;height:.6em}
+.faixa hr{border:0;height:1px;background:var(--line);margin:26px 0 0}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.passo{background:#fff;color:#0c0c0f;border-radius:24px;padding:24px}
+.passo .num{width:46px;height:46px;border-radius:50%;background:var(--verde);display:grid;place-items:center;font-weight:900;font-size:1.1rem;margin-bottom:16px}
+.passo:nth-child(2) .num{background:var(--rosa);color:#fff}
+.passo h3{margin:0 0 6px;font-size:1.15rem}
+.passo p{margin:0;font-size:.92rem;color:#4a4a54}
+/* para quem */
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quem .bx{border-radius:26px;padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.quem .sim{background:var(--card);border:1.5px solid var(--verde)}
+.quem .nao{background:var(--card);border:1px solid var(--line)}
+.quem h3{margin:0;font-size:1.2rem}
+/* oferta */
+.oferta{display:grid;grid-template-columns:1fr 1fr;background:#0c0c0f;color:#0c0c0f;border-radius:36px;overflow:hidden}
+.oferta .inc{padding:clamp(26px,4vw,46px);background:#fff}
+.oferta .inc h2{color:#0c0c0f}
+.oferta .inc ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.oferta .inc li{display:flex;gap:12px;font-size:.96rem}
+.oferta .inc li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230c0c0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
+.oferta .pg{background:#0c0c0f;color:#fff;padding:clamp(26px,4vw,46px);display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.oferta .pg:after{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(rgba(221,4,93,.45),transparent 70%)}
+.oferta .valor{font-size:clamp(3.2rem,8vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+.oferta .valor small{font-size:.32em;font-weight:600;letter-spacing:0;vertical-align:top;margin-right:6px;position:relative;top:.5em}
+.oferta .pg p{margin:0;color:var(--mut);font-size:.92rem;position:relative}
+.oferta .pg .btn{width:100%;position:relative;font-size:1.08rem;min-height:60px}
+.garantia{display:flex;gap:14px;align-items:center;border:1px dashed #3d3d48;border-radius:18px;padding:14px 16px;position:relative}
+.garantia .selo{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font-weight:900;line-height:1;text-align:center;font-size:.75rem}
+.garantia .selo b{display:block;font-size:1.3rem}
+.seg{display:flex;gap:16px;flex-wrap:wrap;font-size:.75rem;color:var(--mut);position:relative}
+.aviso{margin-top:10px;font-size:.78rem;color:#8a8a94;position:relative}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--verde);font-size:1.4rem;line-height:1;font-weight:400}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--mut);font-size:.94rem}
+/* final */
+.final{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:20px}
+.final h2{font-size:clamp(2rem,5vw,3.4rem)}
+.final p{color:var(--mut);max-width:480px;margin:14px 0 24px}
+.final .ft img{max-height:440px;margin-left:auto;border-radius:30px 30px 0 0;object-fit:cover;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+footer{background:var(--verde);color:#0c0c0f;border-radius:32px;margin:0 clamp(10px,2vw,20px) clamp(10px,2vw,20px);padding:clamp(26px,4vw,40px)}
+footer .lg{font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+footer nav a{text-decoration:none}
+footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
+/* barra fixa no celular */
+.fixa{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:10px;background:#0c0c0f;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}
+.fixa.on{transform:none}
+.fixa b{font-size:1.05rem}.fixa small{display:block;font-size:.68rem;color:var(--mut);font-weight:500}
+.fixa .btn{min-height:46px;padding:12px 20px;font-size:.92rem}
+.js .rev{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+ .nav .links{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero .esq,.dir{display:none}
+ .foto{max-width:380px;margin:0 auto;width:100%}
+ .nums{grid-template-columns:1fr 1fr;row-gap:20px}
+ .cab,.dor,.caixa,.quem,.oferta,.final{grid-template-columns:1fr}
+ .passos{grid-template-columns:1fr}
+ .final .ft img{margin:0 auto;max-height:360px}
+ .fixa{display:flex}
+ .lado{display:none}
+ body{padding-bottom:80px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.cards .ft{grid-row:auto;aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="w">
+    <nav class="nav" aria-label="Página">
+      <div class="links"><a href="#dor">O problema</a><a href="#vem">O que vem</a></div>
+      <a class="logo" href="#"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#06ff7f" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg>Bate Meta</a>
+      <div class="links"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+      <a class="btn v comprar" href="#preco">Quero o meu</a>
+    </nav>
+
+    <div class="hero">
+      <h1>Comissão sem <span class="cx">achismo.</span></h1>
+      <p class="sub">Monte o plano de comissão do seu vendedor em minutos, veja quanto ele custa de verdade na CLT e saia com o regulamento pronto para ele assinar.</p>
+      <div class="esq">
+        <p>Fixo, comissão, gatilho, acelerador e bônus pelo comportamento que gera venda. Tudo num lugar só, com os seus números.</p>
+        <a class="btn o" href="#vem">Ver o que vem →</a>
+      </div>
+      <div class="foto">
+        <img src="carlos-celular.jpg" alt="Carlos Ribeiro mostrando a calculadora Bate Meta no celular" width="607" height="911" fetchpriority="high">
+        <div class="acoes"><a class="btn v comprar" href="#preco">Quero o Bate Meta</a><a class="btn o" href="#como">Como funciona</a></div>
+      </div>
+      <div class="dir">
+        <div class="estrelas">Lançamento</div>
+        <div class="preco">R$ 197</div>
+        <small>pagamento único · 7 dias de garantia</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="w">
+  <div class="nums rev">
+    <div><b>12<i>+</i></b><span>regras do jogo</span></div>
+    <div><b>12</b><span>indicadores de comportamento</span></div>
+    <div><b>6</b><span>módulos em vídeo</span></div>
+    <div><b>1</b><span>regulamento pronto</span></div>
+  </div>
+</div>
+
+<section id="dor">
+  <div class="w">
+    <div class="cab rev">
+      <h2>Plano que mora na cabeça do dono vira <span class="rs">briga todo dia 5.</span></h2>
+      <p>O vendedor acha que ganhou pouco. Você acha que pagou demais. E ninguém sabe quanto o comercial custa antes do mês começar. O Bate Meta coloca tudo no papel: quanto ele ganha batendo a meta, quanto ganha em cada cenário e quanto isso custa para a empresa.</p>
+    </div>
+    <div class="dor">
+      <div class="calc rev" aria-label="Exemplo da calculadora">
+        <span class="k">Exemplo · vendedor completo</span>
+        <div class="lin"><span>OTE (ganho batendo a meta)</span><b>R$ 8.000</b></div>
+        <div class="lin"><span>Fixo</span><b>R$ 4.800</b></div>
+        <div class="lin"><span>Comissão com 90% da meta</span><b class="rs">R$ 2.160</b></div>
+        <div class="lin"><span>Bônus pelos 4 pilares</span><b class="vd">R$ 758</b></div>
+        <div class="barra" aria-hidden="true"><i style="width:62%;background:#fff"></i><i style="width:28%;background:var(--rosa)"></i><i style="width:10%;background:var(--verde)"></i></div>
+        <div class="tot"><small>Total do vendedor no mês</small><strong>R$ 7.718</strong><small style="letter-spacing:0;text-transform:none">custo real para a empresa: R$ 13.219</small></div>
+        <div class="esp"></div>
+        <span class="fita">Calculadora OTE</span>
+      </div>
+      <div class="antes rev">
+        <h3>Sai o achismo, entra o combinado</h3>
+        <div class="item"><span class="x">✕</span><span>"R$ 2 mil mais comissão", sem saber quanto ele leva no fim do mês</span></div>
+        <div class="item"><span class="x">✕</span><span>Comissão que paga igual quem bate e quem não bate a meta</span></div>
+        <div class="item"><span class="x">✕</span><span>Susto com DSR, 13º, férias e FGTS na folha</span></div>
+        <div class="item"><span class="x ok">✓</span><span>"Batendo a meta, você ganha R$ 8 mil." O vendedor enxerga o alvo</span></div>
+        <div class="item"><span class="x ok">✓</span><span>Acelerador que faz o bom vendedor passar da meta em vez de guardar pedido</span></div>
+        <div class="item"><span class="x ok">✓</span><span>Regra escrita e assinada antes. Ninguém briga depois</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vem">
+  <div class="w">
+    <div class="caixa rev">
+      <span class="lado">O QUE VEM</span>
+      <div>
+        <h2>O que vem no <span class="tag">Bate Meta</span></h2>
+        <p style="color:var(--mut);margin:12px 0 0;font-size:.95rem">Seis partes que levam você do rascunho ao primeiro pagamento. Toque em cada uma para ver.</p>
+        <div class="lista">
+          <details open><summary><span class="n">01</span>Calculadora OTE<span class="seta">→</span></summary><p>Escolha a função (hunter, farmer, SDR ou vendedor completo), coloque o OTE, a meta e o mix. A calculadora separa fixo, comissão e bônus, aplica gatilho, acelerador e teto, e mostra quanto ele ganha de 60% a 150% da meta.</p></details>
+          <details><summary><span class="n">02</span>Bônus pelos 4 pilares<span class="seta">→</span></summary><p>Prospecção, nutrição, fidelização e recuperação. Doze indicadores prontos e um banco para trocar pelos que servem ao seu time. Você paga pelo hábito que gera a venda do mês que vem.</p></details>
+          <details><summary><span class="n">03</span>Custo real na CLT<span class="seta">→</span></summary><p>Encargos pelo seu regime tributário, DSR sobre comissão, 13º, férias, FGTS e até a provisão da multa. Você descobre o custo do vendedor antes de contratar.</p></details>
+          <details><summary><span class="n">04</span>As 12 regras do jogo<span class="seta">→</span></summary><p>O que conta como venda, venda a prazo, estorno, gatilho, data de pagamento, vendedor que sai e revisão do plano, com o alerta jurídico de onde muito empresário toma processo.</p></details>
+          <details><summary><span class="n">05</span>Regulamento pronto para assinar<span class="seta">→</span></summary><p>O texto do plano é montado sozinho com os seus números. Você copia ou salva em PDF, e cada vendedor assina como aditivo ao contrato.</p></details>
+          <details><summary><span class="n">06</span>Checklist e tutorial em vídeo<span class="seta">→</span></summary><p>O passo a passo da implantação e 6 módulos em vídeo mostrando campo por campo, com um exemplo preenchido do começo ao fim.</p></details>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="ft"><img src="carlos-aponta.jpg" alt="Carlos Ribeiro apontando para o celular" loading="lazy" width="607" height="911"></div>
+        <a class="mini e" href="#como"><small>Quer ver como funciona por dentro?</small><b>Ver o passo a passo <span class="c">↗</span></b></a>
+        <a class="mini g comprar" href="#preco"><small>Pronto para acabar com o achismo?</small><b>Quero o meu <span class="c">↗</span></b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa w" aria-hidden="true">
+  <div class="t">Calcula <svg viewBox="0 0 24 24"><path fill="#06ff7f" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg> Combina <svg viewBox="0 0 24 24"><path fill="#dd045d" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg> Assina</div>
+  <hr>
+</div>
+
+<section id="como">
+  <div class="w">
+    <div class="cab rev">
+      <h2>Do zero ao plano <span class="tag">assinado</span></h2>
+      <p>Você não precisa entender de planilha nem de lei trabalhista para começar. A ferramenta faz a conta e o tutorial mostra onde clicar.</p>
+    </div>
+    <div class="passos">
+      <div class="passo rev"><div class="num">1</div><h3>Preencha</h3><p>Escolha a função, coloque o OTE, a meta e o quanto ele vendeu. O modelo pronto já vem carregado.</p></div>
+      <div class="passo rev"><div class="num">2</div><h3>Ajuste</h3><p>Mexa no gatilho, no acelerador e nos pesos dos pilares. A calculadora avisa quando algo desanima o vendedor.</p></div>
+      <div class="passo rev"><div class="num">3</div><h3>Assine</h3><p>Confira o custo real, gere o regulamento com o nome da empresa e colha a assinatura de cada vendedor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="quem">
+      <div class="bx sim rev">
+        <h3 class="vd">É para você que</h3>
+        <div class="item"><span class="x ok">✓</span><span>é dono de empresa e paga comissão hoje sem uma regra clara</span></div>
+        <div class="item"><span class="x ok">✓</span><span>vai contratar vendedor e quer saber quanto ele custa de verdade</span></div>
+        <div class="item"><span class="x ok">✓</span><span>é gerente ou supervisor e precisa montar o plano do time</span></div>
+        <div class="item"><span class="x ok">✓</span><span>quer premiar quem prospecta e cuida da carteira, não só quem fecha</span></div>
+      </div>
+      <div class="bx nao rev">
+        <h3 class="rs">Não é para você se</h3>
+        <div class="item"><span class="x">✕</span><span>quer continuar decidindo a comissão no fim do mês, de cabeça</span></div>
+        <div class="item"><span class="x">✕</span><span>procura um jeito de pagar menos escondendo regra do vendedor</span></div>
+        <div class="item"><span class="x">✕</span><span>quer que a ferramenta substitua o seu contador e o seu advogado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preco">
+  <div class="w">
+    <div class="oferta rev">
+      <div class="inc">
+        <span class="k" style="color:#0a9a4f">Tudo que você leva</span>
+        <h2>O plano de comissão inteiro, num lugar só.</h2>
+        <ul>
+          <li>Calculadora OTE com gatilho, acelerador, teto e cenários</li>
+          <li>Bônus de comportamento pelos 4 pilares, com 12 indicadores e banco para trocar</li>
+          <li>Custo real na CLT: encargos, DSR, 13º, férias e FGTS</li>
+          <li>As 12 regras do jogo, com alerta jurídico</li>
+          <li>Regulamento pronto, em PDF, para o vendedor assinar</li>
+          <li>Checklist de implantação</li>
+          <li>Tutorial em vídeo em 6 módulos</li>
+        </ul>
+      </div>
+      <div class="pg">
+        <span class="k">Acesso imediato</span>
+        <div class="valor"><small>R$</small>197</div>
+        <p>Pagamento único. Pix, boleto ou cartão, com parcelamento no checkout.</p>
+        <a class="btn v comprar" id="comprar" href="#preco">Quero o Bate Meta →</a>
+        <div class="garantia"><span class="selo"><span><b>7</b>dias</span></span><span style="font-size:.88rem">Garantia incondicional. Se em 7 dias não fizer sentido para você, devolvemos 100% do valor. Sem perguntas.</span></div>
+        <div class="seg"><span>🔒 Compra segura pela Kiwify</span><span>✉️ Acesso enviado por e-mail</span></div>
+        <p class="aviso">A ferramenta dá o caminho. Antes de implantar, valide o plano com o seu contador e o seu advogado trabalhista.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="w">
+    <div class="cab rev"><h2>Dúvidas <span class="tag">frequentes</span></h2><p></p></div>
+    <div class="faq rev">
+      <details><summary>Preciso saber mexer em planilha?</summary><p>Não. O Bate Meta abre no navegador, no computador ou no celular. Você só preenche os campos, e cada um tem uma explicação com exemplo.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é aprovado, a Kiwify envia o acesso para o seu e-mail. No Pix e no cartão é na hora.</p></details>
+      <details><summary>Serve para qualquer tipo de vendedor?</summary><p>Vem com modelos prontos para hunter, farmer, SDR e vendedor completo. Você ajusta os números para a realidade do seu negócio, no varejo, no atacado ou em serviços.</p></details>
+      <details><summary>Funciona para vendedor CLT?</summary><p>Sim. O custo é calculado para CLT, com encargos pelo regime tributário da sua empresa, e as regras levam em conta a lei de comissão do vendedor.</p></details>
+      <details><summary>O OTE é o salário bruto ou líquido?</summary><p>Bruto. Todos os valores da calculadora são brutos, antes dos descontos do vendedor.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso pela própria Kiwify e recebe 100% do valor de volta.</p></details>
+      <details><summary>Substitui o contador ou o advogado?</summary><p>Não. O Bate Meta organiza o plano e faz as contas. Antes de colocar para rodar, leve o regulamento para o seu contador e o seu advogado trabalhista validarem o seu caso.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="w">
+    <div class="final">
+      <div class="rev" style="padding-bottom:clamp(30px,5vw,60px)">
+        <h2>Bora acabar com a <span class="tag">comissão no chute?</span></h2>
+        <p>Em menos de uma hora você sai com o plano montado, o custo na mão e o regulamento pronto. No próximo dia 5, ninguém briga.</p>
+        <a class="btn v comprar" href="#preco">Quero o Bate Meta por R$ 197</a>
+      </div>
+      <div class="ft"><img src="carlos-selfie.jpg" alt="Carlos Ribeiro olhando o celular animado" loading="lazy" width="607" height="911"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="row">
+    <div><div class="lg">Bate Meta</div><div style="font-size:.88rem;margin-top:6px;max-width:340px">Calculadora OTE de comissão para donos e gestores comerciais.</div></div>
+    <nav aria-label="Rodapé"><a href="#vem">O que vem</a><a href="#como">Como funciona</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="/privacidade/">Privacidade</a></nav>
+  </div>
+  <div class="cp">© 2026 Bate Meta · Carlos Ribeiro · sejaunique.com</div>
+</footer>
+
+<div class="fixa" id="fixa"><div><b>R$ 197</b><small>7 dias de garantia</small></div><a class="btn v comprar" href="#preco">Quero o meu</a></div>
+
+<script>
+/* link do checkout da Kiwify: cole aqui quando o produto estiver criado */
+var CHECKOUT='';
+(function(){
+  var links=document.querySelectorAll('.comprar');
+  if(CHECKOUT){links.forEach(function(a){a.href=CHECKOUT;a.rel='noopener';});}
+  else{var b=document.getElementById('comprar');b.addEventListener('click',function(e){e.preventDefault();b.textContent='Abertura em breve';});}
+  var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');
+  function onScroll(){var r=preco.getBoundingClientRect();var mostra=window.scrollY>600&&!(r.top<innerHeight&&r.bottom>0);fixa.classList.toggle('on',mostra);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});}
+  else{document.querySelectorAll('.rev').forEach(function(el){el.classList.add('on');});}
+})();
+</script>
+</body>
+</html>

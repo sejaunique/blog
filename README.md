@@ -31,6 +31,7 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Todo o conteúdo, os valores iniciais e a tabela de mercado (`window.MERCADO`, com fonte e data) ficam em `cargos-comerciais/cargos.js`. As contas e a tela ficam no `index.html`.
 - A explicação de cada campo (o que é, exemplo e dica) fica em `cargos-comerciais/dicas.js`. O exemplo usa os números da tela.
 - Aba "OTE e a lei" (`#sup/lei`): regras, fontes, checklist e data da conferência em `cargos-comerciais/lei.js`. A minuta do aditivo é montada no `index.html`. Revisar quando TST ou STF mudarem (Temas 65, 57, 210 e 289 do TST; 1.389 do STF).
+- Custo da cadeira (`/cargos-comerciais/#cadeira`): custo fixo do comercial ÷ quem vende (`jr`, `pl`, `sr`). Salários e encargos vêm do time montado em "Quanto custa a estrutura inteira?" e podem ser digitados por cima. Aluguel e contas são rateados por pessoa. Fora da conta: comissão, bônus e marketing. Valores de exemplo em `CAD`, dicas `c_*` em `dicas.js`.
 - Aberta, sem cadastro e com `noindex`. Dados salvos no aparelho (`cargos-v1`, `cargos-v1-casos`).
 - `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
 - Capa: `assets/og/cargos-comerciais.jpg`.

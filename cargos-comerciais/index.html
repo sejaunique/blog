@@ -1084,6 +1084,19 @@
 .cx .leis .rs{font-weight:700;color:var(--magenta-txt);margin:2px 0 8px}.cx .bs{margin-top:10px}.cx .bs a{color:inherit;text-decoration:underline}
 .cx ol.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px;padding-left:20px;margin-top:14px}.cx ol.ps li{margin:0;padding-left:4px}.cx ol.ps li::marker{font-weight:800;color:var(--verde-txt)}.cx ol.ps p{color:var(--mut);margin-top:3px}
 @media(max-width:760px){.cx ol.ps{grid-template-columns:minmax(0,1fr)}.cx .rx{grid-template-columns:minmax(0,1fr);gap:6px}.cx .rx span{justify-self:start;padding:4px 12px}}
+/* custo da cadeira */
+.cx .cad .in span{flex:none}
+.cx #cadeira{scroll-margin-top:-30px}
+.cx .cad{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:start;margin-top:16px}
+.cx .cad .pan{margin-top:0}.cx .cad .cards>.pan>.mut{margin-bottom:10px}
+.cx .cad .fim{position:sticky;top:96px;background:#0b0b0c;color:#fff;border-color:#3a3a40}
+.cx .cad .fim .mut,.cx .cad .fim dt{color:#c3c3c9}.cx .cad .fim .sep{border-color:#3a3a40}
+.cx .fim .big{font-size:clamp(40px,6vw,58px);font-weight:900;letter-spacing:-.04em;color:#00e676;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.cx .fim dl{margin:16px 0}.cx .fim .paga{border-top:1px solid #3a3a40;padding-top:14px;line-height:1.5}
+.cx .fim .row .p{color:#000}.cx .stp{display:flex;gap:10px;align-items:baseline}.cx .stp i{font-style:normal;color:var(--verde-txt);font-weight:900}
+.cx .sm{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.cx .fora{margin-top:14px}.cx .hero .ir{display:inline-block;margin-top:16px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+@media(max-width:900px){.cx .cad{grid-template-columns:minmax(0,1fr)}.cx .cad .fim{position:static}}
 @media print {
   .top, .foot, [data-newsletter], .cx .hero, .cx .esc, .cx .tabs, .cx .estr, .cx .cta, .cx .nota, .cx #dock, .cx #save, .cx .forms, .cx .tp > .pan, .cx button, .cx #trans {
     display: none !important;
@@ -1112,6 +1125,7 @@
 <span class="k">Ferramenta · Estrutura comercial no atacado</span>
 <h1>Monte o seu time <span class="leve">cargo por cargo.</span></h1>
 <p>Escolha o cargo e o sistema de pagamento. A ferramenta mostra quanto pagar, como contratar, o que a pessoa faz, a rotina e os erros que custam caro.</p>
+<a class="ir" href="#cadeira">Quanto custa uma cadeira no meu comercial?</a>
 </div></section>
 
 <div class="w">
@@ -1161,6 +1175,11 @@
 <p class="mut">Coloque quantas pessoas você quer em cada cargo. Os valores vêm do que você montou acima, com 100% da meta batida e encargos estimados.</p>
 <div class="pan"><div id="est"></div><div class="tot" id="esttot"></div><p class="mut" id="estmsg" role="status"></p></div></section>
 
+<section class="estr" id="cadeira" aria-labelledby="t5"><div class="lb lt"><h2 id="t5">Quanto custa uma cadeira no seu comercial?</h2><button type="button" class="q" data-tip="c_cad" aria-label="Explicar este item" aria-expanded="false">?</button></div>
+<p class="mut">É o que você paga todo mês para manter um vendedor sentado, antes da primeira venda. Siga os 4 passos e troque os valores de exemplo pelos seus.</p>
+<div class="cad"><div class="cards" id="cadf"></div><div class="pan fim"><h3>Cada cadeira custa</h3><div class="big" id="cadv"></div><p class="mut" id="cads"></p><dl id="cadl"></dl><p class="paga" id="cadp"></p><div class="row"><button class="p" id="cadc">Copiar a conta</button></div><p class="mut" id="cadm" role="status"></p></div></div>
+<div class="pan dest fora"><h3 class="h2">O que fica fora desta conta</h3><p>Comissão e bônus, porque só existem quando a venda acontece. E marketing, porque é o custo de trazer o cliente, não de manter a cadeira. Para somar o marketing e chegar no custo de cada venda, use a calculadora <a href="/quanto-custa-cada-venda/" style="color:inherit;font-weight:700">Quanto custa cada venda?</a></p></div></section>
+
 <section class="cta"><div><h2>Quer montar isso dentro da sua empresa?</h2><p>A Unique desenha o cargo, o pagamento e a rotina com você e com o seu time.</p></div><a class="btn verde" href="/diagnostico/">Faça seu diagnóstico</a></section>
 
 <div class="nota mut"><p><b>De onde vêm os números.</b> A fonte de cada salário está na tabela “Quanto o mercado paga”. Variável do supervisor: <a href="https://www.glassdoor.com.br/Sal%C3%A1rios/supervisor-comercial-de-vendas-sal%C3%A1rio-SRCH_KO0,30.htm" target="_blank" rel="noopener">Glassdoor</a>. Pesquisa sobre promoção de vendedores: <a href="https://www.nber.org/papers/w24343" target="_blank" rel="noopener">Benson, Li e Shue, 2018</a>.</p>
@@ -1186,13 +1205,14 @@ const num=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ini=c=>({att:100,dsr:20,enc:40,modo:'u',fmin:80,fsup:120,gate:80,acel:1.5,teto:0,gar:3,hist:[.88,.95,1.02,1.1,.78,1.21].map((x,i)=>[Math.round(c.calc.meta*x),i===4?0:1]),...c.calc});
 const QT={sdr:1,social:1,jr:2,pl:2,sr:1,sup:1,ger:0};
-const base=()=>({d:Object.fromEntries(C.map(c=>[c.id,ini(c)])),qt:{...QT}});
+const CAD={sal:null,enc:null,ben:600,gente:25,alug:6000,contas:1800,crm:900,tel:400,equip:4500,vida:36,out:500,mg:25}; /* exemplo; null = puxa do time montado na página */
+const base=()=>({cad:{...CAD},d:Object.fromEntries(C.map(c=>[c.id,ini(c)])),qt:{...QT}});
 let S={cargo:'sdr',view:'conv',tab:'pagar',nome:'',ck:{},lk:[],...base()};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 function merge(o){const b=base(),d=b.d;if(o.d)for(const k in d)Object.assign(d[k],o.d[k]);
  else{Object.assign(d.sup,o.s);Object.assign(d.ger,o.g)} /* casos da versão antiga, só supervisor e gerente */
  if(d.sdr.fixo===2100&&d.sdr.ote===3000&&d.sdr.mix===70)Object.assign(d.sdr,{fixo:2500,ote:3400,mix:74}); /* exemplo antigo do SDR, sem alteração da pessoa */
- const ant={s:'sup',g:'ger'};return{cargo:by[o.cargo]?o.cargo:ant[o.cargo]||'sdr',view:['conv','ote','comp'].includes(o.view)?o.view:'conv',tab:TABS.some(t=>t[0]===o.tab)?o.tab:'pagar',nome:String(o.nome||''),ck:o.ck||{},lk:o.lk||[],d,qt:{...b.qt,...o.qt}}}
+ const ant={s:'sup',g:'ger'};return{cargo:by[o.cargo]?o.cargo:ant[o.cargo]||'sdr',view:['conv','ote','comp'].includes(o.view)?o.view:'conv',tab:TABS.some(t=>t[0]===o.tab)?o.tab:'pagar',nome:String(o.nome||''),ck:o.ck||{},lk:o.lk||[],cad:{...b.cad,...o.cad},d,qt:{...b.qt,...o.qt}}}
 const ant=read(KEY)||read('remun-v1');if(ant)S=merge(ant);
 if(!read(KEY+'-casos')&&read('remun-v1-casos'))write(KEY+'-casos',read('remun-v1-casos'));
 const D=()=>S.d[S.cargo],K=()=>by[S.cargo];
@@ -1330,7 +1350,40 @@ function estrutura(f){if(f)$('est').innerHTML=C.map(c=>`<div class="el"><b>${esc
  let t=0,n=0,vd=0;C.forEach(c=>{const q=S.qt[c.id],x=cst(c);$('q-'+c.id).textContent=q;$('e-'+c.id).innerHTML=`<b>${R(x.c*q)}</b><small>${R(x.c)} por pessoa, que ganha ${R(x.g)}</small>`;t+=x.c*q;n+=q;if(!c.q&&!c.lead)vd+=S.d[c.id].meta*q});
  $('esttot').innerHTML=`<div><span>Pessoas</span><b>${n}</b></div><div><span>Custo por mês</span><b>${R(t)}</b></div><div><span>Venda com todos na meta</span><b>${R(vd)}</b></div><div><span>Custo sobre a venda</span><b>${vd?P(t/vd*100):'–'}</b></div>`;
  const sq=S.qt.sup,sm=S.d.sup.meta*sq,m=[`Conta no sistema ${sis()==='ote'?'OTE':'convencional'}.`];
- if(sq&&Math.abs(sm-vd)>1)m.push(`Atenção: a meta dos supervisores soma ${R(sm)} e a dos vendedores soma ${R(vd)}. As duas deveriam bater.`);$('estmsg').textContent=m.join(' ')}
+ if(sq&&Math.abs(sm-vd)>1)m.push(`Atenção: a meta dos supervisores soma ${R(sm)} e a dos vendedores soma ${R(vd)}. As duas deveriam bater.`);$('estmsg').textContent=m.join(' ');cadOut()}
+
+/* ---------- custo da cadeira ---------- */
+function cadeira(){const k=S.cad;let pes=0,vend=0,sal=0,enc=0,meta=0;
+ C.forEach(c=>{const q=S.qt[c.id],d=S.d[c.id],f=sis()==='ote'?alvo(d).fixo:d.fixo;pes+=q;sal+=f*q;enc+=f*d.enc/100*q;if(!c.q&&!c.lead){vend+=q;meta+=d.meta*q}});
+ const asal=sal,aenc=enc;if(k.sal!=null){enc=sal?enc/sal*k.sal:k.sal*.4;sal=k.sal}const senc=enc;if(k.enc!=null)enc=k.enc;
+ const ben=k.ben*pes,parte=pes?Math.min(1,pes/Math.max(k.gente,pes)):0,esp=(k.alug+k.contas)*parte,eq=k.vida>0?k.equip*pes/k.vida:0,fer=k.crm+k.tel+eq+k.out,gen=sal+enc+ben,tot=gen+esp+fer,cad=vend?tot/vend:0;
+ return{pes,vend,sal,enc,asal,aenc,senc,ben,parte,esp,eq,fer,gen,tot,cad,pe:k.mg>0?cad/(k.mg/100):0,meta:vend?meta/vend:0}}
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const CF=[
+ ['Quem trabalha no comercial',()=>{const x=cadeira();return`Seu time tem ${pl(x.pes,'pessoa','pessoas')}, e ${x.vend===1?'1 vende':x.vend+' vendem'}. Para mudar, use a parte “Quanto custa a estrutura inteira?”, logo acima.`},[
+  ['sal','Salários fixos, somados',()=>S.cad.sal==null?'Puxado do time que você montou. Digite por cima se a sua folha for outra':'Valor digitado por você. Apague para puxar do time de novo','R$'],
+  ['enc','Encargos e provisões',()=>S.cad.enc==null?'FGTS, INSS, férias e 13º. Calculado com o percentual de cada cargo':'Valor digitado por você. Apague para calcular de novo','R$'],
+  ['ben','Benefícios por pessoa',()=>`Vale-transporte, refeição, plano. ${S.cad.ben?R(S.cad.ben)+' × '+cadeira().pes+' = '+R(cadeira().ben):''}`,'R$']],'gen','Pessoas'],
+ ['O espaço que o comercial usa',()=>{const x=cadeira();return`Aluguel e contas são da empresa toda. O comercial paga só a parte dele: ${x.pes} de ${Math.max(S.cad.gente,x.pes)} pessoas = ${P(x.parte*100)}.`},[
+  ['gente','Pessoas na empresa inteira',()=>S.cad.gente<cadeira().pes?'Está menor que o time comercial. A conta usou '+cadeira().pes:'Comercial, produção, estoque, escritório e você',''],
+  ['alug','Aluguel e IPTU','Valor cheio por mês. Imóvel próprio: use o aluguel que ele renderia','R$'],
+  ['contas','Luz, água, internet, limpeza','Valor cheio por mês, da empresa toda','R$']],'esp','Espaço'],
+ ['Ferramentas e equipamento','O que o time usa para trabalhar.',[
+  ['crm','CRM e sistemas','Total por mês. Só o que é do comercial','R$'],
+  ['tel','Telefone e WhatsApp','Planos, chips e ligação, por mês','R$'],
+  ['equip','Equipar uma pessoa','Computador, celular, mesa, cadeira e fone','R$'],
+  ['vida','Quanto tempo dura',()=>`${R(S.cad.equip)} × ${pl(cadeira().pes,'pessoa','pessoas')} ÷ ${nf(S.cad.vida)} = ${R(cadeira().eq)} por mês`,'meses'],
+  ['out','Outros gastos fixos','Treinamento, viagem, amostra, uniforme, por mês','R$']],'fer','Ferramentas'],
+ ['Quanto sobra de cada venda','Serve para saber quanto o vendedor precisa vender só para pagar a cadeira.',[
+  ['mg','Margem da venda','O que sobra depois de mercadoria, imposto, frete e comissão','%']]]];
+const cval=k=>{const v=S.cad[k];return v==null?Math.round(cadeira()[k]):v};
+function cadForm(){$('cadf').innerHTML=CF.map((g,i)=>`<div class="pan"><h3 class="h2 stp"><i>${i+1}</i>${g[0]}</h3><p class="mut" id="cg-${i}"></p>${g[2].map(f=>`<div class="f"><div class="lb" data-tip="c_${f[0]}"><label for="c-${f[0]}">${f[1]}<small id="ch-${f[0]}"></small></label><button type="button" class="q" data-tip="c_${f[0]}" aria-label="Explicar: ${esc(f[1])}" aria-expanded="false">?</button></div><div class="in">${f[3]==='R$'?'<span>R$</span>':''}<input id="c-${f[0]}" data-k="${f[0]}" inputmode="decimal" autocomplete="off">${f[3]&&f[3]!=='R$'?`<span>${f[3]}</span>`:''}</div></div>`).join('')}${g[3]?`<div class="sm"><span>${g[4]}, por mês</span><span id="cs-${g[3]}"></span></div>`:''}</div>`).join('')}
+function cadOut(){const x=cadeira();CF.forEach((g,i)=>{$('cg-'+i).textContent=tx(g[1]);if(g[3])$('cs-'+g[3]).textContent=R(x[g[3]]);g[2].forEach(f=>{$('ch-'+f[0]).textContent=tx(f[2]);const n=$('c-'+f[0]);if(n!==document.activeElement)n.value=nf(cval(f[0]))})});
+ $('cadv').textContent=x.vend?R(x.cad):'–';
+ $('cads').textContent=x.vend?`por vendedor, por mês. São ${R(x.cad*12)} por ano, vendendo ou não.`:'Coloque pelo menos 1 vendedor na estrutura, logo acima, para fazer a conta.';
+ $('cadl').innerHTML=`<dt>Pessoas</dt><dd>${R(x.gen)}</dd><dt>Espaço</dt><dd>${R(x.esp)}</dd><dt>Ferramentas e equipamento</dt><dd>${R(x.fer)}</dd><div class="sep"></div><dt>Custo fixo do comercial</dt><dd>${R(x.tot)}</dd><dt>Dividido por quem vende</dt><dd>÷ ${x.vend}</dd>`;
+ $('cadp').innerHTML=!x.vend?'':!x.pe?'Preencha a margem no passo 4 para ver quanto cada vendedor precisa vender.':`Cada vendedor precisa vender <b>${R(x.pe)}</b> por mês só para pagar a própria cadeira. `+(x.meta>=x.pe?`A meta média do seu time é ${R(x.meta)}, então a cadeira se paga com ${P(x.pe/x.meta*100,0)} da meta.`:`A meta média do seu time é ${R(x.meta)}. <b>Mesmo batendo a meta, a cadeira não se paga.</b>`)}
+function cadTxt(){const x=cadeira(),k=S.cad;return[(S.nome?S.nome+' | ':'')+'Custo da cadeira no comercial','',`1. Pessoas: ${R(x.gen)}`,`   Salários fixos ${R(x.sal)}, encargos ${R(x.enc)} e benefícios ${R(x.ben)}`,`2. Espaço: ${R(x.esp)}`,`   ${P(x.parte*100)} de ${R(k.alug+k.contas)} (${x.pes} de ${Math.max(k.gente,x.pes)} pessoas da empresa)`,`3. Ferramentas e equipamento: ${R(x.fer)}`,`   Sistemas ${R(k.crm)}, telefone ${R(k.tel)}, equipamento ${R(x.eq)} e outros ${R(k.out)}`,'',`Custo fixo do comercial: ${R(x.tot)} por mês`,`Dividido por ${pl(x.vend,'vendedor','vendedores')}: ${x.vend?R(x.cad):'–'} por cadeira, por mês`,...(x.pe?[`Com margem de ${P(k.mg)}, cada vendedor precisa vender ${R(x.pe)} por mês para pagar a cadeira.`]:[]),'','Sem comissão, bônus e marketing.'].join('\n')}
 
 /* ---------- tela ---------- */
 const card=(n,k,r,d)=>{const c=K(),q=custo(d,r),v=d.meta*d.att/100;return`<div class="pan res ${k}"><h3><i></i>${n}</h3><div class="big">${R(r.tot)}</div><p class="mut br">Bruto por mês, antes de INSS e imposto de renda</p><dl><dt>Fixo</dt><dd>${R(r.fixo)}</dd><dt>${k==='ote'?'Variável da meta':'Comissão ('+T(r.t)+')'}</dt><dd>${R(r.c)}</dd><dt>Bônus do indicador</dt><dd>${R(r.b)}</dd><div class="sep"></div><dt>Descanso remunerado</dt><dd>${R(q.x)}</dd><dt>Encargos e provisões</dt><dd>${R(q.e)}</dd><dt>Custo para a empresa</dt><dd>${R(q.tot)}</dd><dt>${c.q?'Custo por oportunidade':'Custo sobre a venda'}</dt><dd>${v?(c.q?R(q.tot/v):P(q.tot/v*100,2)):'–'}</dd></dl></div>`};
@@ -1378,6 +1431,11 @@ $('forms').onchange=e=>{const k=e.target.dataset.k;if(e.target.id==='f-modo'){D(
 $('hist').oninput=e=>{const t=e.target;if(t.dataset.h)D().hist[t.dataset.h][0]=num(t.value);else if(t.dataset.c)D().hist[t.dataset.c][1]=t.checked?1:0;out()};
 $('hist').onchange=e=>{const t=e.target;if(t.dataset.h){const n=D().hist[t.dataset.h][0];t.value=n?nf(n):''}};
 $('est').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.q;S.qt[k]=cl(S.qt[k]+ +b.dataset.n,0,99);estrutura();write(KEY,S)}};
+const CMIL=['sal','alug','equip']; /* quem digita 2,8 quer dizer 2.800 */
+$('cadf').oninput=e=>{const k=e.target.dataset.k;if(!k)return;S.cad[k]=['sal','enc'].includes(k)&&!e.target.value.trim()?null:k==='mg'?Math.min(100,num(e.target.value)):num(e.target.value);cadOut();write(KEY,S)};
+$('cadf').onchange=e=>{const k=e.target.dataset.k;if(!k)return;const v=S.cad[k];if(CMIL.includes(k)&&v>0&&v<100)S.cad[k]=v*1000;e.target.value=nf(cval(k));cadOut();write(KEY,S)};
+$('cadf').addEventListener('focusin',e=>{if(e.target.matches('input')){clearTimeout(tmr);fecha()}});
+$('cadc').onclick=()=>{const b=$('cadc').closest('.pan');b.querySelector('.man')?.remove();copia(cadTxt(),t=>$('cadm').textContent=t,$('cadc').closest('.row'))};
 $('p-lei').onchange=e=>{if(e.target.dataset.l==null)return;S.lk=[...$('p-lei').querySelectorAll('[data-l]:checked')].map(x=>+x.dataset.l);lchk();write(KEY,S)};
 $('p-erros').onchange=e=>{if(e.target.dataset.t==null)return;S.ck[S.cargo]=[...$('p-erros').querySelectorAll('[data-t]:checked')].map(x=>+x.dataset.t);teste();write(KEY,S)};
 async function copia(t,m,el){try{await navigator.clipboard.writeText(t);m('Copiado.')}catch(e){const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=12;p.className='man';p.setAttribute('aria-label','Texto para copiar');el.after(p);p.select();m('Selecione o texto e copie.')}}
@@ -1391,7 +1449,7 @@ $('cases').onchange=()=>last=null;
 $('breset').onclick=()=>{S={...S,nome:'',...base()};tudo();say('Valores de exemplo de volta em todos os cargos. Os casos salvos continuam na lista.')};
 /* ---------- explicação dos campos ---------- */
 function ctx(){const d=D(),c=K(),ok=indOk(d),r=S.view==='ote'?ote(d,d.att,ok):conv(d,d.att,ok,c.q),vari=r.c+r.b;
- return{d,c,ok,vari,bruto:r.tot+vari*d.dsr/100,real:d.meta*d.att/100,A:alvo(d),cmeta:conv(d,100,1,c.q).tot,com:(p,t)=>d.meta*p*t/(c.q?1:100),R,R2,P,V,T,n:(v,x=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:x})}}
+ return{k:S.cad,y:cadeira(),d,c,ok,vari,bruto:r.tot+vari*d.dsr/100,real:d.meta*d.att/100,A:alvo(d),cmeta:conv(d,100,1,c.q).tot,com:(p,t)=>d.meta*p*t/(c.q?1:100),R,R2,P,V,T,n:(v,x=0)=>v.toLocaleString('pt-BR',{maximumFractionDigits:x})}}
 const tip=$('tip');let alvoT=null,preso=false,tmr;
 function abre(el,fixa){const k=DICAS[el.dataset.tip];if(!k)return;clearTimeout(tmr);fecha();const x=ctx(),g=f=>esc(typeof f==='function'?f(x):f);
  tip.innerHTML=`<b>${g(k.t)}</b><p>${g(k.o)}</p><p class="ex"><span>Exemplo</span>${g(k.e)}</p><p><span>Dica</span>${g(k.d)}</p>`;tip.hidden=false;
@@ -1409,7 +1467,7 @@ addEventListener('scroll',()=>{if(alvoT){const r=alvoT.getBoundingClientRect();i
 addEventListener('resize',fecha);
 
 addEventListener('hashchange',()=>{if(doHash())tudo()});
-doHash();estrutura(true);tudo();list();new ResizeObserver(draw).observe($('ch'));
+const irCad=location.hash==='#cadeira';doHash();cadForm();estrutura(true);tudo();list();if(irCad){const v=()=>$('cadeira').scrollIntoView();v();addEventListener('load',()=>setTimeout(v,150))}new ResizeObserver(draw).observe($('ch'));
 $('dock').hidden=true;new IntersectionObserver(e=>{$('dock').hidden=!e[e.length-1].isIntersecting},{rootMargin:'-200px 0px -200px 0px'}).observe($('p-pagar'));
 })();
 </script>

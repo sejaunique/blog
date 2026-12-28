@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora da Cadeira</title>
+<meta name="description" content="Descubra quanto custa manter um vendedor e quanto ele precisa vender para se pagar.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M10 6v12h12v8M10 18v8M10 18h12' stroke='%2300e676' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#f3f4f3;--card:#fff;--fg:#0b0b0c;--mut:#5b5f63;--line:#dfe2e0;--v:#00e676;--vt:#067a43;--r:#c8044f}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.03em;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--vt);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+header{background:var(--fg);color:#fff;padding:36px 0 32px}
+header h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:900}header h1 span{color:var(--v)}
+header p{color:#cfd3d1;margin-top:12px;max-width:60ch}
+.g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;padding-block:20px 48px;align-items:start}
+.ps{display:grid;gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.c h2{font-size:1.4rem;font-weight:800}.c h2 i{font-style:normal;color:var(--vt);margin-right:8px}
+.m{color:var(--mut);font-size:15px}.c>.m{margin-top:4px}
+.gt{font-weight:700;font-size:15px;margin-top:18px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 124px 128px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gt+.t{margin-top:6px}.t b{font-weight:600}
+.q{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.q button{height:44px;border-radius:50%;border:1px solid #8a8f8c;background:none;font-size:1.3rem;line-height:1}
+.q output{font-weight:800;font-size:1.1rem}
+.t.z .in{opacity:.45}
+.in{display:flex;align-items:center;gap:5px;height:46px;border:1px solid #8a8f8c;border-radius:12px;padding:0 11px;background:#fff}
+.in:focus-within{outline:3px solid var(--vt)}
+.in input{width:100%;border:0;background:none;outline:0;text-align:right;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.in span{color:var(--mut);font-size:14px;flex:none}
+.f{border-top:1px solid var(--line);padding:12px 0}.m+.f{margin-top:12px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 34px 142px;gap:10px;align-items:center}
+.fl label{font-weight:600}.fl small{display:block;font-weight:400;font-size:14px;color:var(--mut);line-height:1.4}
+.h{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--mut);background:none;font-weight:800;padding:0;color:var(--mut);position:relative}
+.h::after{content:"";position:absolute;inset:-6px}
+.h[aria-expanded=true]{background:var(--v);border-color:var(--v);color:var(--fg)}
+.aj{background:#edf6f0;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}.aj p+p{margin-top:8px}
+.s{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--fg);padding-top:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.r{position:sticky;top:16px;background:var(--fg);color:#fff;border-color:var(--fg)}
+.r .m{color:#c6cac8}.big{font-size:clamp(2.7rem,7vw,3.7rem);font-weight:900;line-height:1.05;letter-spacing:-.04em;color:var(--v);margin:6px 0;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:18px 0}dt{color:#c6cac8}dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+dl .l{grid-column:1/-1;border-top:1px solid #3a3d3b}
+.pg{border-top:1px solid #3a3d3b;padding-top:16px}.pg strong{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.av{border-radius:12px;padding:12px 14px;margin-top:14px;background:#12351f}.av.no{background:var(--r)}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.bt button{min-height:46px;border-radius:999px;border:1px solid #6d726f;background:none;padding:8px 18px;font-weight:700}
+.bt .p{background:var(--v);border-color:var(--v);color:#000}
+#msg{min-height:22px;margin-top:8px}
+textarea{width:100%;height:230px;margin-top:10px;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.o{grid-column:1/-1}
+#dk{display:none}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);padding-bottom:110px}.r{position:static}
+#dk{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;inset:auto 0 0;background:var(--fg);color:#fff;border:0;border-top:1px solid #3a3d3b;width:100%;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));font-weight:600;text-align:left}#dk b{color:var(--v);font-size:1.35rem;font-weight:800}#dk[hidden]{display:none}}
+@media(max-width:480px){.c{padding:18px 16px}.t{grid-template-columns:minmax(0,1fr) 142px;gap:8px 20px}.t b{grid-column:1/-1}.q{max-width:150px}.fl{grid-template-columns:minmax(0,1fr) 34px 122px;gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Calculadora <span>da Cadeira</span></h1><p>Quanto custa manter um vendedor na sua empresa e quanto ele precisa vender para se pagar. Os valores que abrem são de exemplo: troque pelos seus, sempre por mês.</p></div></header>
+<main class="w g"><div class="ps" id="ps"></div>
+<section class="c r" id="res" aria-label="Resultado"><h2>Cada cadeira custa</h2><div class="big" id="cad"></div><p class="m" id="sub"></p><dl id="dl"></dl><div class="pg" id="pg"></div>
+<div class="bt"><button class="p" id="cp">Copiar a conta</button><button id="ex">Voltar ao exemplo</button></div><p class="m" id="msg" role="status"></p></section>
+<section class="c o"><h2>O que fica fora desta conta</h2><p class="m">Comissão e bônus, porque só existem quando a venda acontece. E marketing, porque é o custo de trazer o cliente, não de manter a cadeira. Não coloque esses valores em nenhum campo de custo.</p><p class="m" style="margin-top:10px">O que você preenche fica salvo só neste aparelho. Encargos variam com o regime da empresa: confirme com o seu contador.</p></section></main>
+<button id="dk" aria-label="Ver o resultado completo"><span>Cada cadeira custa</span><b id="dkv"></b></button>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),KEY='cadeira-v1';
+/* id, nome, vende?, quantidade e salário de exemplo */
+const T=[['jr','Vendedor júnior',1,2,2000],['pl','Vendedor pleno',1,2,2200],['sr','Vendedor sênior',1,1,2500],['sdr','SDR',0,1,2500],['soc','Social selling',0,1,2100],['sup','Supervisor',0,1,4000],['ger','Gerente',0,0,7000],['out','Outro cargo',0,0,2000]];
+const ini=()=>({q:Object.fromEntries(T.map(t=>[t[0],t[3]])),s:Object.fromEntries(T.map(t=>[t[0],t[4]])),enc:40,ben:600,gente:25,alug:6000,contas:1800,crm:900,tel:400,equip:4500,vida:36,ext:500,mg:25,meta:60000});
+let S=ini();try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,q:{...S.q,...o.q},s:{...S.s,...o.s}}}catch(e){}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const R=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR'),N=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2}),P=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const num=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return Math.max(0,parseFloat(t)||0)};
+const pl=(n,a,b)=>N(n)+' '+(n===1?a:b);
+function conta(){let pes=0,ven=0,sal=0;T.forEach(t=>{const q=S.q[t[0]];pes+=q;if(t[2])ven+=q;sal+=q*S.s[t[0]]});
+ const enc=sal*S.enc/100,ben=S.ben*pes,tot1=sal+enc+ben,emp=Math.max(S.gente,pes),pt=emp?pes/emp:0,esp=(S.alug+S.contas)*pt,eq=S.vida>0?S.equip*pes/S.vida:0,fer=S.crm+S.tel+eq+S.ext,tot=tot1+esp+fer,cad=ven?tot/ven:0;
+ return{pes,ven,sal,enc,ben,tot1,emp,pt,esp,eq,fer,tot,cad,pe:S.mg>0?cad/S.mg*100:0}}
+/* passos: campo, nome, linha de apoio, unidade, o que é, onde achar */
+const G=[
+ {t:'Quem trabalha no comercial',m:x=>`${pl(x.pes,'pessoa','pessoas')} no total, e ${x.ven===1?'1 vende':N(x.ven)+' vendem'}. Coloque a quantidade e o salário fixo bruto de cada cargo.`,time:1,k:'tot1',l:'Pessoas, por mês',f:[
+  ['enc','Encargos e provisões',x=>`${R(x.sal)} de salários × ${P(S.enc)} = ${R(x.enc)}`,'%','É o que a empresa paga além do salário: FGTS, INSS da empresa, férias e 13º.','Peça ao contador o percentual da sua empresa. Se ninguém é registrado, coloque 0.'],
+  ['ben','Benefícios por pessoa',x=>`${R(S.ben)} × ${N(x.pes)} = ${R(x.ben)}`,'R$','Vale-transporte, refeição, plano de saúde e ajuda de custo, por pessoa.','Cada um recebe um valor? Some tudo e divida pelo número de pessoas.']]},
+ {t:'O espaço que o comercial usa',m:x=>`O comercial paga só a parte dele: ${N(x.pes)} de ${N(x.emp)} pessoas = ${P(x.pt*100)}.`,k:'esp',l:'Espaço, por mês',f:[
+  ['gente','Pessoas na empresa inteira',x=>S.gente<x.pes?`Está menor que o comercial. A conta usou ${N(x.pes)}`:'Comercial, produção, estoque, escritório e você','','Serve para descobrir qual parte do aluguel e das contas é do comercial.','Conte todo mundo que divide o mesmo espaço. Tem um galpão enorme? Conte só quem usa a mesma área do comercial.'],
+  ['alug','Aluguel e IPTU',()=>'Valor cheio, da empresa toda','R$','O aluguel do mês, mais o IPTU do ano dividido por 12.','Imóvel próprio também custa: coloque o aluguel que ele renderia. Time em casa? Coloque 0.'],
+  ['contas','Luz, água, internet, limpeza',()=>'Valor cheio, da empresa toda','R$','As contas que mantêm o lugar funcionando.','Use a média dos últimos 3 meses. Não divida antes, porque a calculadora já faz isso.']]},
+ {t:'Ferramentas e equipamento',m:()=>'O que o time usa para trabalhar.',k:'fer',l:'Ferramentas, por mês',f:[
+  ['crm','CRM e sistemas',()=>'Total por mês, só do comercial','R$','CRM, catálogo, disparo, inteligência artificial e outras assinaturas.','Olhe a fatura do cartão. Sempre aparece uma assinatura esquecida.'],
+  ['tel','Telefone e WhatsApp',()=>'Total por mês','R$','Planos de celular, chips e ligações do time.','Exemplo: 8 linhas de R$ 50 dão R$ 400.'],
+  ['equip','Equipar uma pessoa',()=>'Valor da compra, para uma pessoa só','R$','Computador, celular, mesa, cadeira e fone de uma pessoa.','Já comprou faz tempo? Coloque mesmo assim. Um dia quebra e você paga de novo.'],
+  ['vida','Quanto tempo dura',x=>`${R(S.equip)} × ${N(x.pes)} ÷ ${N(S.vida)} = ${R(x.eq)} por mês`,'meses','Transforma a compra do equipamento em custo mensal.','Não sabe? Deixe 36 meses.'],
+  ['ext','Outros gastos fixos',()=>'Treinamento, viagem, amostra, uniforme','R$','O que se repete e não entrou nos outros campos.','Gasto uma vez por ano? Divida por 12. Não coloque comissão nem marketing.']]},
+ {t:'O vendedor paga a cadeira?',m:()=>'Dois números para saber se a conta fecha.',f:[
+  ['mg','Margem da venda',()=>`De cada R$ 100 vendidos, sobram ${R(S.mg)}`,'%','O que sobra da venda depois de pagar mercadoria, imposto, frete e comissão.','Venda de R$ 100: mercadoria 55, imposto 10, frete 5 e comissão 5. Saíram 75, sobraram 25. A margem é 25%.'],
+  ['meta','Meta média por vendedor',()=>'Quanto cada um precisa vender por mês','R$','A meta mensal de um vendedor. Serve para comparar com a venda que paga a cadeira.','Metas diferentes? Some todas e divida pelo número de vendedores.']]}];
+const linha=t=>`<div class="t" id="l-${t[0]}"><b>${t[1]}</b><span class="q"><button data-q="${t[0]}" data-n="-1" aria-label="Tirar um: ${t[1]}">−</button><output id="q-${t[0]}"></output><button data-q="${t[0]}" data-n="1" aria-label="Colocar mais um: ${t[1]}">+</button></span><span class="in"><span>R$</span><input data-s="${t[0]}" inputmode="decimal" autocomplete="off" aria-label="Salário fixo: ${t[1]}"></span></div>`;
+$('ps').innerHTML=G.map((g,i)=>`<section class="c"><h2><i>${i+1}</i>${g.t}</h2><p class="m" id="m${i}"></p>${g.time?`<h3 class="gt">Quem fecha venda</h3>${T.filter(t=>t[2]).map(linha).join('')}<h3 class="gt">Quem apoia a venda</h3>${T.filter(t=>!t[2]).map(linha).join('')}`:''}${g.f.map(f=>`<div class="f"><div class="fl"><label for="${f[0]}">${f[1]}<small id="a-${f[0]}"></small></label><button class="h" data-h="${f[0]}" aria-expanded="false" aria-controls="h-${f[0]}" aria-label="Explicar: ${f[1]}">?</button><span class="in">${f[3]==='R$'?'<span>R$</span>':''}<input id="${f[0]}" data-k="${f[0]}" inputmode="decimal" autocomplete="off">${f[3]&&f[3]!=='R$'?`<span>${f[3]}</span>`:''}</span></div><div class="aj" id="h-${f[0]}" hidden><p><b>O que é:</b> ${f[4]}</p><p><b>Dica:</b> ${f[5]}</p></div></div>`).join('')}${g.k?`<div class="s"><span>${g.l}</span><span id="t-${g.k}"></span></div>`:''}</section>`).join('');
+function out(){const x=conta(),at=document.activeElement;
+ T.forEach(t=>{$('q-'+t[0]).textContent=S.q[t[0]];$('l-'+t[0]).classList.toggle('z',!S.q[t[0]])});
+ document.querySelectorAll('[data-s]').forEach(i=>{if(i!==at)i.value=N(S.s[i.dataset.s])});
+ G.forEach((g,i)=>{$('m'+i).textContent=g.m(x);if(g.k)$('t-'+g.k).textContent=R(x[g.k]);g.f.forEach(f=>{$('a-'+f[0]).textContent=f[2](x);if($(f[0])!==at)$(f[0]).value=N(S[f[0]])})});
+ $('cad').textContent=$('dkv').textContent=x.ven?R(x.cad):'–';
+ $('sub').textContent=x.ven?`por vendedor, por mês. São ${R(x.cad*12)} por ano, vendendo ou não.`:'Coloque pelo menos 1 vendedor no passo 1.';
+ $('dl').innerHTML=`<dt>Pessoas</dt><dd>${R(x.tot1)}</dd><dt>Espaço</dt><dd>${R(x.esp)}</dd><dt>Ferramentas e equipamento</dt><dd>${R(x.fer)}</dd><div class="l"></div><dt>Custo do comercial</dt><dd>${R(x.tot)}</dd><dt>Dividido por quem vende</dt><dd>÷ ${N(x.ven)}</dd>`;
+ const ok=S.meta>=x.pe;
+ $('pg').innerHTML=!x.ven?'':!x.pe?'Preencha a margem no passo 4 para ver quanto cada vendedor precisa vender.':`Para pagar a cadeira, cada um precisa vender<strong>${R(x.pe)} por mês</strong>`+(S.meta?`<div class="av ${ok?'':'no'}">${ok?`A cadeira se paga com ${P(Math.round(x.pe/S.meta*100))} da meta.`:'<b>Mesmo batendo a meta, a cadeira não se paga.</b>'}</div>`:'');
+ salva()}
+function texto(){const x=conta();return['CALCULADORA DA CADEIRA · '+new Date().toLocaleDateString('pt-BR'),'',`1. Pessoas: ${R(x.tot1)}`,...T.filter(t=>S.q[t[0]]).map(t=>`   ${S.q[t[0]]} × ${t[1]}: ${R(S.s[t[0]])} cada`),`   Encargos ${R(x.enc)} e benefícios ${R(x.ben)}`,`2. Espaço: ${R(x.esp)} (${P(x.pt*100)} de ${R(S.alug+S.contas)})`,`3. Ferramentas e equipamento: ${R(x.fer)}`,'',`Custo do comercial: ${R(x.tot)} por mês`,`Cada cadeira: ${x.ven?R(x.cad):'–'} por mês (÷ ${x.ven})`,...(x.pe?[`Com margem de ${P(S.mg)}, cada vendedor precisa vender ${R(x.pe)} por mês para pagar a cadeira.`]:[])].join('\n').replace(/\u00a0/g,' ')}
+const MIL=['alug','equip','meta']; /* quem digita 2,8 quer dizer 2.800 */
+$('ps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){const k=b.dataset.q;S.q[k]=Math.min(99,Math.max(0,S.q[k]+ +b.dataset.n));out()}else if(b.dataset.h){const a=$('h-'+b.dataset.h);a.hidden=!a.hidden;b.setAttribute('aria-expanded',!a.hidden)}});
+$('ps').addEventListener('input',e=>{const d=e.target.dataset,v=num(e.target.value);if(d.s)S.s[d.s]=v;else if(d.k)S[d.k]=d.k==='mg'?Math.min(100,v):v;out()});
+$('ps').addEventListener('change',e=>{const d=e.target.dataset;if(d.s){if(S.s[d.s]>0&&S.s[d.s]<100)S.s[d.s]*=1000;e.target.value=N(S.s[d.s])}else if(d.k){if(MIL.includes(d.k)&&S[d.k]>0&&S[d.k]<100)S[d.k]*=1000;e.target.value=N(S[d.k])}out()});
+$('ps').addEventListener('focusin',e=>{if(e.target.matches('input'))setTimeout(()=>e.target.select(),0)});
+$('cp').onclick=async()=>{document.querySelector('textarea')?.remove();try{await navigator.clipboard.writeText(texto());$('msg').textContent='Copiado. É só colar no WhatsApp ou no e-mail.'}catch(e){const a=document.createElement('textarea');a.readOnly=true;a.value=texto();a.style.color='#000';$('msg').after(a);a.select();$('msg').textContent='Selecione o texto abaixo e copie.'}};
+let cf=false;$('ex').onclick=()=>{if(!cf){cf=true;$('msg').textContent='Isso apaga os seus números. Toque de novo para confirmar.';setTimeout(()=>{if(cf){cf=false;$('msg').textContent=''}},6000);return}cf=false;S=ini();out();$('msg').textContent='Valores de exemplo de volta.'};
+$('dk').onclick=()=>$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+new IntersectionObserver(e=>{$('dk').hidden=e[e.length-1].isIntersecting},{threshold:.15}).observe($('res'));
+out()})();
+</script>
+</body>
+</html>

@@ -36,6 +36,11 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - `/remuneracao-lideranca/` (versão antiga, só supervisor e gerente) redireciona para cá.
 - Capa: `assets/og/cargos-comerciais.jpg`.
 
+## Produto "Calculadora da Cadeira" (`/calculadora-da-cadeira/`)
+
+- Página independente, em um arquivo só, para venda como low ticket. Sem cabeçalho, rodapé nem nome da Unique, e com `noindex`. Ainda sem trava de acesso: quem tem o link abre.
+- Conta: (salários + encargos + benefícios + espaço rateado por pessoa + ferramentas) ÷ quem vende. Mesmos valores de exemplo de `/cargos-comerciais/#cadeira`. Dados salvos no aparelho (`cadeira-v1`).
+
 ## Ferramenta "Catálogo que vende" (`/catalogo-que-vende/`)
 
 - Isca com cadastro (material `catalogo-que-vende` em `api/material.js`), com duas trilhas: `varejo` (varejo e e-commerce) e `personalizado` (personalizado e uniformes). Link direto da trilha: `/catalogo-que-vende/?s=varejo` ou `?s=personalizado`.

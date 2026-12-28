@@ -25,12 +25,13 @@ async function webhook(req, res, raw) {
   const seg = process.env.KIWIFY_WEBHOOK_TOKEN;
   if (!seg) return res.status(503).json({ ok: false });
   const ass = Buffer.from(String((req.query || {}).signature || '')), esp = Buffer.from(crypto.createHmac('sha1', seg).update(raw).digest('hex'));
-  if (ass.length !== esp.length || !crypto.timingSafeEqual(ass, esp)) return res.status(401).json({ ok: false });
+  if (ass.length !== esp.length || !crypto.timingSafeEqual(ass, esp)) { console.log('[cadeira] assinatura não confere'); return res.status(401).json({ ok: false }); }
   let b; try { b = JSON.parse(raw.toString('utf8')); } catch (e) { return res.status(400).json({ ok: false }); }
   const o = b && b.order && typeof b.order === 'object' ? b.order : b || {};
   const ev = o.webhook_event_type || b.webhook_event_type, id = String(o.order_id || '').slice(0, 80);
   const pr = o.Product || o.product || {}, cl = o.Customer || o.customer || {};
   const pid = String(pr.product_id || pr.id || ''), nome = String(pr.product_name || pr.name || '');
+  console.log('[cadeira] aviso com assinatura certa:', String(ev).slice(0, 40), '|', nome.slice(0, 60), '|', id);
   const fixo = process.env.KIWIFY_PRODUTO_CADEIRA;
   if (!(fixo ? pid === fixo : /cadeira|preco do vendedor/i.test(nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) return res.json({ ok: true, ignorado: 'produto' });
   if (!id) return res.status(422).json({ ok: false });

@@ -56,6 +56,12 @@ img{max-width:100%;display:block}
 .dir .preco{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
 .dir small{display:block;color:#5c5c66;font-size:.8rem;margin-top:6px}
 .estrelas{color:var(--rosa);font-weight:800;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.vid{position:relative;margin:clamp(36px,6vw,64px) auto 0;max-width:960px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(6,255,127,.25)}
+.vid video{position:relative;z-index:0;width:100%;height:100%;display:block;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:clamp(14px,3vw,28px);border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:#fff;z-index:2}
+.vid .play span{display:flex;align-items:center;gap:12px;background:var(--verde);color:#0c0c0f;font-weight:800;font-size:1rem;padding:16px 26px 16px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vid .play svg{width:22px;height:22px}
+.vid.tocando .play{display:none}
 /* números */
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:28px;background:var(--card);margin:clamp(36px,6vw,64px) auto 0;padding:24px 10px}
 .nums div{text-align:center;padding:4px 8px}
@@ -220,6 +226,10 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
 
 <main>
 <div class="w">
+  <div class="vid rev" id="vid">
+    <video id="vv" src="/calculadorabatemeta/video-vendas.mp4" poster="/calculadorabatemeta/video-capa.jpg" preload="none" playsinline></video>
+    <button class="play" id="vp" aria-label="Assistir o vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 1 minuto</span></button>
+  </div>
   <div class="nums rev">
     <div><b>12<i>+</i></b><span>regras do jogo</span></div>
     <div><b>12</b><span>indicadores de comportamento</span></div>
@@ -395,6 +405,7 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
 /* link do checkout da Kiwify: cole aqui quando o produto estiver criado */
 var CHECKOUT='';
 (function(){
+  var vp=document.getElementById('vp'),vv=document.getElementById('vv');vp.addEventListener('click',function(){document.getElementById('vid').classList.add('tocando');vv.controls=true;vv.play();});
   var links=document.querySelectorAll('.comprar');
   if(CHECKOUT){links.forEach(function(a){a.href=CHECKOUT;a.rel='noopener';});}
   else{var b=document.getElementById('comprar');b.addEventListener('click',function(e){e.preventDefault();b.textContent='Abertura em breve';});}

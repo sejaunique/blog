@@ -5,7 +5,7 @@
 // A sessão é o cookie ua_sess, criado por /api/area e guardado no Redis (area:sess:<token>).
 
 // /aulas/<aula>/: videoaulas da Unique para vários clientes. Abre para qualquer pessoa logada na área (de qualquer empresa) e para o admin.
-export const config = { matcher: ['/clientes/:path*', '/aulas/:path*'] };
+export const config = { matcher: ['/clientes/:path*', '/aulas/:path*', '/calculadora-da-cadeira/:path*'] };
 
 const URL_DB = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -69,8 +69,24 @@ async function aula(req, url) {
   return vai(req.url, volta);
 }
 
+// /calculadora-da-cadeira/: produto vendido na Kiwify. Abre para quem comprou (cookie cad_sess, criado por /api/cadeira) e para o admin.
+// Enquanto KIWIFY_WEBHOOK_TOKEN não estiver configurada, a página fica aberta.
+async function cadeira(req, url) {
+  const entrar = '/calculadora-da-cadeira/entrar/';
+  if (!process.env.KIWIFY_WEBHOOK_TOKEN || url.pathname.startsWith('/calculadora-da-cadeira/entrar')) return segue();
+  const c = cookie(req, 'cad_sess'), t = cookie(req, 'ua_sess'), ok = x => /^[a-f0-9]{48}$/.test(x);
+  if (!URL_DB || !TOKEN || (!ok(c) && !ok(t))) return vai(req.url, entrar);
+  try {
+    const [email, sv] = await redis([['GET', 'cad:sess:' + (ok(c) ? c : '-')], ['GET', 'area:sess:' + (ok(t) ? t : '-')]]);
+    if (sv && JSON.parse(sv).admin) return segue();
+    if (email) { const [n] = await redis([['SCARD', 'cad:pedidos:' + email]]); if (n > 0) return segue(); }
+  } catch (e) {}
+  return vai(req.url, entrar);
+}
+
 export default async function middleware(req) {
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/calculadora-da-cadeira')) return cadeira(req, url);
   if (url.pathname.startsWith('/aulas')) return aula(req, url);
   const partes = url.pathname.split('/');
   const slug = (partes[2] || '').toLowerCase();

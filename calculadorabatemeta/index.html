@@ -62,6 +62,11 @@ img{max-width:100%;display:block}
 .vid .play span{display:flex;align-items:center;gap:12px;background:var(--verde);color:#0c0c0f;font-weight:800;font-size:1rem;padding:16px 26px 16px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .vid .play svg{width:22px;height:22px}
 .vid.tocando .play{display:none}
+.hero{display:block;padding-bottom:clamp(28px,5vw,56px)}
+.hero .vid{margin:clamp(22px,4vw,32px) auto 0;max-width:760px;border-color:#e4e4e8;box-shadow:0 30px 80px -30px rgba(12,12,15,.45)}
+.cta-topo{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:clamp(20px,3vw,30px)}
+.cta-topo .pz b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.cta-topo .pz small{color:#5c5c66;font-size:.8rem}
 /* números */
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:28px;background:var(--card);margin:clamp(36px,6vw,64px) auto 0;padding:24px 10px}
 .nums div{text-align:center;padding:4px 8px}
@@ -207,18 +212,13 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
     <div class="hero">
       <h1>Comissão sem <span class="cx">achismo.</span></h1>
       <p class="sub">Monte o plano de comissão do seu vendedor em minutos, veja quanto ele custa de verdade na CLT e saia com o regulamento pronto para ele assinar.</p>
-      <div class="esq">
-        <p>Fixo, comissão, gatilho, acelerador e bônus pelo comportamento que gera venda. Tudo num lugar só, com os seus números.</p>
-        <a class="btn o" href="#vem">Ver o que vem →</a>
-      </div>
-      <div class="foto">
-        <img src="/calculadorabatemeta/carlos-celular.jpg" alt="Carlos Ribeiro mostrando a calculadora Bate Meta no celular" width="607" height="911" fetchpriority="high">
-        <div class="acoes"><a class="btn v comprar" href="#preco">Quero o Bate Meta</a><a class="btn o" href="#como">Como funciona</a></div>
-      </div>
-      <div class="dir">
-        <div class="estrelas">Lançamento</div>
-        <div class="preco">R$ 197</div>
-        <small>pagamento único · 7 dias de garantia</small>
+      <div class="vid" id="vid">
+    <video id="vv" src="/calculadorabatemeta/video-vendas.mp4" poster="/calculadorabatemeta/video-capa.jpg" preload="none" playsinline></video>
+    <button class="play" id="vp" aria-label="Assistir o vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 1 minuto</span></button>
+  </div>
+      <div class="cta-topo">
+        <a class="btn v comprar" href="#preco">Quero o Bate Meta</a>
+        <div class="pz"><b>R$ 197</b><small>pagamento único · 7 dias de garantia</small></div>
       </div>
     </div>
   </div>
@@ -226,10 +226,6 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
 
 <main>
 <div class="w">
-  <div class="vid rev" id="vid">
-    <video id="vv" src="/calculadorabatemeta/video-vendas.mp4" poster="/calculadorabatemeta/video-capa.jpg" preload="none" playsinline></video>
-    <button class="play" id="vp" aria-label="Assistir o vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 1 minuto</span></button>
-  </div>
   <div class="nums rev">
     <div><b>12<i>+</i></b><span>regras do jogo</span></div>
     <div><b>12</b><span>indicadores de comportamento</span></div>

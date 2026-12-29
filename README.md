@@ -159,6 +159,15 @@ Menu lateral com: Painel (controle e gestão), CRM (Kanban), Notificações (apr
 - `aulas/rota-do-atendimento/`: "A Rota do Atendimento" (treinamento de 11/11/2026, vídeo 8TrVmXtVMYA). Capítulos clicáveis que pulam o vídeo (`CAPS` no script), as 7 etapas com técnicas, frases e checklist salvos no aparelho (`ua_aula_rota_v1`), rotina, calculadora de meta, desafio, perguntas da turma e o link para o Kit do Vendedor. Capa: `assets/og/aula-rota-do-atendimento.jpg` (`EXTRAS` em `tools/og_cliente.py`).
 - Para entregar a um cliente: no workspace, Videoaulas → Nova videoaula com o link da página e marque os clientes.
 
+### Plano comercial 2027 (`/clientes/<slug>/plano/`)
+- Uma página só para todos os clientes: `clientes/_plano/index.html`, servida em `/clientes/<slug>/plano/` pelos `rewrites` do `vercel.json`. O login é o mesmo das outras páginas de cliente (`middleware.js`). O endereço `/clientes/_plano/` é o modelo e só abre para o admin.
+- Para entregar: no workspace, crie uma entrega do tipo link com `/clientes/<slug>/plano/`.
+- Visual da LP do Bate Meta, em `assets/plano/plano.css` (não usa o casco).
+- `assets/plano/conteudo.js`: as 12 entregas. Para crescer uma aba, acrescente em `subs` (sub-abas) ou `mats` (materiais).
+- `assets/plano/contas.js`: as contas da entrega 1 (custo do time, meta, comissão OTE e convencional, bônus dos 4 pilares, CLT e fechamento). Só matemática, roda no Node. Mesmas regras de O Preço do Vendedor e do Bate Meta.
+- `assets/plano/plano.js`: as telas, a execução (ação, responsável, prazo opcional, andamento) e as anotações.
+- Dados por empresa no Redis: `area:plano:<slug>` (hash; cada parte é um campo com valor, autor e data). API: `GET /api/area?a=plano` e `POST a=plano-salvar`. Só ADM, gestor e a Unique leem e gravam, porque tem salários. Entra na junção de empresas.
+
 ## Identidade visual (padrão de todas as páginas)
 
 - `assets/tema.js` (no `<head>` de **toda** página): botão claro/escuro no cabeçalho, escolha salva e válida no site inteiro.

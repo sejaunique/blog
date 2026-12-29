@@ -97,6 +97,14 @@
   ],
   "rewrites": [
     {
+      "source": "/clientes/:slug/plano",
+      "destination": "/clientes/_plano/index.html"
+    },
+    {
+      "source": "/clientes/:slug/plano/",
+      "destination": "/clientes/_plano/index.html"
+    },
+    {
       "source": "/vagas/v/:slug",
       "destination": "/vagas/v/index.html"
     },

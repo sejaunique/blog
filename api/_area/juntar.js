@@ -98,7 +98,7 @@ function cria(dep) {
       vit.forEach(([k, v]) => { const x = json(v); if (x && x.slug) { x.slug = P; cmds.push(['HSET', 'area:vit:' + P, k, JSON.stringify(x)]); } });
       resumo.vitorias += vit.length;
       let acpub = [];
-      for (const f of ['leit', 'anot', 'publico', 'restrito', 'mst', 'arq-fix', 'neg-arq', 'acpub']) { const L = await copiaHash('area:' + f + ':' + D, 'area:' + f + ':' + P, cmds); if (f === 'acpub') acpub = L; resumo.outros += L.length; }
+      for (const f of ['leit', 'anot', 'publico', 'restrito', 'mst', 'arq-fix', 'neg-arq', 'acpub', 'plano']) { const L = await copiaHash('area:' + f + ':' + D, 'area:' + f + ':' + P, cmds); if (f === 'acpub') acpub = L; resumo.outros += L.length; }
       // links públicos de ações apontam para a principal
       const toks = acpub.map(([, t]) => t);
       const tv = toks.length ? await redis(toks.map(t => ['GET', 'area:acpubt:' + t])) : [];

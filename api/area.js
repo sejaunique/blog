@@ -408,6 +408,20 @@ module.exports = async (req, res) => {
         return res.json({ ok: true, logado: true, nome: s.nome, email: s.email, empresa: { slug: s.slug, nome: e ? e.nome : s.slug } });
       }
 
+      // plano comercial da empresa (/clientes/<slug>/plano/): números, execução e anotações. Tem salários: só gestor e ADM.
+      if (q.a === 'plano') {
+        const slug = s && s.admin ? slugify(q.e) : (s ? s.slug : '');
+        if (!s || !slug || (!s.admin && slugify(q.e) && slugify(q.e) !== slug)) return res.status(401).json({ ok: false, erro: 'Entre na sua conta.' });
+        if ((await papelSessao(s)) === 'usuario') return res.status(403).json({ ok: false, erro: 'Só gestores e ADMs.' });
+        const e = await empresa(slug);
+        if (!e) return res.status(404).json({ ok: false });
+        const [h] = await redis([['HGETALL', 'area:plano:' + slug]]);
+        const pares = Array.isArray(h) ? h : Object.keys(h || {}).flatMap(k => [k, h[k]]);
+        const dados = {}; let por = '', em = '';
+        for (let i = 0; i < pares.length; i += 2) { const v = json(pares[i + 1]); if (!v) continue; dados[pares[i]] = v.v; if (String(v.em) > em) { em = String(v.em); por = v.por || ''; } }
+        return res.json({ ok: true, empresa: e.nome, eu: s.admin ? 'Unique' : (s.nome || s.email), dados, por, em });
+      }
+
       // prévia do link (WhatsApp, Instagram, LinkedIn): só título, descrição e capa, nunca o conteúdo
       if (q.a === 'og') {
         const slug = slugify(q.e), pasta = String(q.p || '').toLowerCase();
@@ -1018,6 +1032,24 @@ module.exports = async (req, res) => {
       }
       await redis([['HSET', 'area:vit:' + slug, v.id, JSON.stringify(v)]]);
       return res.json({ ok: true, vitoria: v });
+    }
+
+    // plano comercial: grava só as partes que mudaram (cada uma é um campo do hash da empresa)
+    if (b.a === 'plano-salvar') {
+      const slug = s.admin ? slugify(b.slug) : s.slug;
+      if (!slug || (!s.admin && slugify(b.slug) !== slug)) return res.status(403).json({ ok: false });
+      if ((await papelSessao(s)) === 'usuario') return res.status(403).json({ ok: false, erro: 'Só gestores e ADMs.' });
+      if (!(await empresa(slug))) return res.status(404).json({ ok: false });
+      const d = b.dados && typeof b.dados === 'object' && !Array.isArray(b.dados) ? b.dados : {}, cmds = [];
+      const por = s.admin ? 'Unique' : (s.nome || s.email), em = new Date().toISOString();
+      for (const c of Object.keys(d).slice(0, 40)) {
+        if (!/^(time|custo|meta|com|clt|reg|situ|feito|(extra|exec)\.[a-z0-9-]{2,60})$/.test(c) || !d[c] || typeof d[c] !== 'object') return res.status(400).json({ ok: false });
+        const txt = JSON.stringify({ v: d[c], por, em });
+        if (txt.length > 120000) return res.status(413).json({ ok: false, erro: 'Texto grande demais.' });
+        cmds.push(['HSET', 'area:plano:' + slug, c, txt]);
+      }
+      if (cmds.length) await redis(cmds);
+      return res.json({ ok: true, em });
     }
 
     // bloco de anotações do cliente em cada tarefa (fica no painel; a Unique vê no admin)

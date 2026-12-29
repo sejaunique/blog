@@ -83,6 +83,16 @@
       "source": "/attivar/novo-orcamento",
       "destination": "/attivar/novo-orcamento/",
       "permanent": false
+    },
+    {
+      "source": "/comissao-ote",
+      "destination": "/calculadorabatemeta/",
+      "permanent": false
+    },
+    {
+      "source": "/comissao-ote/",
+      "destination": "/calculadorabatemeta/",
+      "permanent": false
     }
   ],
   "rewrites": [

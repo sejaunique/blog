@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Bate Meta</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:#0b0b0c;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+main{width:100%;max-width:440px}h1{margin:0 0 10px;font-size:clamp(2.2rem,10vw,3rem);line-height:1.05;letter-spacing:-.04em;font-weight:900}h1 span{color:#06ff7f}p{margin:0;color:#cfd3d1}
+form{margin-top:28px}label{display:block;font-weight:700;margin-bottom:8px}
+input[type=email],button{width:100%;min-height:54px;border-radius:14px;font:inherit;font-size:17px}
+input[type=email]{border:1px solid #8a8f8c;padding:0 16px;background:#fff;color:#0b0b0c}
+button{margin-top:12px;border:0;background:#06ff7f;color:#000;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#m{margin-top:14px;min-height:24px;color:#ffb3cd}.x{position:absolute;left:-9999px}
+</style>
+</head>
+<body><main><h1>Bate <span>Meta</span></h1><p>Entre com o e-mail que você usou na compra. Este aparelho fica liberado, sem senha. Cada compra libera até 2 aparelhos.</p>
+<form id="f" novalidate><label for="e">E-mail da compra</label><input type="email" id="e" name="email" autocomplete="email" inputmode="email" required><input class="x" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="b">Abrir a calculadora</button><p id="m" role="alert"></p></form></main>
+<script>
+const f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
+f.onsubmit=async e=>{e.preventDefault();m.textContent='';b.disabled=true;b.textContent='Conferindo...';
+ try{const r=await fetch('/api/batemeta?a=entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,site:f.site.value})}),j=await r.json();if(j.ok){location.href='/calculadorabatemeta/acesso/';return}m.textContent=j.erro||'Não consegui entrar agora. Tente de novo.'}
+ catch(x){m.textContent='Sem conexão. Confira a internet e tente de novo.'}
+ b.disabled=false;b.textContent='Abrir a calculadora'};
+</script></body></html>

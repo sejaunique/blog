@@ -38,6 +38,7 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 
 ## Produto "O Preço do Vendedor", antes "Calculadora da Cadeira" (`/calculadora-da-cadeira/`)
 
+- Página de vendas: `/oprecodovendedor/` (modelo do Bate Meta; checkout `pay.kiwify.com.br/MnDlgpk`, R$ 97).
 - Página independente, em um arquivo só, para venda como low ticket. Sem cabeçalho, rodapé nem nome da Unique, e com `noindex`. Acesso: `middleware.js` + `api/cadeira.js`. O webhook da Kiwify (`https://sejaunique.com/api/cadeira`) libera o e-mail do comprador, que entra em `/calculadora-da-cadeira/entrar/`; reembolso e chargeback retiram. A trava só liga com a variável `KIWIFY_WEBHOOK_TOKEN` na Vercel (o token do webhook); sem ela, a página fica aberta. O produto é reconhecido por ter "Preço do Vendedor" ou "cadeira" no nome ou pelo id em `KIWIFY_PRODUTO_CADEIRA`.
 - Conta: (salários + encargos + benefícios + espaço rateado por pessoa + ferramentas) ÷ quem vende. Dados salvos no aparelho (`cadeira-v1`).
 

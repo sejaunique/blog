@@ -46,6 +46,11 @@ const RESERVA = [
 { palavras: ["claude"], link: "https://sejaunique.com/claude-na-empresa/", direct: "Aqui está o tutorial Claude na Empresa 👇 Criar a conta, instalar no Chrome, ensinar a IA sobre a sua empresa, gerador de proposta e 14 prompts prontos para o comercial.", botao: "Quero o tutorial", publica: 'Te mandei no direct! 📩', tag: "Inteligência Artificial" }
 ];
 
+// iscas de produto pago: valem sempre, com ou sem a planilha, e não passam pelo portão "precisa me seguir"
+const FIXAS = [
+{ palavras: ["calcula", "calcular", "calculadora"], soComentario: true, semPortao: true, link: "https://sejaunique.com/oprecodovendedor/?utm_source=instagram&utm_medium=direct&utm_campaign=calcula", direct: "Seu vendedor custa quanto pra você? Se pensou só no salário, a conta está errada. 👇\n\nO Preço do Vendedor mostra o custo real de cada um e quanto ele precisa vender para se pagar. R$ 97, com 7 dias de garantia.", botao: "Fazer a minha conta", publica: 'Te mandei no direct! 📩', tag: "O Preço do Vendedor" }
+];
+
 async function redis(cmds) {
   if (!URL_DB || !TOKEN_DB) return [];
   const r = await fetch(URL_DB.replace(/\/$/, '') + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN_DB, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
@@ -86,8 +91,8 @@ async function iscas() {
       link: l[C.link].trim(), direct: (l[C.direct] || '').trim(), botao: (l[C.botao] || 'Quero').trim().slice(0, 20),
       publica: (l[C.publica] || '').trim(), tag: (l[C.tag] || '').trim()
     }));
-    cache = { em: Date.now(), iscas: lista.length ? lista : RESERVA };
-  } catch (e) { cache = { em: Date.now(), iscas: cache.iscas || RESERVA }; }
+    cache = { em: Date.now(), iscas: [...FIXAS, ...(lista.length ? lista : RESERVA)] };
+  } catch (e) { cache = { em: Date.now(), iscas: cache.iscas || [...FIXAS, ...RESERVA] }; }
   return cache.iscas;
 }
 
@@ -182,7 +187,7 @@ async function comentario(contaId, v) {
   if (!isca) return;
   if (!(await primeiraVez('c:' + v.id))) return;
   const quem = v.from && v.from.id;
-  const ok = await segue(quem);
+  const ok = isca.semPortao ? true : await segue(quem);
   let d;
   if (ok) d = await manda(contaId || CONTA(), { comment_id: v.id }, isca);
   else { d = await portao(contaId || CONTA(), { comment_id: v.id }, isca, false); await guardaPendente(quem, isca.tag); d.aviso = 'portão (segue=' + ok + ')'; }

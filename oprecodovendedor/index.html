@@ -202,6 +202,9 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
 .nav .logo{white-space:nowrap}
 @media (max-width:520px){.nav{padding-left:16px}.nav .logo{font-size:.86rem;gap:6px}.nav .btn{padding:10px 14px;font-size:.78rem}}
 </style>
+<!-- Pixel da Meta (conjunto de dados "Site") -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',{content_name:'O Preço do Vendedor',content_type:'product',content_ids:['preco-do-vendedor'],value:97,currency:'BRL'});</script>
 </head>
 <body>
 
@@ -408,6 +411,8 @@ var CHECKOUT='https://pay.kiwify.com.br/MnDlgpk';
   var links=document.querySelectorAll('.comprar');
   if(CHECKOUT){links.forEach(function(a){a.href=CHECKOUT;a.rel='noopener';});}
   else{var b=document.getElementById('comprar');b.addEventListener('click',function(e){e.preventDefault();b.textContent='Abertura em breve';});}
+  /* clique em comprar: evento próprio, porque o InitiateCheckout sai do checkout da Kiwify */
+  links.forEach(function(a){a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueComprar',{value:97,currency:'BRL'});});});
   var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');
   function onScroll(){var r=preco.getBoundingClientRect();var mostra=window.scrollY>600&&!(r.top<innerHeight&&r.bottom>0);fixa.classList.toggle('on',mostra);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();

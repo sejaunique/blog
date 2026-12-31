@@ -42,6 +42,13 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 - Página independente, em um arquivo só, para venda como low ticket. Sem cabeçalho, rodapé nem nome da Unique, e com `noindex`. Acesso: `middleware.js` + `api/cadeira.js`. O webhook da Kiwify (`https://sejaunique.com/api/cadeira`) libera o e-mail do comprador, que entra em `/calculadora-da-cadeira/entrar/`; reembolso e chargeback retiram. A trava só liga com a variável `KIWIFY_WEBHOOK_TOKEN` na Vercel (o token do webhook); sem ela, a página fica aberta. O produto é reconhecido por ter "Preço do Vendedor" ou "cadeira" no nome ou pelo id em `KIWIFY_PRODUTO_CADEIRA`.
 - Conta: (salários + encargos + benefícios + espaço rateado por pessoa + ferramentas) ÷ quem vende. Dados salvos no aparelho (`cadeira-v1`).
 
+## Produto "Máquina de Indicação" (`/maquinadeindicacao/`)
+
+- Página de vendas: `/maquinadeindicacao/` (modelo do Bate Meta). Para abrir as vendas, preencha `PRECO` e `CHECKOUT` no fim do `index.html` e tire o `noindex`. Sem os dois, mostra "Vendas abrem em breve".
+- Curso: `/maquinadeindicacao/acesso/`, 8 aulas com exercícios e plano final. Conteúdo no array `L`. Respostas salvas no aparelho (`maquina-indicacoes-v1`).
+- Videoaulas: `acesso/aulas/aulaN.mp4` e `aulaN.jpg`, e o número em `PRONTAS`.
+- Acesso: `middleware.js` + `api/maquina.js`, igual ao Bate Meta (e-mail da compra em `/entrar/`, até 2 aparelhos). Webhook da Kiwify: `https://sejaunique.com/api/maquina`, com o token em `KIWIFY_TOKEN_MAQUINA` na Vercel. Sem o token, só o admin entra. Reconhece o produto por "Máquina de Indicação" no nome ou por `KIWIFY_PRODUTO_MAQUINA`.
+
 ## Ferramenta "Catálogo que vende" (`/catalogo-que-vende/`)
 
 - Isca com cadastro (material `catalogo-que-vende` em `api/material.js`), com duas trilhas: `varejo` (varejo e e-commerce) e `personalizado` (personalizado e uniformes). Link direto da trilha: `/catalogo-que-vende/?s=varejo` ou `?s=personalizado`.

@@ -45,7 +45,7 @@ Cada envio para a branch `main` é publicado automaticamente na Vercel.
 ## Produto "Máquina de Indicação" (`/maquinadeindicacao/`)
 
 - Página de vendas: `/maquinadeindicacao/` (modelo do Bate Meta). Para abrir as vendas, preencha `PRECO` e `CHECKOUT` no fim do `index.html` e tire o `noindex`. Sem os dois, mostra "Vendas abrem em breve".
-- Curso: `/maquinadeindicacao/acesso/`, 8 aulas com exercícios e plano final. Conteúdo no array `L`. Respostas salvas no aparelho (`maquina-indicacoes-v1`).
+- Curso: `/maquinadeindicacao/acesso/`, 9 aulas com exercícios e plano final. Conteúdo no array `L`. Respostas salvas no aparelho (`maquina-indicacoes-v1`).
 - Videoaulas: `acesso/aulas/aulaN.mp4` e `aulaN.jpg`, e o número em `PRONTAS`.
 - Acesso: `middleware.js` + `api/maquina.js`, igual ao Bate Meta (e-mail da compra em `/entrar/`, até 2 aparelhos). Webhook da Kiwify: `https://sejaunique.com/api/maquina`, com o token em `KIWIFY_TOKEN_MAQUINA` na Vercel. Sem o token, só o admin entra. Reconhece o produto por "Máquina de Indicação" no nome ou por `KIWIFY_PRODUTO_MAQUINA`.
 

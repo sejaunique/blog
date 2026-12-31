@@ -20,7 +20,7 @@ a{color:inherit}button,.b{font:800 16px Montserrat,Arial,sans-serif;min-height:4
 .top a{text-decoration:none;font-weight:800;padding:10px 0}.top .n{margin-left:auto;font-size:14px;white-space:nowrap}
 .bar{height:5px;background:#333}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
 </style>
-<header class="top"><div class="w"><a href="#inicio">Máquina de Indicação</a><span class="n" id="pct">0 de 9 aulas</span></div><div class="bar"><i id="bar"></i></div></header>
+<header class="top"><div class="w"><a href="#inicio">Máquina de Indicação</a><span class="n" id="pct">0 de 10 aulas</span></div><div class="bar"><i id="bar"></i></div></header>
 <main>
 <section id="home">
 <style>
@@ -31,9 +31,9 @@ a{color:inherit}button,.b{font:800 16px Montserrat,Arial,sans-serif;min-height:4
 .list b{font-size:34px;font-weight:900;color:var(--p)}.list strong{display:block;font-size:18px;line-height:1.3}.list span span{font-size:15px}.list em{font-style:normal;font-size:14px;font-weight:700}
 .list .ok em{background:var(--g);padding:4px 10px;border-radius:4px}.sec{padding-block:52px}
 </style>
-<div class="hero"><div class="w"><div><h1>Seu cliente já vende por você. Falta a máquina.</h1><p>Em 9 aulas curtas você sai do "muito obrigado pela indicação" e monta um canal que traz cliente novo todo mês. Assiste, preenche na hora e termina com o plano pronto.</p><p><a class="b" id="go" href="#aula-1">Começar a aula 1</a></p></div>
+<div class="hero"><div class="w"><div><h1>Seu cliente já vende por você. Falta a máquina.</h1><p>Em 10 aulas curtas você sai do "muito obrigado pela indicação" e monta um canal que traz cliente novo todo mês. Assiste, preenche na hora e termina com o plano pronto.</p><p><a class="b" id="go" href="#aula-1">Começar a aula 1</a></p></div>
 <svg id="tree" viewBox="0 0 520 380" role="img" aria-label="João indica três pessoas, e cada uma indica mais três"></svg></div></div>
-<div class="sec w"><h2>As 9 aulas</h2><ol class="list" id="list"></ol><p style="margin-top:28px"><a class="b o" href="#meu-plano">Ver minha máquina montada</a></p></div>
+<div class="sec w"><h2>As 10 aulas</h2><ol class="list" id="list"></ol><p style="margin-top:28px"><a class="b o" href="#meu-plano">Ver minha máquina montada</a></p></div>
 </section>
 <section id="aula" hidden>
 <style>
@@ -76,6 +76,8 @@ const MOM=[
 ['Resolvemos um problema dele','Que bom que ficou tudo certo. Obrigado pela paciência e por deixar a gente resolver.'],
 ['Contato de pós-venda','Que bom saber que deu tudo certo com a sua compra.'],
 ['Ele já indicou alguém','Passei para agradecer a sua indicação. Já estamos cuidando dela com o mesmo carinho.']];
+const LIB=['quando o indicado fizer e pagar a primeira compra','quando passar o prazo de troca da primeira compra','quando o indicado fizer a segunda compra'];
+const COND=['Só vale para cliente novo, sem compra nem orçamento aberto','A indicação precisa ser avisada antes da compra','Se duas pessoas indicarem o mesmo cliente, vale a primeira','Não pode ser trocado por dinheiro','Não soma com outras promoções','Um voucher por compra'];
 const L=[
 {t:'O João já vende por você',s:'Por que a indicação precisa deixar de ser sorte e virar canal de venda.',
 h:`<p>Você já ouviu essa: "Vim aqui porque o Fulano me indicou. Ele falou que você ia me fazer um preço camarada." Vamos chamar esse Fulano de João.</p><p>O João convenceu uma pessoa a comprar de você. Se convenceu uma, pode convencer dezenas. E o que ele recebe em troca? Um muito obrigado, um desconto de vez em quando, às vezes nem isso.</p><p class="big">Você enxerga o João como cliente satisfeito. Ele é um vendedor indireto.</p><p>Quem chega por indicação já vem perto de fechar e conhecendo um pouco do que você vende. Quando isso vira processo:</p><ul><li><strong>Escala:</strong> quem chegou indicado também passa a indicar.</li><li><strong>Autoridade:</strong> quanto mais gente fala de você, mais você vira referência no segmento.</li><li><strong>Custo baixo:</strong> a máquina roda sem depender de anúncio.</li></ul>`,
@@ -108,10 +110,18 @@ f:[C('u1','Site'),C('u2','Redes sociais'),C('u3','Anúncios digitais'),C('u4','P
 h:`<p>Pedir indicação cedo demais parece desespero. Tarde demais, a empolgação já passou. A regra é simples: peça quando o cliente acabou de sentir valor.</p><h3>Os 7 momentos de pedir</h3><ol style="padding-left:22px"><li><strong>Ele viu o resultado.</strong> A mercadoria girou, o uniforme ficou bonito no time, o problema sumiu. É o melhor de todos.</li><li><strong>Ele elogiou.</strong> Mandou mensagem agradecendo? Responda e peça na mesma conversa.</li><li><strong>Ele acabou de gravar o depoimento.</strong> Contou a própria vitória em voz alta e está animado.</li><li><strong>Ele comprou de novo.</strong> Quem volta está dizendo que confia.</li><li><strong>Você resolveu um problema dele.</strong> Deu errado e você correu atrás. Confirme que ficou tudo certo e só então peça.</li><li><strong>No contato de pós-venda.</strong> Pergunte primeiro como foi. Se a resposta for boa, peça.</li><li><strong>Ele já indicou alguém.</strong> Conte o que aconteceu com o indicado, agradeça e deixe a porta aberta para o próximo.</li></ol><h3>Quando não pedir</h3><ul><li>Antes de entregar o que vendeu.</li><li>Com reclamação aberta ou entrega atrasada.</li><li>No meio de cobrança ou de negociação de preço.</li><li>Em mensagem igual, disparada para a lista inteira.</li></ul><h3>Como pedir</h3><p>"Se souber de alguém, me indica" não funciona, porque ele não sabe em quem pensar. Diga o tipo de pessoa e peça um nome só.</p><p class="big">Não é "me indica alguém". É "quem é o lojista que você conhece que está passando por isso?".</p>`,
 q:'Escolha o momento, veja a mensagem pronta e transforme isso em rotina.',
 f:[{k:'h',l:'Em quais momentos você já pede indicação?'},...MOM.map((m,i)=>C('h'+(i+1),m[0])),O('mom'),{k:'s',id:'h_mom',l:'Qual momento você vai usar primeiro?',op:MOM.map(m=>m[0])},T('h_cli','Nome de um cliente que está nesse momento agora'),T('h_tipo','Que tipo de pessoa você quer que ele indique?','Ex.: dono de loja de moda feminina'),O('pedido'),T('h_sinal','Como o vendedor vai saber que o momento chegou?','Ex.: pedido entregue há 15 dias, elogio no WhatsApp'),T('h_quem','Quem faz o pedido?'),N('h_meta','Quantos pedidos de indicação por semana?')]},
+{t:'O voucher e as condições',s:'Prêmio bom é o que o cliente quer usar e o seu caixa consegue pagar.',
+h:`<p>O voucher resolve o "muito obrigado". Quem indica ganha um motivo para voltar, e quem foi indicado ganha um motivo para comprar agora. Por isso, o melhor desenho tem <strong>dois lados</strong>: um voucher para cada um.</p><p class="big">Voucher sem condição vira prejuízo. Condição demais vira voucher na gaveta.</p><h3>As 6 condições que precisam estar escritas</h3><ol style="padding-left:22px"><li><strong>Quando libera.</strong> O nome sozinho não paga prêmio. Libere quando o indicado comprar e pagar.</li><li><strong>Compra mínima.</strong> O voucher vale em compras a partir de um valor.</li><li><strong>Validade.</strong> Sem data, ninguém tem pressa de usar.</li><li><strong>Quem conta como indicado.</strong> Cliente novo, que nunca comprou e não tem orçamento aberto com você.</li><li><strong>Quando avisar.</strong> A indicação é registrada antes da compra. Se dois indicarem a mesma pessoa, vale o primeiro.</li><li><strong>O que não pode.</strong> Trocar por dinheiro, somar com promoção, usar dois na mesma compra.</li></ol><h3>A escada</h3><p>Quem indicou uma vez pode indicar de novo. Dê um prêmio extra na terceira e na quinta indicação que virar compra, e o cliente passa a ter um próximo degrau.</p><h3>Cuidados</h3><ul><li>Se quem indica é funcionário do seu cliente, combine com o dono e dê o prêmio à empresa.</li><li>Saúde, advocacia e outras profissões com conselho têm regra própria sobre prêmio por indicação. Confira a sua antes.</li><li>Sorteio e concurso podem exigir autorização. Consulte o seu advogado ou contador.</li></ul>`,
+q:'Defina os valores, confira se cabe na margem e gere o voucher.',
+f:[N('v_ind','Valor do voucher de quem indica, em reais'),N('v_nov','Valor do voucher de quem foi indicado, em reais'),N('v_tk','Valor médio da primeira compra, em reais'),N('v_mg','Sua margem nessa venda, em %'),O('cabe'),
+N('v_min','Compra mínima para usar o voucher, em reais'),N('v_dias','Validade do voucher, em dias'),{k:'s',id:'v_lib',l:'Quando o voucher de quem indica é liberado?',op:LIB},
+{k:'h',l:'Quais condições você vai usar?'},...COND.map((c,i)=>C('vc'+(i+1),c)),
+T('v_e3','Prêmio extra na 3ª indicação que virar compra','Ex.: mais R$ 100 em peças'),T('v_e5','Prêmio extra na 5ª indicação que virar compra','Ex.: um jantar para dois'),O('termos'),
+{k:'h',l:'Gerador de voucher'},T('v_emp','Nome da sua empresa'),{k:'s',id:'v_para',l:'Para quem é este voucher?',op:['Quem indicou','Quem foi indicado']},T('v_nome','Nome de quem vai receber'),{k:'v',id:'v_img'},O('envio')]},
 {t:'O seu Programa de Indicação',s:'Junte as peças e transforme cliente em vendedor, com regra e rotina.',
-h:`<p>Você já tem a prova. Agora falta o convite para indicar, feito na hora certa, que você escolheu na aula 8.</p><h3>A sequência</h3><ol style="padding-left:22px"><li><strong>Registre o resultado.</strong> Se der, com foto de antes e depois na mesma posição.</li><li><strong>Grave o depoimento no mesmo dia,</strong> com as 5 perguntas. Chame também quem atendeu o cliente.</li><li><strong>Entregue uma experiência de saída.</strong> Pode começar simples, com uma carta.</li><li><strong>Apresente o programa.</strong> Explique como indicar e o que ele ganha.</li></ol><h3>A regra precisa caber numa frase</h3><p>Quem indica, o que ganha e quando ganha. Se o vendedor precisa explicar duas vezes, está complicado.</p><p class="big">Indicação sem dono, sem registro e sem agradecimento volta a ser sorte.</p>`,
-q:'Defina as regras do seu programa.',
-f:[T('r_quem','Quem pode indicar?','Clientes, parceiros, fornecedores...'),T('r_ganha','O que a pessoa ganha?'),T('r_quando','Quando ela ganha?','Ex.: quando o indicado fizer a primeira compra'),O('regra'),T('r_saida','Qual será a sua experiência de saída?'),T('r_resp','Quem da equipe cuida do programa?'),T('r_reg','Onde cada indicação vai ser anotada?'),T('r_custo','Quanto você pode gastar por cliente indicado?'),T('r_ini','Data de início'),T('r_meta','Meta de indicações por mês')]}
+h:`<p>Você já tem a prova. Agora falta o convite para indicar, feito na hora certa, que você escolheu na aula 8.</p><h3>A sequência</h3><ol style="padding-left:22px"><li><strong>Registre o resultado.</strong> Se der, com foto de antes e depois na mesma posição.</li><li><strong>Grave o depoimento no mesmo dia,</strong> com as 5 perguntas. Chame também quem atendeu o cliente.</li><li><strong>Entregue uma experiência de saída.</strong> Pode começar simples, com uma carta.</li><li><strong>Apresente o programa.</strong> Explique como indicar e entregue as regras do voucher.</li></ol><h3>A regra precisa caber numa frase</h3><p>Quem indica, o que ganha e quando ganha. Se o vendedor precisa explicar duas vezes, está complicado.</p><p class="big">Indicação sem dono, sem registro e sem agradecimento volta a ser sorte.</p>`,
+q:'O prêmio e a condição já vêm da aula 9. Complete o resto.',
+f:[T('r_quem','Quem pode indicar?','Clientes, parceiros, fornecedores...'),O('regra'),T('r_saida','Qual será a sua experiência de saída?'),T('r_resp','Quem da equipe cuida do programa?'),T('r_reg','Onde cada indicação vai ser anotada?'),T('r_ini','Data de início'),T('r_meta','Meta de indicações por mês')]}
 ];
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const v=i=>(S[i]??'').toString().trim(),n=i=>Math.max(0,parseFloat(v(i).replace(',','.'))||0),brl=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -119,37 +129,60 @@ const conv=()=>`Oi, ${v('d_cli')||'[nome do cliente]'}! Tudo bem? Lembrei de voc
 const rank=()=>[...Array(10).keys()].map(i=>({nm:v('cn'+i),p:['r','h','t'].filter(x=>S['c'+x+i]).length})).filter(x=>x.nm).sort((a,b)=>b.p-a.p);
 const post=()=>v('p_ab')||v('p_cli')||v('p_cena')||v('p_adm')?[v('p_ab').toUpperCase(),v('p_cena'),v('p_adm'),`Obrigado pela confiança, ${v('p_cli')||'[cliente]'}.`].filter(Boolean).join('\n\n'):'Seu post aparece aqui.';
 const pedido=()=>{const m=MOM.find(x=>x[0]==S.h_mom);return m?`Oi, ${v('h_cli')||'[nome do cliente]'}! ${m[1]} Me ajuda numa coisa? Quem é a primeira pessoa que vem na sua cabeça quando eu falo em ${v('h_tipo')||'[tipo de pessoa que você procura]'}? Um nome só já ajuda. Se preferir, fala com a pessoa antes e me passa o contato só se ela topar.`:'Escolha o momento e a mensagem aparece aqui.'};
-const regra=()=>`${v('r_quem')||'[Quem indica]'} indica e ganha ${v('r_ganha')||'[o quê]'} ${v('r_quando')||'[quando]'}.`;
+const premio=()=>n('v_ind')?`um voucher de ${brl(n('v_ind'))}`:'[prêmio]';
+const vence=()=>{const d=new Date;d.setDate(d.getDate()+Math.round(n('v_dias')));return d.toLocaleDateString('pt-BR')};
+const vch=()=>{const nov=S.v_para=='Quem foi indicado',val=n(nov?'v_nov':'v_ind'),nm=v('v_nome');return{nov,val,nm,cod:(nm.split(/\s+/)[0].normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,10)||'NOME')+(val?Math.round(val):'')}};
+const termos=()=>['REGRAS DO VOUCHER DE INDICAÇÃO',
+n('v_ind')&&`Quem indica ganha ${brl(n('v_ind'))} em voucher${S.v_lib?', liberado '+S.v_lib:''}.`,
+n('v_nov')&&`Quem foi indicado ganha ${brl(n('v_nov'))} para usar na primeira compra.`,
+n('v_min')&&`Vale em compras a partir de ${brl(n('v_min'))}.`,
+n('v_dias')&&`Validade: ${Math.round(n('v_dias'))} dias a partir da liberação.`,
+...COND.map((c,i)=>S['vc'+(i+1)]&&c+'.'),
+v('v_e3')&&`Na 3ª indicação que virar compra, ganha também: ${v('v_e3')}.`,v('v_e5')&&`Na 5ª indicação que virar compra, ganha também: ${v('v_e5')}.`].filter(Boolean).map((x,i)=>i?`${i}. ${x}`:x).join('\n');
+const envio=()=>{const o=vch(),e=v('v_emp')||'[sua empresa]';return`Oi, ${o.nm||'[nome]'}! `+(o.nov?`Você foi indicado por um cliente nosso e já chega com ${o.val?brl(o.val):'[valor]'} para usar na sua primeira compra na ${e}.`:`A sua indicação virou compra. Obrigado! Aqui está o seu voucher de ${o.val?brl(o.val):'[valor]'} para usar na ${e}.`)+(n('v_min')?` Vale em compras a partir de ${brl(n('v_min'))}`+(n('v_dias')?`, até ${vence()}.`:'.'):n('v_dias')?` Vale até ${vence()}.`:'')+` Código: ${o.cod}.`};
+const draw=()=>{const c=$('v_img');if(!c)return;const x=c.getContext('2d'),o=vch(),W=1080,F='Montserrat,Arial,sans-serif';
+const fit=(t,y,w,s,col,al)=>{x.fillStyle=col;do x.font=`${w} ${s}px ${F}`;while(x.measureText(t).width>W-160&&--s>16);x.textAlign=al||'left';x.fillText(t,al=='center'?W/2:80,y)};
+x.fillStyle='#0a0a0a';x.fillRect(0,0,W,W);x.fillStyle='#DD045D';x.fillRect(0,0,W,150);fit(v('v_emp')||'Sua empresa',95,800,52,'#fff');
+fit(o.nov?'Presente de boas-vindas para':'Obrigado pela indicação,',250,500,38,'#fff');fit(o.nm||'Nome do cliente',325,800,64,'#fff');
+fit(o.val?brl(o.val):'R$ 0',565,900,220,'#06FF7F');fit(o.nov?'para usar na sua primeira compra':'para usar na sua próxima compra',640,500,38,'#fff');
+x.strokeStyle='#fff';x.lineWidth=4;x.setLineDash([18,14]);x.beginPath();x.moveTo(0,715);x.lineTo(W,715);x.stroke();x.setLineDash([]);
+x.fillStyle='#fff';x.fillRect(80,765,W-160,120);fit('Código '+o.cod,843,800,50,'#0a0a0a','center');
+fit([n('v_min')&&`Compras a partir de ${brl(n('v_min'))}`,n('v_dias')&&`Válido até ${vence()}`].filter(Boolean).join('  ·  ')||'Consulte as condições',955,700,32,'#fff');
+fit([S.vc4&&'Não troca por dinheiro',S.vc5&&'Não soma com promoções',S.vc6&&'Um por compra'].filter(Boolean).join('  ·  '),1010,500,26,'#cfcfcf')};
+document.fonts?.ready.then(()=>draw());
+const regra=()=>`${v('r_quem')||'[Quem indica]'} indica e ganha ${premio()} ${v('v_lib')||'[quando]'}.`;
 const OUT={calc(){const a=n('novos'),b=n('ind');if(!a)return'Preencha os números para ver o peso da indicação.';if(b>a)return'As indicações não podem passar do total de clientes novos. Confira os números.';return`${Math.round(b/a*100)}% dos seus clientes novos vieram por indicação.`+(n('tk')?`\nIsso dá cerca de ${brl(b*n('tk'))} no mês.\nCada indicação a mais vale em torno de ${brl(n('tk'))}.`:'')},
-rank(){const r=rank();return r.length?'Comece por:\n'+r.map((x,i)=>`${i+1}. ${x.nm} (${x.p} de 3)`).join('\n'):'A sua ordem de prioridade aparece aqui.'},conv,post,regra,pedido,
+rank(){const r=rank();return r.length?'Comece por:\n'+r.map((x,i)=>`${i+1}. ${x.nm} (${x.p} de 3)`).join('\n'):'A sua ordem de prioridade aparece aqui.'},conv,post,regra,pedido,termos,envio,
+cabe(){const t=n('v_tk'),g=n('v_mg'),c=n('v_ind')+n('v_nov');if(!t||!g||!c)return'Preencha valores, compra média e margem para ver se o prêmio cabe.';const l=t*Math.min(g,100)/100,r=l-c;return`Você ganha cerca de ${brl(l)} na primeira compra.\nOs dois vouchers custam até ${brl(c)}, ou ${Math.round(c/l*100)}% desse ganho.\n`+(r<0?`Falta ${brl(-r)}. Diminua o voucher ou suba a compra mínima.`:`Sobram ${brl(r)}.`)},
 mom(){const u=MOM.filter((_,i)=>S['h'+(i+1)]).length;return`Você já pede em ${u} de ${MOM.length} momentos.`},
 temp(){const q=[1,2,3,4,5].map(i=>n('q'+i)),t=q.reduce((a,b)=>a+b,0);if(!t)return'Preencha para medir a sua temperatura.';const k=q[3]+q[4];return`Você tem ${t} depoimento(s), e ${k} deles são quentes (vídeo).\n`+(k?'Use primeiro os de vídeo na hora da venda.':'Seu próximo passo é gravar um vídeo simples, no celular mesmo.')},
 uso(){const u=[1,2,3,4,5,6,7].filter(i=>S['u'+i]).length;return`Você usa depoimento em ${u} de 7 lugares.`}};
-const copyable={pedido:1,conv:1,post:1,regra:1};
+const copyable={termos:1,envio:1,pedido:1,conv:1,post:1,regra:1};
 const field=f=>f.k=='a'?`<label class="f"><span>${f.l}</span><textarea id="${f.id}" placeholder="${f.ph||''}">${esc(S[f.id])}</textarea></label>`
-:f.k=='h'?`<p style="font-weight:700;margin-bottom:4px">${f.l}</p>`
+:f.k=='v'?`<canvas id="${f.id}" width="1080" height="1080" role="img" aria-label="Prévia do voucher" style="width:100%;max-width:440px;height:auto;display:block;border-radius:10px;margin-bottom:14px"></canvas><p><button data-baixar="1">Baixar voucher em imagem</button></p>`
+:f.k=='h'?`<p style="font-weight:800;font-size:19px;margin:10px 0 6px">${f.l}</p>`
 :f.k=='s'?`<label class="f"><span>${f.l}</span><select id="${f.id}"><option value="">Escolha</option>${f.op.map(o=>`<option ${S[f.id]==o?'selected':''}>${o}</option>`).join('')}</select></label>`
 :f.k=='c'?`<label class="c"><input type="checkbox" id="${f.id}" ${S[f.id]?'checked':''}>${f.l}</label>`
 :f.k=='o'?`<div class="out" id="o_${f.id}" aria-live="polite"></div>${copyable[f.id]?`<p><button class="o" data-copy="${f.id}">Copiar texto</button></p>`:''}`
 :f.k=='cli'?[...Array(10).keys()].map(i=>`<div class="cli"><input id="cn${i}" aria-label="Cliente ${i+1}" placeholder="Cliente ${i+1}" value="${esc(S['cn'+i])}"><div>${[['r','Bom resultado'],['h','Boa história'],['t','Toparia contar']].map(x=>`<label class="c"><input type="checkbox" id="c${x[0]}${i}" ${S['c'+x[0]+i]?'checked':''}>${x[1]}</label>`).join('')}</div></div>`).join('')+'<br>'
 :`<label class="f"><span>${f.l}</span><input id="${f.id}" ${f.k=='n'?'inputmode="decimal"':''} placeholder="${f.ph||''}" value="${esc(S[f.id])}"></label>`;
-const outs=()=>document.querySelectorAll('.out').forEach(e=>e.textContent=OUT[e.id.slice(2)]());
+const outs=()=>{document.querySelectorAll('.out').forEach(e=>e.textContent=OUT[e.id.slice(2)]());draw()};
 const isDone=i=>!!S['ok'+i];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const prog=()=>{const d=L.filter((_,i)=>isDone(i+1)).length;$('pct').textContent=d+' de '+L.length+' aulas';$('bar').style.width=d/L.length*100+'%';
 $('list').innerHTML=L.map((l,i)=>`<li class="${isDone(i+1)?'ok':''}"><a href="#aula-${i+1}"><b>${i+1}</b><span><strong>${l.t}</strong><span>${l.s}</span></span><em>${isDone(i+1)?'Feita':'Abrir'}</em></a></li>`).join('');
 const nx=L.findIndex((_,i)=>!isDone(i+1));$('go').href=nx<0?'#meu-plano':'#aula-'+(nx+1);$('go').textContent=nx<0?'Ver meu plano':nx?`Continuar na aula ${nx+1}`:'Começar a aula 1'};
-const blocks=()=>L.map((l,i)=>({t:`${i+1}. ${l.t}`,r:l.f.flatMap(f=>f.k=='o'?(copyable[f.id]||f.id=='rank'&&rank().length||f.id=='calc'&&n('novos')?[['',OUT[f.id]()]]:[]):f.k=='cli'||f.k=='h'?[]:f.k=='c'?[[f.l,S[f.id]?'já uso':'falta usar']]:v(f.id)?[[f.l,v(f.id)]]:[])}));
-const touched=i=>L[i].f.some(f=>f.k=='cli'?rank().length:f.k!='o'&&f.k!='h'&&v(f.id)&&S[f.id]);
+const blocks=()=>L.map((l,i)=>({t:`${i+1}. ${l.t}`,r:l.f.flatMap(f=>f.k=='o'?(copyable[f.id]&&f.id!='envio'||f.id=='rank'&&rank().length||f.id=='calc'&&n('novos')?[['',OUT[f.id]()]]:[]):'cli h v'.split(' ').includes(f.k)?[]:f.k=='c'?[[f.l,S[f.id]?'já uso':'falta usar']]:v(f.id)?[[f.l,v(f.id)]]:[])}));
+const touched=i=>L[i].f.some(f=>f.k=='cli'?rank().length:!'ohv'.includes(f.k)&&v(f.id)&&S[f.id]);
 let cur=0;
 const done=()=>$('done').textContent=isDone(cur)?'Aula feita. Desmarcar':'Marcar aula como feita';
-const route=()=>{const h=location.hash.slice(1),m=h.match(/^aula-([1-9])$/);cur=m?+m[1]:0;$('vid').innerHTML='';$('home').hidden=!!m||h=='meu-plano';$('aula').hidden=!m;$('plano').hidden=h!='meu-plano';
+const route=()=>{const h=location.hash.slice(1),m=h.match(new RegExp('^aula-('+L.map((_,i)=>i+1).join('|')+')$'));cur=m?+m[1]:0;$('vid').innerHTML='';$('home').hidden=!!m||h=='meu-plano';$('aula').hidden=!m;$('plano').hidden=h!='meu-plano';
 if(m){const l=L[cur-1];$('t').textContent=`Aula ${cur}: ${l.t}`;$('sub').textContent=l.s;const pr=PRONTAS.includes(cur);$('vid').classList.toggle('tem',pr);$('vid').innerHTML=pr?`<video controls playsinline preload="metadata" poster="/maquinadeindicacao/acesso/aulas/aula${cur}.jpg" src="/maquinadeindicacao/acesso/aulas/aula${cur}.mp4"></video>`:`<i></i><strong>${l.t}</strong><span>Videoaula em breve</span>`;$('txt').innerHTML=l.h;$('ask').textContent=l.q;$('fields').innerHTML=l.f.map(field).join('');$('prev').hidden=cur==1;$('prev').href='#aula-'+(cur-1);$('next').href=cur==L.length?'#meu-plano':'#aula-'+(cur+1);$('next').textContent=cur==L.length?'Ver minha máquina':'Próxima aula';done();outs()}
 if(h=='meu-plano'){const b=blocks().filter((_,i)=>touched(i));$('resumo').innerHTML=b.length?b.map(x=>`<h3 style="margin-top:30px">${x.t}</h3>`+x.r.map(r=>`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${r[0]?`<strong>${r[0]}</strong>\n`:''}${esc(r[1])}</p>`).join('')).join(''):'<p class="big">Ainda não tem nada aqui. Preencha a aula 1 e o seu plano começa a aparecer.</p><a class="b" href="#aula-1">Ir para a aula 1</a>'}
 scrollTo(0,0)};
 const copy=async(t,b)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=o,1800)};
 $('fields').addEventListener('input',e=>{const x=e.target;if(!x.id)return;S[x.id]=x.type=='checkbox'?x.checked:x.value;save();outs()});
-$('fields').addEventListener('click',e=>{const k=e.target.dataset?.copy;if(k)copy(OUT[k](),e.target)});
+$('fields').addEventListener('click',e=>{if(e.target.dataset?.baixar){draw();$('v_img').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='voucher-'+vch().cod+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});return}const k=e.target.dataset?.copy;if(k)copy(OUT[k](),e.target)});
 $('done').onclick=()=>{S['ok'+cur]=!isDone(cur);save();prog();done()};
 $('copy').onclick=e=>copy('MINHA MÁQUINA DE INDICAÇÃO\n\n'+blocks().filter((_,i)=>touched(i)).map(x=>x.t+'\n'+x.r.map(r=>(r[0]?r[0]+': ':'')+r[1]).join('\n')).join('\n\n'),e.target);
 $('pdf').onclick=()=>print();

@@ -509,9 +509,9 @@ O erro que eu mais vejo nas empresas é inverter tudo. O comercial inteiro corre
 
 Qual roda do seu carro está parada hoje?
 
-Montei um treinamento com a analogia completa. Você coloca os seus quatro nomes e eles aparecem no lugar de cada pilar. Tem o que fazer em cada roda, o raio-x para ver onde o seu comercial está desequilibrado e o plano dos próximos 30 dias.
+Montei uma amostra grátis para você começar. Você coloca os seus quatro nomes e aprende as três perguntas que mostram o que cada cliente precisa hoje.
 
-[material: As 4 Rodas do Comercial | Dê nome às quatro rodas e descubra qual está parada no seu comercial. | assets/capa-quatro-perguntas.jpg | As 4 rodas explicadas com a analogia; Prospecção multicanal e carteira G1 a G4; Política comercial, nutrição e o desafio dos 40; Raio-x das rodas do seu comercial; Plano de 30 dias com checklist | Quero o treinamento](/quatro-rodas/)
+[material: Os 04 Pilares Comerciais · Amostra grátis | Dê nome às quatro pessoas e descubra quem está sem cuidado no seu comercial. | assets/capa-quatro-perguntas.jpg | As quatro pessoas e os quatro pilares; Três perguntas para classificar qualquer cliente; A ordem de prioridade; Treino com situações do dia a dia | Quero a amostra](/quatro-rodas/)
 `
   },
 

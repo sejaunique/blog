@@ -93,8 +93,8 @@ const MATERIAIS = {
     aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'
   },
   'quatro-rodas': {
-    titulo: 'As 4 Rodas do Comercial · Treinamento',
-    descricao: 'Os 4 pilares comerciais pela analogia do carro: prospecção multicanal, carteira G1 a G4, nutrição com política comercial e desafio dos 40, recuperação, raio-x das rodas e plano de 30 dias.',
+    titulo: 'Os 04 Pilares Comerciais · Amostra grátis',
+    descricao: 'As quatro pessoas que explicam os pilares do comercial, as três perguntas para classificar qualquer cliente e um treino rápido.',
     url: '/quatro-rodas/',
     tag: '4 Rodas do Comercial',
     aceite: 'Concordo em receber o blog, novidades, conteúdos e anúncios da Unique por e-mail e WhatsApp, e autorizo o tratamento dos meus dados conforme a LGPD (Lei 13.709/2018) e a Política de Privacidade. Posso cancelar quando quiser.'

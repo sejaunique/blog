@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>if(!/[?&]estatico/.test(location.search))document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os 04 Pilares Comerciais · Saiba cuidar de cada cliente</title>
+<!-- tire o noindex quando as vendas abrirem -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="8 aulas práticas para entender prospecção, nutrição, fidelização e recuperação de um jeito simples e sair com a rotina do time escrita.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Os 04 Pilares Comerciais · Quem você está deixando de lado?">
+<meta property="og:description" content="8 aulas práticas. Você entende os pilares, preenche junto e sai com a rotina do time escrita.">
+<meta property="og:url" content="https://sejaunique.com/pilarescomerciais/">
+<meta property="og:image" content="https://sejaunique.com/pilarescomerciais/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0c0c0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0c0c0f;--card:#17171c;--card2:#1f1f26;--line:#2c2c35;--verde:#06ff7f;--rosa:#dd045d;--rosa2:#ff3d8b;--txt:#f4f4f6;--mut:#a4a4ae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1120px;margin-inline:auto;padding-inline:clamp(18px,4vw,36px)}
+.vd{color:var(--verde)}.rs{color:var(--rosa2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1rem;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;min-height:52px}
+.btn:active{transform:scale(.97)}
+.btn.v{background:var(--verde);color:#0c0c0f;box-shadow:0 10px 30px -10px rgba(6,255,127,.6)}
+.btn.v:hover{box-shadow:0 14px 40px -10px rgba(6,255,127,.8)}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.spark{width:22px;height:22px;flex:none}
+/* topo */
+.topo{background:#fff;color:#0c0c0f;border-radius:0 0 clamp(36px,6vw,72px) clamp(36px,6vw,72px);padding:18px 0 0;overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0c0c0f;color:#fff;border-radius:999px;padding:10px 12px 10px 24px;max-width:900px;margin:0 auto}
+.nav .links{display:flex;gap:26px;font-size:.82rem}
+.nav .links a{text-decoration:none;opacity:.8}.nav .links a:hover{opacity:1}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.nav .btn{white-space:nowrap;padding:10px 18px;min-height:40px;font-size:.85rem}
+.hero{display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;align-items:end;gap:clamp(16px,3vw,36px);padding-top:clamp(28px,5vw,56px)}
+.hero h1{grid-column:1/-1;text-align:center;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin:0;font-weight:800;text-wrap:balance}
+.hero h1 .cx{display:inline-block;background:var(--rosa);color:#fff;padding:.02em .22em .08em;border-radius:6px;transform:rotate(-2deg)}
+.hero .sub{grid-column:1/-1;text-align:center;max-width:620px;margin:16px auto 0;font-size:clamp(1rem,2vw,1.15rem);color:#45454f}
+.hero .esq{padding-bottom:70px;font-size:.92rem;color:#45454f}
+.hero .esq p{margin:0 0 16px;max-width:280px}
+.hero .esq .btn{color:#0c0c0f;font-size:.85rem;padding:10px 18px;min-height:42px}
+.foto{position:relative;align-self:end}
+.foto:before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:112%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f1f1f3,#e2e2e6)}
+.foto img{position:relative;width:100%;height:auto;border-radius:48% 48% 0 0/32% 32% 0 0;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.foto .acoes{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:6px;background:#0c0c0f;padding:6px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.foto .acoes .btn{padding:11px 18px;min-height:44px;font-size:.88rem}
+.foto .acoes .btn.o{color:#fff;border-color:#55555f}
+.dir{padding-bottom:70px;text-align:right}
+.dir .preco{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dir small{display:block;color:#5c5c66;font-size:.8rem;margin-top:6px}
+.estrelas{color:var(--rosa);font-weight:800;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.vid{position:relative;margin:clamp(36px,6vw,64px) auto 0;max-width:960px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(6,255,127,.25)}
+.vid video{position:relative;z-index:0;width:100%;height:100%;display:block;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:clamp(14px,3vw,28px);border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:#fff;z-index:2}
+.vid .play span{display:flex;align-items:center;gap:12px;background:var(--verde);color:#0c0c0f;font-weight:800;font-size:1rem;padding:16px 26px 16px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vid .play svg{width:22px;height:22px}
+.vid.tocando .play{display:none}
+.hero{display:block;padding-bottom:clamp(28px,5vw,56px)}
+.hero .vid{margin:clamp(22px,4vw,32px) auto 0;max-width:760px;border-color:#e4e4e8;box-shadow:0 30px 80px -30px rgba(12,12,15,.45)}
+.cta-topo{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:clamp(20px,3vw,30px)}
+.cta-topo .pz b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.cta-topo .pz small{color:#5c5c66;font-size:.8rem}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:28px;background:var(--card);margin:clamp(36px,6vw,64px) auto 0;padding:24px 10px}
+.nums div{text-align:center;padding:4px 8px}
+.nums b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.nums b i{font-style:normal;color:var(--verde)}
+.nums span{font-size:.82rem;color:var(--mut)}
+/* seções */
+section{padding:clamp(56px,9vw,104px) 0 0}
+.cab{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(26px,4vw,40px)}
+h2{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.06;letter-spacing:-.035em;margin:0;font-weight:700;text-wrap:balance}
+h2 .tag{display:inline-block;background:var(--verde);color:#0c0c0f;padding:0 .2em .05em;border-radius:6px;transform:rotate(-1.5deg)}
+.cab p{margin:0;color:var(--mut);font-size:.98rem}
+.k{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--verde);display:block;margin-bottom:12px}
+/* dor */
+.dor{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px);position:relative;overflow:hidden}
+.calc .lin{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.calc .lin:last-of-type{border:0}
+.calc .lin b{font-weight:800}
+.calc .tot{margin-top:14px;background:#0c0c0f;border-radius:18px;padding:18px 20px}
+.calc .tot small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.calc .tot strong{display:block;font-size:clamp(2rem,4.5vw,2.8rem);color:var(--verde);letter-spacing:-.03em;line-height:1.1}
+.barra{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:16px 0 4px}
+.barra i{display:block}
+.fita{position:absolute;left:0;bottom:22px;background:var(--verde);color:#0c0c0f;font-weight:800;font-size:.8rem;letter-spacing:.04em;padding:10px 22px 10px 26px;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.calc .esp{height:46px}
+.antes{background:var(--card2);border-radius:26px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.antes h3{margin:0;font-size:1.15rem}
+.item{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:#d8d8de}
+.item .x{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.8rem;background:rgba(221,4,93,.18);color:var(--rosa2)}
+.item .ok{background:rgba(6,255,127,.15);color:var(--verde)}
+/* o que vem */
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:34px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,40px);position:relative}
+.lado{position:absolute;left:-1px;top:40px;background:var(--verde);color:#0c0c0f;font-size:.6rem;font-weight:800;letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 6px;border-radius:0 8px 8px 0}
+.lista{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.lista details{border:1.5px solid #3a3a44;border-radius:22px;padding:0 20px;transition:border-color .2s}
+.lista details[open]{border-color:var(--verde)}
+.lista summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 0;font-weight:700}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary .n{color:var(--verde);font-weight:800;font-size:.85rem}
+.lista summary .seta{margin-left:auto;transition:transform .2s;opacity:.7}
+.lista details[open] .seta{transform:rotate(90deg)}
+.lista details p{margin:0 0 16px;color:var(--mut);font-size:.92rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px;align-self:start}
+.cards .ft{grid-row:1/3;border-radius:24px;overflow:hidden;background:#6b6c70;aspect-ratio:3/4.4}
+.cards .ft img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.mini{border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:170px;text-decoration:none}
+.mini.e{background:var(--card2)}
+.mini.g{background:var(--verde);color:#0c0c0f}
+.mini small{font-size:.78rem;opacity:.8}
+.mini b{font-size:1.05rem;line-height:1.2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mini .c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid currentColor}
+/* faixa */
+.faixa{padding:clamp(56px,8vw,90px) 0 0}
+.faixa .t{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.4vw,26px);font-weight:900;font-size:clamp(1.6rem,5.4vw,3.6rem);letter-spacing:-.02em;flex-wrap:wrap}
+.faixa .t svg{width:.6em;height:.6em}
+.faixa hr{border:0;height:1px;background:var(--line);margin:26px 0 0}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.passo{background:#fff;color:#0c0c0f;border-radius:24px;padding:24px}
+.passo .num{width:46px;height:46px;border-radius:50%;background:var(--verde);display:grid;place-items:center;font-weight:900;font-size:1.1rem;margin-bottom:16px}
+.passo:nth-child(2) .num{background:var(--rosa);color:#fff}
+.passo h3{margin:0 0 6px;font-size:1.15rem}
+.passo p{margin:0;font-size:.92rem;color:#4a4a54}
+/* para quem */
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quem .bx{border-radius:26px;padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.quem .sim{background:var(--card);border:1.5px solid var(--verde)}
+.quem .nao{background:var(--card);border:1px solid var(--line)}
+.quem h3{margin:0;font-size:1.2rem}
+/* oferta */
+.oferta{display:grid;grid-template-columns:1fr 1fr;background:#0c0c0f;color:#0c0c0f;border-radius:36px;overflow:hidden}
+.oferta .inc{padding:clamp(26px,4vw,46px);background:#fff}
+.oferta .inc h2{color:#0c0c0f}
+.oferta .inc ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.oferta .inc li{display:flex;gap:12px;font-size:.96rem}
+.oferta .inc li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230c0c0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
+.oferta .pg{background:#0c0c0f;color:#fff;padding:clamp(26px,4vw,46px);display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.oferta .pg:after{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(rgba(221,4,93,.45),transparent 70%)}
+.oferta .valor{font-size:clamp(3.2rem,8vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+.oferta .valor small{font-size:.32em;font-weight:600;letter-spacing:0;vertical-align:top;margin-right:6px;position:relative;top:.5em}
+.oferta .pg p{margin:0;color:var(--mut);font-size:.92rem;position:relative}
+.oferta .pg .btn{width:100%;position:relative;font-size:1.08rem;min-height:60px}
+.garantia{display:flex;gap:14px;align-items:center;border:1px dashed #3d3d48;border-radius:18px;padding:14px 16px;position:relative}
+.garantia .selo{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font-weight:900;line-height:1;text-align:center;font-size:.75rem}
+.garantia .selo b{display:block;font-size:1.3rem}
+.seg{display:flex;gap:16px;flex-wrap:wrap;font-size:.75rem;color:var(--mut);position:relative}
+.aviso{margin-top:10px;font-size:.78rem;color:#8a8a94;position:relative}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--verde);font-size:1.4rem;line-height:1;font-weight:400}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--mut);font-size:.94rem}
+/* final */
+.final{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:20px}
+.final h2{font-size:clamp(2rem,5vw,3.4rem)}
+.final p{color:var(--mut);max-width:480px;margin:14px 0 24px}
+.final .ft img{max-height:440px;margin-left:auto;border-radius:30px 30px 0 0;object-fit:cover;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+footer{background:var(--verde);color:#0c0c0f;border-radius:32px;margin:0 clamp(10px,2vw,20px) clamp(10px,2vw,20px);padding:clamp(26px,4vw,40px)}
+footer .lg{font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+footer nav a{text-decoration:none}
+footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
+/* barra fixa no celular */
+.fixa{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:10px;background:#0c0c0f;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}
+.fixa.on{transform:none}
+.fixa b{font-size:1.05rem}.fixa small{display:block;font-size:.68rem;color:var(--mut);font-weight:500}
+.fixa .btn{min-height:46px;padding:12px 20px;font-size:.92rem}
+.js .rev{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+ .nav .links{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero .esq,.dir{display:none}
+ .foto{max-width:380px;margin:0 auto;width:100%}
+ .nums{grid-template-columns:1fr 1fr;row-gap:20px}
+ .cab,.dor,.caixa,.quem,.oferta,.final{grid-template-columns:1fr}
+ .passos{grid-template-columns:1fr}
+ .final .ft img{margin:0 auto;max-height:360px}
+ .fixa{display:flex}
+ .lado{display:none}
+ body{padding-bottom:80px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.cards .ft{grid-row:auto;aspect-ratio:4/3}}
+.arv{display:block;width:100%;max-width:760px;height:auto;margin:clamp(22px,4vw,36px) auto 0;font-family:Montserrat,system-ui,sans-serif}
+.pes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;text-align:center;max-width:860px;margin:clamp(22px,4vw,36px) auto 0}.pes svg{display:block;margin:0 auto 8px;max-width:100%}.pes b{display:block;font-weight:800}.pes span{font-size:.9rem;line-height:1.3;display:block}@media(max-width:640px){.pes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zap{background:#0c0c0f;border-radius:18px;padding:18px 20px;margin:14px 0 0;font-size:.95rem}
+[hidden]{display:none!important}
+@media (max-width:900px){body.fechado{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="w">
+    <nav class="nav" aria-label="Página">
+      <div class="links"><a href="#dor">O problema</a><a href="#vem">As aulas</a></div>
+      <a class="logo" href="#"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#06ff7f" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg>Os 04 Pilares Comerciais</a>
+      <div class="links"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+      <a class="btn v comprar" href="#preco">Eu quero</a>
+    </nav>
+    <div class="hero">
+      <h1>Quem você está <span class="cx">deixando de lado</span> no seu comercial?</h1>
+      <p class="sub">Todo cliente é uma destas quatro pessoas. Em 8 aulas curtas você aprende a cuidar de cada uma e sai com a rotina do time escrita.</p>
+      <div class="pes"><div><svg viewBox="0 0 120 130" height="128" aria-hidden="true"><g fill="#dd045d" stroke="#0c0c0f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="34" r="22"/><path d="M20 126V96Q20 64 60 64T100 96V126Z"/><path fill="#fff" d="M60 112C36 96 42 78 53 80Q59 81 60 87Q61 81 67 80C78 78 84 96 60 112Z"/></g></svg><b>Fidelização</b><span>quem você não pode perder</span></div><div><svg viewBox="0 0 120 130" height="128" aria-hidden="true"><g fill="#06ff7f" stroke="#0c0c0f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M28 126V112Q28 92 60 92T92 112V126Z"/><circle cx="60" cy="62" r="34"/><path fill="none" d="M60 28Q58 14 68 14Q76 16 70 23"/><circle fill="#0c0c0f" stroke="none" cx="48" cy="58" r="3.5"/><circle fill="#0c0c0f" stroke="none" cx="72" cy="58" r="3.5"/><circle fill="#fff" cx="60" cy="76" r="8"/></g></svg><b>Nutrição</b><span>quem está chegando</span></div><div><svg viewBox="0 0 120 130" height="128" aria-hidden="true"><g fill="#ffffff" stroke="#0c0c0f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="44" cy="38" r="20"/><path d="M10 126V98Q10 66 44 66T78 98V126Z"/><path fill="none" d="M88 72H114M104 61L115 72L104 83"/></g></svg><b>Recuperação</b><span>quem você quer de volta</span></div><div><svg viewBox="0 0 120 130" height="128" aria-hidden="true"><g fill="#dd045d" stroke="#0c0c0f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="42" r="17"/><path d="M30 98V90Q30 65 60 65T90 90V98Z"/><path d="M14 98H106V126H14Z"/><path fill="#fff" d="M60 2L64 11L74 12L66 18L69 27L60 22L51 27L54 18L46 12L56 11Z"/></g></svg><b>Prospecção</b><span>quem você admira</span></div></div>
+      <div class="cta-topo">
+        <a class="btn v comprar" href="#preco">Quero os 04 pilares</a>
+        <div class="pz" data-preco><b class="valor-t"></b><small>pagamento único · 7 dias de garantia</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="w">
+  <div class="nums rev">
+    <div><b>8</b><span>aulas curtas</span></div>
+    <div><b>3</b><span>perguntas para classificar qualquer cliente</span></div>
+    <div><b>20</b><span>itens no raio-x</span></div>
+    <div><b>1</b><span>plano pronto para o time</span></div>
+  </div>
+</div>
+
+<section id="dor">
+  <div class="w">
+    <div class="cab rev">
+      <h2>O comercial corre atrás de cliente novo e a carteira <span class="rs">vai embora.</span></h2>
+      <p>É o erro mais comum: pôr toda a energia em quem você admira de longe e esquecer de quem já está do seu lado. Ninguém percebe, porque ninguém sabe de quem é cada cliente.</p>
+    </div>
+    <div class="dor">
+      <div class="calc rev" aria-label="Exemplo da aula 2">
+        <span class="k">Exemplo · aula 2</span>
+        <div class="lin"><span>Pediu preço por indicação</span><b>Nutrição</b></div>
+        <div class="lin"><span>Fez o primeiro pedido</span><b>Fidelização</b></div>
+        <div class="lin"><span>Ficou 4 meses sem comprar</span><b>Recuperação</b></div>
+        <div class="lin"><span>Voltou a comprar</span><b>Fidelização</b></div>
+        <div class="zap">O cliente é o mesmo. O que muda é o cuidado que ele precisa hoje.</div>
+        <div class="esp"></div>
+        <span class="fita">Um cliente, quatro momentos</span>
+      </div>
+      <div class="antes rev">
+        <h3>Sai o improviso, entra a rotina</h3>
+        <div class="item"><span class="x">✕</span><span>A mesma mensagem para todo mundo</span></div><div class="item"><span class="x">✕</span><span>Orçamento parado que ninguém retoma</span></div><div class="item"><span class="x">✕</span><span>Cliente bom que só ouve de você quando faz pedido</span></div>
+        <div class="item"><span class="x ok">✓</span><span>Você olha o contato e sabe o que fazer</span></div><div class="item"><span class="x ok">✓</span><span>Cada pilar com responsável, horário e meta</span></div><div class="item"><span class="x ok">✓</span><span>Uma reunião de 15 minutos por semana</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vem">
+  <div class="w">
+    <div class="caixa rev">
+      <span class="lado">AS AULAS</span>
+      <div>
+        <h2>O que você <span class="tag">aprende</span> em cada aula</h2>
+        <p style="color:var(--mut);margin:12px 0 0;font-size:.95rem">Você preenche na própria página, com os seus clientes. Toque para ver.</p>
+        <div class="lista"><details open><summary><span class="n">01</span>As quatro pessoas<span class="seta">→</span></summary><p>A ideia que faz os pilares nunca mais saírem da cabeça. Você dá um nome a cada um.</p></details><details><summary><span class="n">02</span>Qual das quatro pessoas é este cliente?<span class="seta">→</span></summary><p>Três perguntas que dizem o que fazer com qualquer contato do WhatsApp, e 8 situações para treinar.</p></details><details><summary><span class="n">03</span>Fidelização<span class="seta">→</span></summary><p>Quem já compra de você: a carteira separada de G1 a G4 e o contato que não é para vender.</p></details><details><summary><span class="n">04</span>Nutrição<span class="seta">→</span></summary><p>Quem chegou até você: etapa, próximo passo, política comercial e o desafio dos 40 diferenciais.</p></details><details><summary><span class="n">05</span>Recuperação<span class="seta">→</span></summary><p>Quem sumiu: por quem começar, quantas vezes tentar e o que anotar.</p></details><details><summary><span class="n">06</span>Prospecção<span class="seta">→</span></summary><p>Quem nunca comprou: vários canais, horário fixo e meta por semana.</p></details><details><summary><span class="n">07</span>Raio-x<span class="seta">→</span></summary><p>20 itens para marcar. A página mostra qual pilar está sem cuidado.</p></details><details><summary><span class="n">08</span>A semana dos 4 pilares<span class="seta">→</span></summary><p>A ordem para começar e a reunião de 15 minutos do time.</p></details></div>
+      </div>
+      <div class="cards">
+        <div class="ft"><img src="/calculadorabatemeta/carlos-aponta.jpg" alt="Carlos Ribeiro apontando para o celular" loading="lazy" width="607" height="911"></div>
+        <a class="mini e" href="/quatro-rodas/"><small>Quer experimentar antes?</small><b>Ver a amostra grátis <span class="c">↗</span></b></a>
+        <a class="mini g comprar" href="#preco"><small>Pronto para cuidar direito?</small><b>Eu quero <span class="c">↗</span></b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="w">
+    <div class="cab rev"><h2>Entende e já sai <span class="tag">fazendo</span></h2><p>Você já sabe cuidar de gente. O treinamento só mostra como fazer o mesmo com cliente.</p></div>
+    <div class="passos">
+      <div class="passo rev"><div class="num">1</div><h3>Entenda</h3><p>Cada pilar aparece primeiro na vida e depois na venda, lado a lado.</p></div>
+      <div class="passo rev"><div class="num">2</div><h3>Preencha</h3><p>Escreva os seus clientes, quem cuida, em que horário e com qual meta.</p></div>
+      <div class="passo rev"><div class="num">3</div><h3>Rode</h3><p>No fim, o plano fica numa página só para copiar ou salvar em PDF e passar para o time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w"><div class="quem">
+    <div class="bx sim rev"><h3 class="vd">É para você que</h3><div class="item"><span class="x ok">✓</span><span>é dono ou gestor e quer uma rotina clara para o time</span></div><div class="item"><span class="x ok">✓</span><span>vende, mas não sabe dizer quantos clientes parou de atender</span></div><div class="item"><span class="x ok">✓</span><span>já ouviu falar dos pilares e nunca conseguiu aplicar</span></div><div class="item"><span class="x ok">✓</span><span>quer explicar vendas para o time de um jeito simples</span></div></div>
+    <div class="bx nao rev"><h3 class="rs">Não é para você se</h3><div class="item"><span class="x">✕</span><span>quer resultado sem mudar a rotina</span></div><div class="item"><span class="x">✕</span><span>procura um curso longo e cheio de teoria</span></div><div class="item"><span class="x">✕</span><span>não vai preencher nada</span></div></div>
+  </div></div>
+</section>
+
+<section id="preco">
+  <div class="w"><div class="oferta rev">
+    <div class="inc"><span class="k" style="color:#087a3e">Tudo que você leva</span><h2>Os quatro pilares explicados e prontos para usar.</h2>
+      <ul><li>8 aulas curtas com exercício na própria página</li><li>As 3 perguntas para classificar qualquer cliente</li><li>Treino com 8 situações do dia a dia</li><li>Uma mensagem pronta para cada pilar</li><li>Raio-x com 20 itens</li><li>Plano com responsável, horário e meta</li><li>Roteiro da reunião de 15 minutos</li><li>Plano final para copiar ou salvar em PDF</li></ul></div>
+    <div class="pg"><span class="k" id="sel">Acesso imediato</span>
+      <div class="valor" data-preco><small>R$</small><span class="valor-n"></span></div>
+      <p data-preco>Pagamento único. Pix, boleto ou cartão.</p>
+      <a class="btn v comprar" id="comprar" href="#preco">Quero os 04 Pilares →</a>
+      <div class="garantia"><span class="selo"><span><b>7</b>dias</span></span><span style="font-size:.88rem">Se em 7 dias não fizer sentido para você, devolvemos 100% do valor.</span></div>
+      <div class="seg"><span>Compra segura pela Kiwify</span><span>Acesso enviado por e-mail</span></div></div>
+  </div></div>
+</section>
+
+<section id="duvidas"><div class="w"><div class="cab rev"><h2>Dúvidas <span class="tag">frequentes</span></h2><p></p></div><div class="faq rev"><details><summary>Serve para o meu tipo de negócio?</summary><p>Se você vende para gente, serve. Os exercícios usam os seus clientes, no atacado, no varejo ou em serviços.</p></details><details><summary>Preciso de CRM para aplicar?</summary><p>Não para começar. Uma lista e um horário fixo já resolvem. O CRM ajuda quando o volume cresce.</p></details><details><summary>Tem vídeo?</summary><p>As aulas são em texto, com exercício na tela. Dá para fazer pelo celular.</p></details><details><summary>Posso usar com o meu time?</summary><p>Pode aplicar o plano com o time inteiro. O acesso vale para até 2 aparelhos por compra.</p></details><details><summary>Como recebo o acesso?</summary><p>Quando o pagamento é aprovado, a Kiwify envia o acesso para o seu e-mail. Você entra com o e-mail da compra.</p></details><details><summary>Onde ficam as minhas respostas?</summary><p>No navegador do aparelho em que você preencheu. No fim, dá para copiar o plano ou salvar em PDF.</p></details><details><summary>Garante que vou vender mais?</summary><p>Não existe garantia de resultado. O treinamento entrega o método e o plano. Quem faz acontecer é a rotina.</p></details></div></div></section>
+
+<section style="padding-bottom:0"><div class="w"><div class="final">
+  <div class="rev" style="padding-bottom:clamp(30px,5vw,60px)"><h2>Quem você não pode <span class="tag">perder?</span></h2><p>Comece por essa pessoa. O treinamento mostra o resto do caminho.</p><a class="btn v comprar" href="#preco">Quero os 04 pilares</a></div>
+  <div class="ft"><img src="/calculadorabatemeta/carlos-selfie.jpg" alt="Carlos Ribeiro" loading="lazy"></div>
+</div></div></section>
+</main>
+
+<footer>
+  <div class="row"><div><div class="lg">Os 04 Pilares Comerciais</div><div style="font-size:.88rem;margin-top:6px;max-width:340px">Para donos e gestores que querem um comercial com rotina.</div></div>
+  <nav aria-label="Rodapé"><a href="#vem">As aulas</a><a href="#como">Como funciona</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="/pilarescomerciais/entrar/">Já comprei</a><a href="/privacidade/">Privacidade</a></nav></div>
+  <div class="cp">© 2026 Os 04 Pilares Comerciais · Carlos Ribeiro · sejaunique.com</div>
+</footer>
+<div class="fixa" id="fixa"><div><b class="valor-t"></b><small>7 dias de garantia</small></div><a class="btn v comprar" href="#preco">Eu quero</a></div>
+
+<script>
+/* Para abrir as vendas: preencha CHECKOUT com o link da Kiwify e tire o noindex lá em cima. Sem ele, a página mostra "Vendas abrem em breve". */
+var PRECO='27',CHECKOUT='';
+(function(){
+  var $=function(s){return document.querySelectorAll(s)},aberto=!!(PRECO&&CHECKOUT);
+  $('.valor-t').forEach(function(e){e.textContent='R$ '+PRECO});$('.valor-n').forEach(function(e){e.textContent=PRECO});
+  $('[data-preco]').forEach(function(e){e.hidden=!PRECO});
+  var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');fixa.hidden=!aberto;document.body.classList.toggle('fechado',!aberto);
+  if(aberto)$('.comprar').forEach(function(a){a.href=CHECKOUT;a.rel='noopener'});
+  else{document.getElementById('sel').textContent='Vendas abrem em breve';document.getElementById('comprar').hidden=true}
+  function onScroll(){var r=preco.getBoundingClientRect();fixa.classList.toggle('on',window.scrollY>600&&!(r.top<innerHeight&&r.bottom>0))}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});$('.rev').forEach(function(el){io.observe(el)})}
+  else $('.rev').forEach(function(el){el.classList.add('on')});
+})();
+</script>
+</body>
+</html>

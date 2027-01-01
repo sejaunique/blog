@@ -110,7 +110,7 @@ h2 .tag{display:inline-block;background:var(--verde);color:#0c0c0f;padding:0 .2e
 .lista summary .seta{margin-left:auto;transition:transform .2s;opacity:.7}
 .lista details[open] .seta{transform:rotate(90deg)}
 .lista details p{margin:0 0 16px;color:var(--mut);font-size:.92rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px;align-self:start}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;align-self:start}
 .cards .ft{grid-row:1/3;border-radius:24px;overflow:hidden;background:#6b6c70;aspect-ratio:3/4.4}
 .cards .ft img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 .mini{border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:170px;text-decoration:none}
@@ -201,6 +201,32 @@ footer .cp{font-size:.75rem;margin-top:24px;opacity:.75}
 @media (max-width:900px){.final .ft img{width:100%}}
 .nav .logo{white-space:nowrap}
 @media (max-width:520px){.nav{padding-left:16px}.nav .logo{font-size:.86rem;gap:6px}.nav .btn{padding:10px 14px;font-size:.78rem}}
+/* miniconta, telas e quem fez */
+.mc{max-width:560px;margin:clamp(20px,3.5vw,30px) auto 0;background:#0c0c0f;color:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);text-align:left}
+.mc label{display:block;font-weight:700;font-size:1rem;margin-bottom:10px}
+.mc .cp2{display:flex;align-items:center;gap:8px;background:#fff;color:#0c0c0f;border-radius:16px;padding:0 18px;border:2px solid transparent}
+.mc .cp2:focus-within{border-color:var(--verde)}
+.mc .cp2 span{font-weight:700;font-size:1.1rem}
+.mc input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:inherit;height:58px}
+.mc .rs1{margin:16px 0 0;font-size:.95rem;color:#c9c9d1}
+.mc .rs1 strong{display:block;font-size:clamp(2.2rem,9vw,3rem);line-height:1.1;letter-spacing:-.03em;color:var(--verde);font-weight:800}
+.mc .nt{margin:8px 0 16px;font-size:.84rem;line-height:1.5;color:#b4b4bd}
+.mc .btn{width:100%;min-height:56px}
+.mc .pz2{display:block;text-align:center;font-size:.84rem;color:#c9c9d1;margin-top:12px}
+.telas{display:flex;justify-content:center;gap:clamp(14px,4vw,44px)}
+.telas figure{margin:0;flex:0 1 300px;min-width:0}
+.telas .cel{background:#000;border:1px solid #3a3a44;border-radius:clamp(22px,5vw,40px);padding:clamp(5px,1.2vw,9px)}
+.telas img{width:100%;height:auto;display:block;border-radius:clamp(17px,4.4vw,32px)}
+.telas figcaption{text-align:center;font-size:.88rem;color:var(--mut);margin-top:12px;line-height:1.4}
+.autor{display:grid;grid-template-columns:.8fr 1.2fr;background:var(--card);border:1px solid var(--line);border-radius:34px;overflow:hidden}
+.autor .ft{background:#6b6c70}.autor .ft img{width:100%;height:100%;max-height:440px;object-fit:cover;object-position:50% 12%;display:block}
+.autor .tx{padding:clamp(24px,4vw,46px);align-self:center}
+.autor .tx p{color:var(--mut);margin:14px 0 0}
+.autor .gr{display:block;font-weight:900;font-size:clamp(3rem,9vw,4.6rem);line-height:1;letter-spacing:-.04em;color:var(--verde);margin-top:20px}
+.autor .gr+span{font-weight:700}
+.anc{border-left:3px solid var(--verde);padding-left:14px;color:#fff!important}
+.meio .vid{max-width:340px;aspect-ratio:9/16;margin:0 auto}
+@media (max-width:900px){.mini{min-height:0}.final .ft{display:none}.autor{grid-template-columns:1fr}.autor .ft img{max-height:280px}}
 </style>
 <!-- Pixel da Meta (conjunto de dados "Site") -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -214,32 +240,36 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
       <div class="links"><a href="#dor">O problema</a><a href="#vem">O que vem</a></div>
       <a class="logo" href="#"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#06ff7f" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg>O Preço do Vendedor</a>
       <div class="links"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
-      <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Quero o meu</a>
+      <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Fazer a conta</a>
     </nav>
     <div class="hero">
       <h1>Seu vendedor custa <span class="cx">quanto</span> pra você?</h1>
       <p class="sub">Se a resposta foi o salário dele, a conta está errada. Descubra o custo real de cada vendedor e quanto ele precisa vender por mês para se pagar.</p>
-      <div class="vid" id="vid">
-        <video id="vv" src="/oprecodovendedor/video-vendas.mp4" poster="/oprecodovendedor/video-capa.jpg" preload="none" playsinline></video>
-        <button class="play" id="vp" aria-label="Assistir o vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 49 s</span></button>
-      </div>
-      <div class="cta-topo">
-        <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Quero fazer a minha conta</a>
-        <div class="pz"><b>R$ 97</b><small>pagamento único · 7 dias de garantia</small></div>
+      <div class="mc">
+        <label for="sal">Qual é o salário fixo do seu vendedor?</label>
+        <div class="cp2"><span>R$</span><input id="sal" inputmode="numeric" autocomplete="off" value="2.000" maxlength="7" aria-describedby="nt"></div>
+        <p class="rs1" aria-live="polite">Só com encargos e benefícios, ele já custa<strong id="est">R$ 3.400</strong>por mês</p>
+        <p class="nt" id="nt">Estimativa com 40% de encargos e R$ 600 de benefícios. Ainda faltam o espaço, as ferramentas e quem apoia a venda. No exemplo da calculadora, a conta inteira chega a <b>R$ 7.479</b>.</p>
+        <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Fazer a conta completa</a>
+        <span class="pz2"><b>R$ 97</b>, pagamento único · 7 dias de garantia</span>
       </div>
     </div>
   </div>
 </header>
 
 <main>
-<div class="w">
-  <div class="nums rev">
-    <div><b>4</b><span>passos até o resultado</span></div>
-    <div><b>8</b><span>cargos do comercial na tela</span></div>
-    <div><b>2</b><span>números que decidem tudo</span></div>
-    <div><b>0</b><span>planilha para montar</span></div>
+<section id="telas">
+  <div class="w">
+    <div class="cab rev">
+      <h2>Esta é a <span class="tag">calculadora</span></h2>
+      <p>Abre no celular e no computador, já com um exemplo preenchido. Você troca pelos seus números e o resultado muda na hora.</p>
+    </div>
+    <div class="telas rev">
+      <figure><div class="cel"><img src="/oprecodovendedor/tela-1.jpg" alt="Tela da calculadora com os cargos, a quantidade e o salário de cada um" loading="lazy" width="720" height="1558"></div><figcaption>Você preenche</figcaption></figure>
+      <figure><div class="cel"><img src="/oprecodovendedor/tela-2.jpg" alt="Resultado de exemplo: cada vendedor custa R$ 7.479 por mês e precisa vender R$ 29.917 para se pagar" loading="lazy" width="720" height="1558"></div><figcaption>Ela mostra o custo e a venda mínima</figcaption></figure>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="dor">
   <div class="w">
@@ -284,22 +314,16 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
           <details><summary><span class="n">03</span>Ferramentas e equipamento<span class="seta">→</span></summary><p>CRM, telefone, WhatsApp, computador, celular, mesa e cadeira. O que foi comprado uma vez vira custo por mês.</p></details>
           <details><summary><span class="n">04</span>O vendedor se paga?<span class="seta">→</span></summary><p>Com a sua margem e a sua meta, ela mostra quanto cada um precisa vender e avisa quando nem batendo a meta a conta fecha.</p></details>
           <details><summary><span class="n">05</span>Resumo pronto para copiar<span class="seta">→</span></summary><p>Toda a conta em texto, para guardar mês a mês ou mandar para o sócio e o contador.</p></details>
-          <details><summary><span class="n">06</span>Tutorial em vídeo<span class="seta">→</span></summary><p>O passo a passo, campo por campo, com um exemplo preenchido do começo ao fim.</p></details>
+          <details><summary><span class="n">06</span>10 aulas curtas em vídeo<span class="seta">→</span></summary><p>Uma aula para cada parte, campo por campo, com um exemplo preenchido do começo ao fim.</p></details>
         </div>
       </div>
       <div class="cards">
-        <div class="ft"><img src="/oprecodovendedor/carlos-aponta.jpg" alt="Carlos Ribeiro apontando para o celular" loading="lazy" width="607" height="911"></div>
         <a class="mini e" href="#como"><small>Quer ver como funciona?</small><b>Ver o passo a passo <span class="c">↗</span></b></a>
-        <a class="mini g comprar" href="#preco"><small>Pronto para saber a verdade?</small><b>Quero o meu <span class="c">↗</span></b></a>
+        <a class="mini g comprar" href="#preco"><small>Pronto para saber a verdade?</small><b>Fazer a minha conta <span class="c">↗</span></b></a>
       </div>
     </div>
   </div>
 </section>
-
-<div class="faixa w" aria-hidden="true">
-  <div class="t">Soma <svg viewBox="0 0 24 24"><path fill="#06ff7f" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg> Divide <svg viewBox="0 0 24 24"><path fill="#dd045d" d="M12 0l2.2 8.6L22 4l-4.6 7.8L24 12l-6.6 2.2L22 20l-7.8-4.6L12 24l-2.2-8.6L2 20l4.6-7.8L0 12l6.6-2.2L2 4l7.8 4.6z"/></svg> Decide</div>
-  <hr>
-</div>
 
 <section id="como">
   <div class="w">
@@ -335,6 +359,30 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
   </div>
 </section>
 
+<section id="quem-fez">
+  <div class="w">
+    <div class="autor rev">
+      <div class="ft"><img src="/oprecodovendedor/carlos-aponta.jpg" alt="Carlos Ribeiro apontando para o celular" loading="lazy" width="607" height="911"></div>
+      <div class="tx">
+        <span class="k">Quem fez a calculadora</span>
+        <h2>Carlos Ribeiro</h2>
+        <p>Consultor de vendas. Trabalho com donos de empresa, gerentes e supervisores, dentro da rotina do comercial.</p>
+        <b class="gr">+82</b><span>empresas atendidas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="meio">
+  <div class="w">
+    <div class="cab rev"><h2>Eu explico em <span class="tag">49 segundos</span></h2><p>Por que o salário é só uma parte do que o vendedor custa.</p></div>
+    <div class="vid" id="vid">
+        <video id="vv" src="/oprecodovendedor/video-vendas.mp4" poster="/oprecodovendedor/video-capa.jpg" preload="none" playsinline></video>
+        <button class="play" id="vp" aria-label="Assistir o vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 49 s</span></button>
+      </div>
+  </div>
+</section>
+
 <section id="preco">
   <div class="w">
     <div class="oferta rev">
@@ -348,14 +396,15 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
           <li>Aviso quando a meta não cobre o custo</li>
           <li>Explicação com exemplo em cada campo</li>
           <li>Resumo pronto para copiar</li>
-          <li>Tutorial em vídeo, passo a passo</li>
+          <li>10 aulas curtas em vídeo, uma para cada parte</li>
         </ul>
       </div>
       <div class="pg">
         <span class="k">Pagamento único</span>
         <div class="valor"><small>R$</small>97</div>
+        <p class="anc">No exemplo, um vendedor custa R$&nbsp;7.479 todo mês. Saber o custo do seu sai por R$&nbsp;97, uma vez só.</p>
         <p>Sem mensalidade. Você usa em até 2 aparelhos, no celular e no computador.</p>
-        <a class="btn v comprar" id="comprar" href="https://pay.kiwify.com.br/MnDlgpk">Quero o meu agora →</a>
+        <a class="btn v comprar" id="comprar" href="https://pay.kiwify.com.br/MnDlgpk">Fazer a minha conta →</a>
         <div class="garantia"><span class="selo"><span><b>7</b>dias</span></span><span style="font-size:.88rem">Garantia de 7 dias. Se não fizer sentido para você, peça o reembolso e receba 100% do valor de volta.</span></div>
         <div class="seg"><span>🔒 Compra segura pela Kiwify</span></div>
         <p class="aviso">Os encargos variam com o regime da empresa. Confirme o seu percentual com o contador.</p>
@@ -383,9 +432,9 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
   <div class="w">
     <div class="final">
       <div class="rev" style="padding-bottom:clamp(30px,5vw,60px)">
-        <h2>Vai começar 2027 <span class="tag">sem saber?</span></h2>
+        <h2>Vai passar 2027 <span class="tag">sem saber?</span></h2>
         <p>Vendedor caro não é o que ganha muito. É o que não paga o próprio custo. Faça a conta hoje, com os seus números.</p>
-        <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Quero o meu por R$ 97</a>
+        <a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Fazer a minha conta por R$ 97</a>
       </div>
       <div class="ft"><img src="/oprecodovendedor/carlos-selfie.jpg" alt="Carlos Ribeiro olhando para o celular" loading="lazy" width="607" height="911"></div>
     </div>
@@ -401,7 +450,7 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
   <div class="cp">© 2026 O Preço do Vendedor · Carlos Ribeiro · sejaunique.com</div>
 </footer>
 
-<div class="fixa" id="fixa"><div><b>R$ 97</b><small>7 dias de garantia</small></div><a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Quero o meu</a></div>
+<div class="fixa" id="fixa"><div><b>R$ 97</b><small>7 dias de garantia</small></div><a class="btn v comprar" href="https://pay.kiwify.com.br/MnDlgpk">Fazer a conta</a></div>
 
 <script>
 /* checkout da Kiwify */
@@ -413,6 +462,11 @@ var CHECKOUT='https://pay.kiwify.com.br/MnDlgpk';
   else{var b=document.getElementById('comprar');b.addEventListener('click',function(e){e.preventDefault();b.textContent='Abertura em breve';});}
   /* clique em comprar: evento próprio, porque o InitiateCheckout sai do checkout da Kiwify */
   links.forEach(function(a){a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueComprar',{value:97,currency:'BRL'});});});
+  /* miniconta: mesmos percentuais do exemplo da calculadora (40% e R$ 600). O valor digitado não sai do aparelho. */
+  var sal=document.getElementById('sal'),est=document.getElementById('est'),usou=false;
+  sal.addEventListener('focus',function(){sal.select();});
+  sal.addEventListener('input',function(){var n=parseInt(sal.value.replace(/\D/g,''),10)||0;sal.value=n?n.toLocaleString('pt-BR'):'';est.textContent=n?'R$ '+Math.round(n*1.4+600).toLocaleString('pt-BR'):'R$ 0';
+    if(!usou&&n){usou=true;if(window.fbq)fbq('trackCustom','UsouMiniConta');}});
   var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');
   function onScroll(){var r=preco.getBoundingClientRect();var mostra=window.scrollY>600&&!(r.top<innerHeight&&r.bottom>0);fixa.classList.toggle('on',mostra);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();

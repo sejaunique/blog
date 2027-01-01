@@ -383,6 +383,16 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
   </div>
 </section>
 
+<section id="depoimento">
+  <div class="w">
+    <div class="cab rev"><h2>Quem já trabalha <span class="tag">comigo</span></h2><p>Natally, cliente da minha mentoria, na reunião de planejamento de 2027.</p></div>
+    <div class="vid" id="vidn" style="aspect-ratio:4/5;max-width:420px">
+        <video id="vn" src="/oprecodovendedor/depoimento-natally.mp4" poster="/oprecodovendedor/depoimento-natally.jpg" preload="none" playsinline></video>
+        <button class="play" id="vnp" aria-label="Assistir o depoimento da Natally"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Assista em 17 s</span></button>
+      </div>
+  </div>
+</section>
+
 <section id="preco">
   <div class="w">
     <div class="oferta rev">
@@ -456,6 +466,7 @@ fbq('init','418492372440943');fbq('track','PageView');fbq('track','ViewContent',
 /* checkout da Kiwify */
 var CHECKOUT='https://pay.kiwify.com.br/MnDlgpk';
 (function(){
+  var vnp=document.getElementById('vnp'),vn=document.getElementById('vn');vnp.addEventListener('click',function(){document.getElementById('vidn').classList.add('tocando');vn.controls=true;vn.play();});
   var vp=document.getElementById('vp'),vv=document.getElementById('vv');vp.addEventListener('click',function(){document.getElementById('vid').classList.add('tocando');vv.controls=true;vv.play();});
   var links=document.querySelectorAll('.comprar');
   if(CHECKOUT){links.forEach(function(a){a.href=CHECKOUT;a.rel='noopener';});}

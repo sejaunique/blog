@@ -21,8 +21,15 @@ button{margin-top:12px;border:0;background:#00e676;color:#000;font-weight:700;cu
 <form id="f" novalidate><label for="e">E-mail da compra</label><input type="email" id="e" name="email" autocomplete="email" inputmode="email" required><input class="x" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="b">Abrir a calculadora</button><p id="m" role="alert"></p></form></main>
 <script>
 const f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
+// primeira entrada depois da compra: avisa o Pixel. Espera no máximo 2,5 s e nunca trava a entrada.
+function medir(c){return new Promise(ok=>{const t=setTimeout(ok,2500);try{
+ const q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};window._fbq=q;q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+ q('set','autoConfig',false,'418492372440943');q('init','418492372440943');
+ q('track','Purchase',{value:c.valor,currency:'BRL',content_name:'O Preço do Vendedor',content_type:'product',content_ids:['preco-do-vendedor']},{eventID:c.id});
+ const s=document.createElement('script');s.src='https://connect.facebook.net/en_US/fbevents.js';s.onload=()=>setTimeout(()=>{clearTimeout(t);ok()},900);s.onerror=()=>{clearTimeout(t);ok()};document.head.appendChild(s);
+}catch(x){clearTimeout(t);ok()}})}
 f.onsubmit=async e=>{e.preventDefault();m.textContent='';b.disabled=true;b.textContent='Conferindo...';
- try{const r=await fetch('/api/cadeira?a=entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,site:f.site.value})}),j=await r.json();if(j.ok){location.href='/calculadora-da-cadeira/';return}m.textContent=j.erro||'Não consegui entrar agora. Tente de novo.'}
+ try{const r=await fetch('/api/cadeira?a=entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,site:f.site.value})}),j=await r.json();if(j.ok){if(j.compra)await medir(j.compra);location.href='/calculadora-da-cadeira/';return}m.textContent=j.erro||'Não consegui entrar agora. Tente de novo.'}
  catch(x){m.textContent='Sem conexão. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Abrir a calculadora'};
 </script></body></html>

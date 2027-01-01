@@ -4,7 +4,8 @@
 // POST ?a=entrar {email} -> se o e-mail comprou, abre a sessão (cookie cad_sess, 1 ano, até 2 aparelhos).
 // Produto: KIWIFY_PRODUTO_CADEIRA (id do produto) ou, sem ela, qualquer produto com "Preço do Vendedor" ou "cadeira" no nome.
 // Sem KIWIFY_WEBHOOK_TOKEN o middleware deixa a página aberta.
-// Dados (Redis): cad:pedidos:<email> (pedidos pagos), cad:estorno:<pedido>, cad:sess:<token>, cad:aparelhos:<email>, cad:vendas, rl:cad:<ip>
+// Dados (Redis): cad:pedidos:<email> (pedidos pagos), cad:estorno:<pedido>, cad:sess:<token>, cad:aparelhos:<email>, cad:vendas, cad:valor (centavos), cad:medido:<pedido>, rl:cad:<ip>
+// No primeiro acesso de cada pedido, a resposta traz {compra:{id,valor}} uma única vez, para a página registrar a compra no Pixel.
 const crypto = require('crypto');
 const URL_DB = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -47,7 +48,8 @@ async function webhook(req, res, raw) {
   if (!EMAIL.test(e)) { console.log('[cadeira] compra sem e-mail', id); return res.status(422).json({ ok: false }); }
   const [est] = await redis([['EXISTS', 'cad:estorno:' + id]]);
   if (est) return res.json({ ok: true, ignorado: 'estornado' });
-  await redis([['SADD', 'cad:pedidos:' + e, id], ['HSET', 'cad:vendas', id, e]]);
+  const c = o.Commissions || o.commissions || {}, cent = Math.round(Number(c.charge_amount));
+  await redis([['SADD', 'cad:pedidos:' + e, id], ['HSET', 'cad:vendas', id, e], ...(cent > 0 ? [['HSET', 'cad:valor', id, String(cent)]] : [])]);
   return res.json({ ok: true });
 }
 
@@ -64,7 +66,15 @@ async function entrar(req, res, raw) {
   const r = await redis([['SET', 'cad:sess:' + t, e, 'EX', ANO], ['LPUSH', k, t], ['LRANGE', k, APARELHOS, -1], ['LTRIM', k, 0, APARELHOS - 1]]);
   if ((r[2] || []).length) await redis([['DEL', ...r[2].map(x => 'cad:sess:' + x)]]); // o aparelho mais antigo sai
   res.setHeader('Set-Cookie', 'cad_sess=' + t + '; Path=/; Max-Age=' + ANO + '; HttpOnly; Secure; SameSite=Lax');
-  return res.json({ ok: true });
+  let compra; try { compra = await medir(e); } catch (x) { console.log('[cadeira] medir', x.message); } // medir nunca impede a entrada
+  return res.json(compra ? { ok: true, compra } : { ok: true });
+}
+async function medir(e) {
+  const [ids] = await redis([['SMEMBERS', 'cad:pedidos:' + e]]);
+  for (const id of ids || []) {
+    const [novo, cent] = await redis([['SET', 'cad:medido:' + id, '1', 'NX'], ['HGET', 'cad:valor', id]]);
+    if (novo) { console.log('[cadeira] compra para o Pixel:', id); return { id, valor: cent ? Number(cent) / 100 : 97 }; }
+  }
 }
 
 module.exports = async (req, res) => {
